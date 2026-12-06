@@ -2,8 +2,19 @@
 
 結び目・3次元多様体の切り貼り論法を、PL・位相・微分のいずれの圏にも依らず、8群23個の公理から演繹する体系 CP（Cut-and-Paste）の草案です。
 
-- 本文：[CP_axioms_draft_v0.1.md](CP_axioms_draft_v0.1.md)
-- 状態：草案 v0.1（2026-12-03 時点）。§7 に未点検・未解決の項目を列挙しています。
+- **正典テキスト（英語）**：[CP_canonical_v1.0-rc1.md](CP_canonical_v1.0-rc1.md) — Version 1.0 Release Candidate 1（2026-12-06）。公理・定義・定理の主張のみを凍結予定の番号で記録したもの。
+- **作業草稿（日本語）**：[CP_axioms_draft_v0.1.md](CP_axioms_draft_v0.1.md) — 証明・議論・点検項目を含む研究ノート（2026-12-06 時点）。§7 に未点検・未解決の項目を列挙しています。
+
+## 版の方針
+
+- 範囲は **3次元以下** に確定しています。
+- Release Candidate の期間中は、公理の文言に修正が入る可能性があります。ご意見は Issues でお寄せください。
+- Version 1.0 の凍結後は、公理・定義・定理の番号と文言を変えません。変更は誤植訂正（errata）と、新しい層・番号の追加（拡張）に限ります。CP₀ の公理の内容を変える場合は Version 2.0 とします。
+- 凍結時に Zenodo で DOI を付与します。
+
+## English summary
+
+CP is an axiom system (23 axioms in 8 groups) for cut-and-paste arguments in the topology of manifolds of dimension at most three, independent of the PL, DIFF and TOP categories, which appear as models. The canonical English text, Version 1.0 Release Candidate 1, is [CP_canonical_v1.0-rc1.md](CP_canonical_v1.0-rc1.md); comments during the review period are welcome via Issues.
 
 ## 構成
 
@@ -16,6 +27,8 @@
 | §8 | 一般の複体への拡張（G × S¹ ⊂ S³ ⇔ G 平面的、3次元厚み付け、定義的コホモロジー） |
 | §9 | 『結び目と曲面』の基本定理との対応（本質的円環の分類など） |
 | §10 | Neuwirth 予想と CP |
+| §11–§13 | Haken 多様体論への拡張計画、正規曲面論、Kneser–Haken の有限性（ホモロジーを使わない証明） |
+| §14 | ロードマップ（層構造、PL モデル、独立性、具体例） |
 
 ## 著者
 
