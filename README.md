@@ -30,6 +30,10 @@ CP is an axiom system (23 axioms in 8 groups) for cut-and-paste arguments in the
 | §11–§13 | Haken 多様体論への拡張計画、正規曲面論、Kneser–Haken の有限性（ホモロジーを使わない証明） |
 | §14 | ロードマップ（層構造、PL モデル、独立性、具体例） |
 
+## 関連
+
+- [結び目図式幾何学の公理系 RG](https://github.com/musubimeriron/rg-axioms) — 結び目図式と Reidemeister 変形を有限データで扱う体系（草案）。三次元との対応を CP の中の定理として与えます。
+
 ## 著者
 
 小沢 誠（駒澤大学）
