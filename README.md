@@ -2,7 +2,8 @@
 
 結び目・3次元多様体の切り貼り論法を、PL・位相・微分のいずれの圏にも依らず、8群23個の公理から演繹する体系 CP（Cut-and-Paste）の草案です。
 
-- **正典テキスト（英語）**：[CP_canonical_v1.0-rc1.md](CP_canonical_v1.0-rc1.md) — Version 1.0 Release Candidate 1（2026-12-06）。公理・定義・定理の主張のみを凍結予定の番号で記録したもの。
+- **正典テキスト（英語）**：[CP_canonical_v1.0-rc2.md](CP_canonical_v1.0-rc2.md) — Version 1.0 Release Candidate 2（2026-12-08）。公理・定義・定理の主張のみを凍結予定の番号で記録したもの。RC1 からの変更点は Preface にあります。旧版 [RC1](CP_canonical_v1.0-rc1.md) も残しています。
+- **Lean 4 書き下し**：[lean/](lean/) — 23公理の主張の書き下し（RC2 に準拠、Lean 4.15.0 で型検査済み）と、RC1 の点検メモ・RC2 の文言案。
 - **作業草稿（日本語）**：[CP_axioms_draft_v0.1.md](CP_axioms_draft_v0.1.md) — 証明・議論・点検項目を含む研究ノート（2026-12-06 時点）。§7 に未点検・未解決の項目を列挙しています。
 
 ## 版の方針
@@ -14,7 +15,7 @@
 
 ## English summary
 
-CP is an axiom system (23 axioms in 8 groups) for cut-and-paste arguments in the topology of manifolds of dimension at most three, independent of the PL, DIFF and TOP categories, which appear as models. The canonical English text, Version 1.0 Release Candidate 1, is [CP_canonical_v1.0-rc1.md](CP_canonical_v1.0-rc1.md); comments during the review period are welcome via Issues.
+CP is an axiom system (23 axioms in 8 groups) for cut-and-paste arguments in the topology of manifolds of dimension at most three, independent of the PL, DIFF and TOP categories, which appear as models. The canonical English text, Version 1.0 Release Candidate 2, is [CP_canonical_v1.0-rc2.md](CP_canonical_v1.0-rc2.md); a Lean 4 transcription of the axioms, type-checked with Lean 4.15.0, is in [lean/](lean/); comments during the review period are welcome via Issues.
 
 ## 構成
 

@@ -1,6 +1,6 @@
 /-
   CP: Cut-and-Paste Axioms for 3-Manifold Topology
-  Canonical Text, Version 1.0 — Release Candidate 1 (December 6, 2026)
+  Canonical Text, Version 1.0 — Release Candidate 2 (December 8, 2026)
 
   A Lean 4 transcription of the statements of the 23 axioms of CP₀
   (statements only; no proofs).
@@ -17,9 +17,13 @@
     two-sided, disk, ball, Möbius band, orientable, …).
   * `Axioms S` is a structure of propositions, one field (or a few) per axiom.
     A model of CP₀ is a pair `(S, h : Axioms S)`.
-  * Every place where the transcription had to choose a reading of RC1 is
-    marked `-- [A##]`; the numbers refer to the audit list
-    `CP_Lean_audit_rc1.md`.
+  * Places that the audit of RC1 (`CP_Lean_audit_rc1.md`) marked `[A##]` keep
+    their marks; most are resolved by RC2.  Remaining deviations from RC2 are
+    marked `[RC2-dev]`:
+    - the points of I and their order are kept primitive (`IPt`, `lt`, `seg`);
+      RC2 defines them by cutting (D3.0), which needs the components of a cut
+      as subobjects;
+    - D3.17 (orientations) and the theorems T4.33–T4.36 are not transcribed.
 
   © 2026 Makoto Ozawa.  CC BY 4.0.
 -/
@@ -83,6 +87,8 @@ structure Sig where
   ptSub : IPt → Sub I
   i0 : IPt
   i1 : IPt
+  /-- the interior point `m` fixed by `τ` (I1) -/
+  mid : IPt
   lt : IPt → IPt → Prop
   /-- the subinterval `[a, b]` of `I` -/             -- [A02]
   seg : IPt → IPt → Sub I
@@ -138,6 +144,8 @@ structure Sig where
   ballBelow : IPt → Sub S3
   ballAbove : IPt → Sub S3
   slab : IPt → IPt → Sub S3
+  /-- the product structures `Φ[a, b] : P[a, b] → S² × [a, b]` (VII1, RC2) -/
+  Phi : (a b : IPt) → Iso (carrier (slab a b)) (carrier (prodSeg S2 (seg a b)))
 
 namespace Sig
 
@@ -226,16 +234,12 @@ def core (φ : S.Iso S.D2 S.D2) : S.Sub (S.Vphi φ) :=
     (S.comp (S.levelIso S.D2 S.i1) (S.comp φ (S.inv (S.levelIso S.D2 S.i0))))
     (S.prodSub S.c0)
 
-/-- VII2: `F` is vertical on the slab `P[a, b]`: `F ∩ P[a,b] ≅ (F ∩ Sₐ) × [a, b]`,
-    level by level.  This is the *weak* reading (an abstract level-preserving
-    isomorphism); see [A19] for the strong reading needed by RG. -/
+/-- VII2 (RC2, strong reading): `F` is vertical on the slab `P[a, b]`:
+    `Φ[a, b](F ∩ P[a, b]) = G × [a, b]` for some `G ⊑ S²` -/
 def vertical (F : S.Sub S.S3) (a b : S.IPt) : Prop :=
-  ∃ e : S.Iso (S.carrier (S.inter F (S.slab a b)))
-              (S.carrier (S.prodSeg (S.carrier (S.inter F (S.sphere a))) (S.seg a b))),
-    ∀ t, S.inSeg a b t →
-      S.mapSub e (S.res (S.inter F (S.slab a b)) (S.sphere t)) =
-        S.res (S.prodSeg (S.carrier (S.inter F (S.sphere a))) (S.seg a b))
-              (S.level (S.carrier (S.inter F (S.sphere a))) t)
+  ∃ G : S.Sub S.S2,
+    S.mapSub (S.Phi a b) (S.res (S.slab a b) F) =
+      S.res (S.prodSeg S.S2 (S.seg a b)) (S.prodSub G)
 
 /-- VII3: `E × [m, b]` and `E × {t}` inside `S² × I` -/
 def box (E : S.Sub S.S2) (m b : S.IPt) : S.Sub (S.prod S.S2) :=
@@ -274,22 +278,50 @@ def genPos (F : S.Sub S.S3) : Prop :=
   ∃ crit : List S.IPt,
     (∀ t, S.interiorPt t → t ∉ crit → S.transverse F (S.sphere t)) ∧
     (∀ a b, S.lt a b → (∀ t ∈ crit, ¬ S.inSeg a b t) → S.vertical F a b) ∧
-    -- "on a thin [a, b] containing exactly one critical value"       -- [A21]
+    -- on an interval [a, b] containing exactly one critical value (RC2)
     (∀ m ∈ crit, ∃ a b, S.lt a m ∧ S.lt m b ∧
       (∀ t ∈ crit, S.inSeg a b t → t = m) ∧
-      ∃ V P : S.Sub S.S3,
-        S.inter F (S.slab a b) = S.union V P ∧ S.vertical V a b ∧
-        -- V vertical, P level-preservingly isomorphic to a VII3 model   -- [A19]
-        ∃ e : S.Iso (S.carrier (S.slab a b)) (S.carrier (S.prodSeg S.S2 (S.seg a b))),
-        ∃ Q : S.Sub (S.prod S.S2),
-          S.isCriticalPiece Q a m b ∧
-          S.mapSub e (S.res (S.slab a b) P) = S.res (S.prodSeg S.S2 (S.seg a b)) Q)
+      ∃ (G : S.Sub S.S2) (Q : S.Sub (S.prod S.S2)),
+        S.isCriticalPiece Q a m b ∧ S.disjoint (S.prodSub G) Q ∧
+        S.mapSub (S.Phi a b) (S.res (S.slab a b) F) =
+          S.res (S.prodSeg S.S2 (S.seg a b)) (S.union (S.prodSub G) Q))
 
-/-- VIII1: types of attaching regions of handles -/
-def handleRegion (A : S.Man) : Prop :=
-  ((S.components A).length = 2 ∧ ∀ C ∈ S.components A, S.isDisk C) ∨   -- 1-handle
-  S.isAnnulus A ∨                                                       -- 2-handle
-  S.isSphere A                                                          -- 3-handle
+/-- VIII1 (RC2): a handle `H ≅ D² × I` with attaching region `B ⊑ ∂H` of index 1, 2 or 3,
+    and the matching type of the region `A` it is glued to -/
+def isHandle (H : S.Man) (B : S.Sub H) (A : S.Man) : Prop :=
+  ∃ e : S.Iso H (S.prod S.D2),
+    (S.mapSub e B = S.union (S.level S.D2 S.i0) (S.level S.D2 S.i1) ∧
+      (S.components A).length = 2 ∧ ∀ C ∈ S.components A, S.isDisk C) ∨      -- 1-handle
+    (S.mapSub e B = S.prodSub (S.bdry S.D2) ∧ S.isAnnulus A) ∨                  -- 2-handle
+    (B = S.bdry H ∧ S.isSphere A)                                               -- 3-handle
+
+/-- IV1 (RC2): the cube `B³ = (I × I) × I` and its standard subobjects -/
+def cube : S.Man := S.prod (S.prod S.I)
+/-- `(I × {m}) × I` -/
+def vplane1 : S.Sub S.cube := S.prodSub (S.level S.I S.mid)
+/-- `({m} × I) × I` -/
+def vplane2 : S.Sub S.cube := S.prodSub (S.prodSub (S.ptSub S.mid))
+/-- `(I × I) × {m}` -/
+def hplane : S.Sub S.cube := S.level (S.prod S.I) S.mid
+/-- `{(m, m)} × I` -/
+def vline : S.Sub S.cube :=
+  S.prodSub (S.inter (S.level S.I S.mid) (S.prodSub (S.ptSub S.mid)))
+/-- the half-cube `(I × I) × [m, 1]` used at boundary points -/
+def halfCube : S.Sub S.cube := S.prodSeg (S.prod S.I) (S.seg S.mid S.i1)
+
+/-- IV1 (RC2): `(N, X ∩ N, Y ∩ N)` is isomorphic to the model `(Q, A, B)` -/
+def modelAt {M : S.Man} (N X Y : S.Sub M) (Q : S.Man) (A B : S.Sub Q) : Prop :=
+  ∃ e : S.Iso (S.carrier N) Q, S.mapSub e (S.res N X) = A ∧ S.mapSub e (S.res N Y) = B
+
+/-- IV2(a) (RC2): `P ∪ Q` forms a corner along `C` -/
+def formsCorner {M : S.Man} (P Q C : S.Sub M) : Prop :=
+  S.inter P Q = C ∧
+  ∀ p : S.Sub M, S.IsPt p → S.le p C → ∃ N : S.Sub M, S.isRegNbhd p N ∧
+    ∃ e : S.Iso (S.carrier N) S.cube,
+      S.mapSub e (S.res N (S.union P Q)) =
+        S.union (S.inter S.vplane1 (S.prodSeg (S.prod S.I) (S.seg S.mid S.i1)))
+                (S.prodSub (S.inter (S.prodSub (S.ptSub S.mid))
+                                    (S.prodSeg S.I (S.seg S.mid S.i1))))
 
 end Sig
 
@@ -298,10 +330,22 @@ inductive HandleBuilt (S : Sig.{u}) : S.Man → Prop
   | ball (M : S.Man) : S.isBall M → HandleBuilt S M
   | dunion (M N : S.Man) : HandleBuilt S M → HandleBuilt S N → HandleBuilt S (S.dunion M N)
   | attach (M H : S.Man) (A : S.Sub M) (B : S.Sub H) (φ : S.Iso (S.carrier A) (S.carrier B)) :
-      HandleBuilt S M → S.isBall H → S.le A (S.bdry M) → S.le B (S.bdry H) →
-      S.handleRegion (S.carrier A) →                                     -- [A24]
+      HandleBuilt S M → S.le A (S.bdry M) → S.isHandle H B (S.carrier A) →
       HandleBuilt S (S.glue A B φ)
   | iso (M N : S.Man) : HandleBuilt S M → S.Isom M N → HandleBuilt S N
+
+/-- VIII1 (RC2), relative version: `X` is built from `F × I`, whose level
+    `F × {0}` is the tracked subobject `Fx ⊑ ∂X`, by adding balls and attaching
+    handles to the rest of the boundary -/
+inductive RelBuilt (S : Sig.{u}) (F : S.Man) : (X : S.Man) → S.Sub X → Prop
+  | collar : RelBuilt S F (S.prod F) (S.level F S.i0)
+  | ball (X B : S.Man) (Fx : S.Sub X) :
+      RelBuilt S F X Fx → S.isBall B → RelBuilt S F (S.dunion X B) (S.dinl Fx)
+  | attach (X H : S.Man) (Fx : S.Sub X) (A : S.Sub X) (B : S.Sub H)
+      (φ : S.Iso (S.carrier A) (S.carrier B)) :
+      RelBuilt S F X Fx → S.le A (S.bdry X) → S.disjoint A Fx →
+      S.isHandle H B (S.carrier A) →
+      RelBuilt S F (S.glue A B φ) (S.glueL A B φ Fx)
 
 /-! ## The 23 axioms of CP₀ -/
 
@@ -316,12 +360,16 @@ structure Axioms (S : Sig.{u}) : Prop where
   I1_zero : ∀ M : S.Man, S.dim M = 0 → ∀ C ∈ S.components M, S.Isom C S.pt
   I1_one : ∀ M : S.Man, S.dim M = 1 → S.connected M →
     S.isArc M ∨ S.isCircle M
-  I1_tau : ∃ m : S.IPt,
-    S.interiorPt m ∧
+  I1_tau : S.interiorPt S.mid ∧
     S.mapSub S.tau (S.ptSub S.i0) = S.ptSub S.i1 ∧
     S.mapSub S.tau (S.ptSub S.i1) = S.ptSub S.i0 ∧
-    ∀ t : S.IPt, S.mapSub S.tau (S.ptSub t) = S.ptSub t ↔ t = m
-  I1_order : ∀ a b c : S.IPt,                                          -- [A02]
+    ∀ t : S.IPt, S.mapSub S.tau (S.ptSub t) = S.ptSub t ↔ t = S.mid
+  -- "I｜p consists of two arcs, one containing each endpoint" (RC2)
+  I1_cut : ∀ p : S.IPt, S.interiorPt p →
+    (S.components (S.cut S.I (S.ptSub p))).length = 2 ∧
+    ∀ C ∈ S.components (S.cut S.I (S.ptSub p)), S.isArc C
+  I1_points : ∀ x : S.Sub S.I, S.IsPt x → ∃ t : S.IPt, S.ptSub t = x   -- [RC2-dev]
+  I1_order : ∀ a b c : S.IPt,          -- a theorem in RC2 (D3.0) [RC2-dev]
     ¬ S.lt a a ∧ (S.lt a b → S.lt b c → S.lt a c) ∧ (a = b ∨ S.lt a b ∨ S.lt b a)
 
   -- I2 (Boundary)
@@ -334,8 +382,14 @@ structure Axioms (S : Sig.{u}) : Prop where
     S.Isom (S.carrier (S.bdry S.D2)) S.S1 ∧
     S.Isom (S.carrier (S.bdry S.B3)) S.S2 ∧
     S.bdry S.S1 = S.empty _ ∧ S.bdry S.S2 = S.empty _ ∧ S.bdry S.S3 = S.empty _
-  I2_iso : ∀ (M N : S.Man) (f : S.Iso M N),                           -- [A04]
-    S.mapSub f (S.bdry M) = S.bdry N
+  I2_iso : ∀ (M N : S.Man) (f : S.Iso M N),                           -- [A04] RC2
+    S.mapSub f (S.bdry M) = S.bdry N ∧
+    (∀ X Y : S.Sub M, S.le X Y ↔ S.le (S.mapSub f X) (S.mapSub f Y)) ∧
+    (∀ X Y : S.Sub M, S.mapSub f (S.inter X Y) = S.inter (S.mapSub f X) (S.mapSub f Y)) ∧
+    (∀ X Y : S.Sub M, S.mapSub f (S.union X Y) = S.union (S.mapSub f X) (S.mapSub f Y)) ∧
+    (∀ X Y : S.Sub M, S.mapSub f (S.clDiff X Y) = S.clDiff (S.mapSub f X) (S.mapSub f Y)) ∧
+    (∀ X : S.Sub M, S.dim (S.carrier (S.mapSub f X)) = S.dim (S.carrier X))
+  I2_iso_dim : ∀ M N : S.Man, S.Isom M N → S.dim M = S.dim N
 
   -- I3 (Product with the interval)
   I3_dim : ∀ X : S.Man, S.dim X ≤ 2 → S.dim (S.prod X) = S.dim X + 1
@@ -351,6 +405,9 @@ structure Axioms (S : Sig.{u}) : Prop where
     S.Isom (S.carrier (S.prodSeg X J)) (S.prod X)
   I3_iso : ∀ (X Y : S.Man) (f : S.Iso X Y) (t : S.IPt),
     S.mapSub (S.prodIso f) (S.level X t) = S.level Y t
+  I3_twist : ∀ (X : S.Man) (g : S.Iso S.I S.I) (t t' : S.IPt),         -- [A13] RC2
+    S.mapSub g (S.ptSub t) = S.ptSub t' →
+      S.mapSub (S.prodTwist X g) (S.level X t) = S.level X t'
   I3_cut : ∀ (X : S.Man) (Y : S.Sub X), S.dim X ≤ 2 →
     S.twoSided Y → S.codim1 Y →
     S.Isom (S.cut (S.prod X) (S.prodSub Y)) (S.prod (S.cut X Y))      -- [A05]
@@ -373,6 +430,13 @@ structure Axioms (S : Sig.{u}) : Prop where
   II1_reglue : ∀ (M : S.Man) (F : S.Sub M),
     S.twoSided F → S.proper F → S.codim1 F →
       S.Isom M (S.selfGlue (S.cutPlus M F) (S.cutMinus M F) (S.cutId M F))
+
+  II1_natural : ∀ (M M' : S.Man) (F : S.Sub M) (F' : S.Sub M') (f : S.Iso M M'),  -- [A08] RC2
+    S.mapSub f F = F' →
+      ∃ g : S.Iso (S.cut M F) (S.cut M' F'),
+        S.mapSub g (S.cutPlus M F) = S.cutPlus M' F' ∧
+        S.mapSub g (S.cutMinus M F) = S.cutMinus M' F'
+        -- compatibility with q, q′ is not transcribed
 
   -- II2 (Gluing)
   II2a : ∀ (M N : S.Man) (A : S.Sub M) (B : S.Sub N)
@@ -430,12 +494,21 @@ structure Axioms (S : Sig.{u}) : Prop where
     S.isotopic X Y → S.isotopic Y Z → S.isotopic X Z
   II3_pair : ∀ (M : S.Man) (X Y : S.Sub M), S.isotopic X Y →
     ∃ h : S.Iso M M, S.mapSub h X = Y
-  II3_cut : ∀ (M : S.Man) (X Y : S.Sub M), S.isotopic X Y →
-    S.Isom (S.cut M X) (S.cut M Y)                                     -- [A08]
+  -- M｜X ≅ M｜Y for X ≃ Y is a theorem in RC2 (II3_pair and II1_natural)   [A08]
+  -- supported isotopy (RC2)                                               [A07]
+  II3_in_refl : ∀ (M : S.Man) (U X : S.Sub M), S.isotopicIn U X X
+  II3_in_symm : ∀ (M : S.Man) (U X Y : S.Sub M), S.isotopicIn U X Y → S.isotopicIn U Y X
+  II3_in_trans : ∀ (M : S.Man) (U X Y Z : S.Sub M),
+    S.isotopicIn U X Y → S.isotopicIn U Y Z → S.isotopicIn U X Z
+  II3_in_mono : ∀ (M : S.Man) (U V X Y : S.Sub M), S.le U V →
+    S.isotopicIn U X Y → S.isotopicIn V X Y
+  II3_in_whole : ∀ (M : S.Man) (X Y : S.Sub M),
+    S.isotopicIn (S.whole M) X Y ↔ S.isotopic X Y
+  II3_in_comp : ∀ (M : S.Man) (U V X Y Z : S.Sub M),
+    S.isotopicIn U X Y → S.isotopicIn V Y Z → S.isotopicIn (S.union U V) X Z
   II3_support : ∀ (M : S.Man) (U X Y : S.Sub M), S.isotopicIn U X Y →
-    S.isotopic X Y ∧
     ∃ h : S.Iso M M, S.mapSub h X = Y ∧
-      ∀ Z : S.Sub M, S.le Z (S.outside U) → S.mapSub h Z = Z           -- [A07]
+      ∀ p : S.Sub M, S.IsPt p → S.le p (S.outside U) → S.mapSub h p = p
 
   -- II4 (Euler characteristic)
   II4_iso : ∀ M N : S.Man, S.Isom M N → S.chi M = S.chi N
@@ -498,7 +571,9 @@ structure Axioms (S : Sig.{u}) : Prop where
         S.Isom (S.carrier N) (S.Vphi (S.idIso S.D2)) ∨
         S.Isom (S.carrier N)
           (S.Vphi (S.comp e (S.comp (S.prodTwist S.I S.tau) (S.inv e))))
-  -- III3(b) (curves in surfaces) is not transcribed in this pass      [A14]
+  III3_centre : ∃ e : S.Iso S.D2 (S.prod S.I),                           -- [A14] RC2
+    S.mapSub e S.c0 = S.inter (S.level S.I S.mid) (S.prodSub (S.ptSub S.mid))
+  -- III3(b) (curves in surfaces) is not transcribed in this pass
 
   -- ### IV. General position
 
@@ -512,14 +587,33 @@ structure Axioms (S : Sig.{u}) : Prop where
         S.dim (S.carrier X) + S.dim (S.carrier Y)
   IV1_empty : ∀ (M : S.Man) (X Y : S.Sub M), S.transverse X Y →
     S.dim (S.carrier X) + S.dim (S.carrier Y) < 3 → S.disjoint X Y
-  -- the local model ("a pair of coordinate planes"), the version for curves in
-  -- a surface, the boundary version and the relative version are not
-  -- transcribed: RC1 states them with coordinates                    [A11]
+  -- local models (RC2)                                                   [A11]
+  IV1_models : ∀ (M : S.Man) (X Y p : S.Sub M), S.dim M = 3 → S.transverse X Y →
+    S.IsPt p → S.le p (S.inter X Y) → S.disjoint p (S.bdry M) →
+      ∃ N : S.Sub M, S.isRegNbhd p N ∧
+        ((S.isSurface (S.carrier X) ∧ S.isSurface (S.carrier Y) ∧
+            S.modelAt N X Y S.cube S.vplane1 S.vplane2) ∨
+         (S.isSurface (S.carrier X) ∧ S.isCurve (S.carrier Y) ∧
+            S.modelAt N X Y S.cube S.hplane S.vline))
+  IV1_models_bdry : ∀ (M : S.Man) (X Y p : S.Sub M), S.dim M = 3 → S.transverse X Y →
+    S.IsPt p → S.le p (S.inter X Y) → S.le p (S.bdry M) →
+      ∃ N : S.Sub M, S.isRegNbhd p N ∧
+        ∃ e : S.Iso (S.carrier N) (S.carrier S.halfCube),
+          S.mapSub e (S.res N (S.bdry M)) = S.res S.halfCube S.hplane ∧
+          ((S.mapSub e (S.res N X) = S.res S.halfCube S.vplane1 ∧
+            S.mapSub e (S.res N Y) = S.res S.halfCube S.vplane2) ∨
+           (S.mapSub e (S.res N X) = S.res S.halfCube S.vplane1 ∧
+            S.mapSub e (S.res N Y) = S.res S.halfCube S.vline))
+  IV1_models_surface : ∀ (F : S.Man) (X Y p : S.Sub F), S.isSurface F →
+    S.transverse X Y → S.IsPt p → S.le p (S.inter X Y) →
+      ∃ N : S.Sub F, S.isRegNbhd p N ∧
+        S.modelAt N X Y (S.prod S.I) (S.level S.I S.mid) (S.prodSub (S.ptSub S.mid))
+  -- the relative version is not transcribed
 
   -- IV2 (Rounding corners; product neighbourhoods of disks)
   IV2a : ∀ (M : S.Man) (P Q C N : S.Sub M),
     S.isSurface (S.carrier P) → S.isSurface (S.carrier Q) →
-    S.inter P Q = C → S.isCircle (S.carrier C) → S.isRegNbhd C N →
+    S.formsCorner P Q C → S.isCircle (S.carrier C) → S.isRegNbhd C N →
       (∃ R : S.Sub M, S.isRounding (S.union P Q) C R ∧
         S.inter R (S.outside N) = S.inter (S.union P Q) (S.outside N)) ∧
       (∀ R R' : S.Sub M, S.isRounding (S.union P Q) C R →
@@ -527,7 +621,8 @@ structure Axioms (S : Sig.{u}) : Prop where
   IV2b_interior : ∀ (M : S.Man) (F D : S.Sub M), S.dim M = 3 →
     S.isDisk (S.carrier D) → S.inter D F = S.bdryOf D → S.disjoint D (S.bdry M) →
       ∃ (Nb : S.Sub M) (e : S.Iso (S.carrier Nb) (S.prod (S.carrier D))),
-        S.mapSub e (S.res Nb F) = S.prodSub (S.bdry (S.carrier D))
+        S.mapSub e (S.res Nb F) = S.prodSub (S.bdry (S.carrier D)) ∧
+        S.mapSub e (S.res Nb D) = S.level (S.carrier D) S.mid
   -- the boundary type of IV2(b) is analogous and omitted in this pass  [A12]
 
   -- ### V. Dimension two
@@ -615,13 +710,17 @@ structure Axioms (S : Sig.{u}) : Prop where
     S.Isom (S.cut S.S3 (S.union (S.sphere a) (S.sphere b)))
       (S.dunion (S.dunion (S.carrier (S.ballBelow a)) (S.carrier (S.slab a b)))
                 (S.carrier (S.ballAbove b)))
-  VII1_slab : ∀ a b : S.IPt, S.interiorPt a → S.interiorPt b → S.lt a b →
-    ∃ e : S.Iso (S.carrier (S.slab a b)) (S.carrier (S.prodSeg S.S2 (S.seg a b))),
-      ∀ t, S.inSeg a b t →
-        S.mapSub e (S.res (S.slab a b) (S.sphere t)) =
-          S.res (S.prodSeg S.S2 (S.seg a b)) (S.level S.S2 t)
-  -- "A product F × I is swept out by its levels, and a ball Bₜ by the
-  --  levels Sₛ (s < t)": not transcribed; see [A20]
+  VII1_Phi_levels : ∀ a b t : S.IPt, S.lt a b → S.inSeg a b t →            -- RC2 [A19]
+    S.mapSub (S.Phi a b) (S.res (S.slab a b) (S.sphere t)) =
+      S.res (S.prodSeg S.S2 (S.seg a b)) (S.level S.S2 t)
+  VII1_Phi_compat : ∀ (a b a' b' t : S.IPt) (G : S.Sub S.S2),               -- RC2 [A19]
+    S.interiorPt a → S.interiorPt b → S.lt a b →
+    S.inSeg a b a' → S.inSeg a b b' → S.lt a' b' → S.inSeg a' b' t →
+      S.push (S.slab a b) (S.mapSub (S.inv (S.Phi a b))
+        (S.res (S.prodSeg S.S2 (S.seg a b)) (S.inter (S.prodSub G) (S.level S.S2 t)))) =
+      S.push (S.slab a' b') (S.mapSub (S.inv (S.Phi a' b'))
+        (S.res (S.prodSeg S.S2 (S.seg a' b')) (S.inter (S.prodSub G) (S.level S.S2 t))))
+  -- the sweepouts of F × I and Bₜ are not transcribed                     [A20]
 
   -- VII2 (Morse-type general position), the case of S³
   VII2_S3 : ∀ F : S.Sub S.S3, S.surfacesAndArcs F →
@@ -635,5 +734,9 @@ structure Axioms (S : Sig.{u}) : Prop where
 
   -- VIII1 (Finite handle decomposition)
   VIII1 : ∀ M : S.Man, S.dim M = 3 → HandleBuilt S M
+  VIII1_rel : ∀ (M : S.Man) (F : S.Sub M), S.dim M = 3 →                     -- RC2
+    S.isSurface (S.carrier F) → S.le F (S.bdry M) →
+      ∃ (X : S.Man) (Fx : S.Sub X), RelBuilt S (S.carrier F) X Fx ∧
+        ∃ e : S.Iso X M, S.mapSub e Fx = F
 
 end CP
