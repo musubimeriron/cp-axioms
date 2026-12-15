@@ -1,6 +1,6 @@
 /-
   CP: Cut-and-Paste Axioms for 3-Manifold Topology
-  Canonical Text, Version 1.0 — Release Candidate 2 (December 8, 2026)
+  Canonical Text, Version 1.0 — Release Candidate 3 (December 15, 2026)
 
   A Lean 4 transcription of the statements of the 23 axioms of CP₀
   (statements only; no proofs).
@@ -24,6 +24,16 @@
       RC2 defines them by cutting (D3.0), which needs the components of a cut
       as subobjects;
     - D3.17 (orientations) and the theorems T4.33–T4.36 are not transcribed.
+  * RC3 (audit `CP_RC3_audit.md`): VII2 for S³ now has closed surfaces and
+    closed curves as admissible families (RC2's "surfaces and arcs" was false
+    in the PL model); III2 for one-sided surfaces concerns the frontier
+    cl(∂N(F) − ∂M); III2 gains models in dimensions one and two; IV1 counts
+    dimensions in the ambient manifold; V2 states the realized triples; VI4
+    states its relative version; I3 states that `prodIso f` carries G × J to
+    f(G) × J.  Deviations from RC3 are marked `[RC3-dev]`:
+    - VII3 is transcribed only for sphere levels, in the global form of the
+      standard saddle (equivalent there to the local model of RC3 by T4.37);
+      the local saddle and the sweepouts of Bₜ and F₀ × I are not transcribed.
 
   © 2026 Makoto Ozawa.  CC BY 4.0.
 -/
@@ -202,9 +212,12 @@ def orientableSurface (F : S.Man) : Prop :=
 def twoSided {M : S.Man} (F : S.Sub M) : Prop :=
   ∃ N : S.Sub M, S.isRegNbhd F N ∧ S.Isom (S.carrier N) (S.prod (S.carrier F))
 
-/-- all components of a subobject are surfaces or arcs (VII2) -/
-def surfacesAndArcs {M : S.Man} (F : S.Sub M) : Prop :=
-  ∀ C ∈ S.components (S.carrier F), S.isSurface C ∨ S.isArc C
+/-- RC3: all components of a subobject are closed surfaces or circles
+    (the admissible families of VII2 in S³; RC2's "surfaces and arcs" was
+    false in the PL model: arcs in S³ have free endpoints) -/
+def closedSurfacesAndCurves {M : S.Man} (F : S.Sub M) : Prop :=
+  ∀ C ∈ S.components (S.carrier F),
+    (S.isSurface C ∧ S.bdry C = S.empty C) ∨ S.isCircle C
 
 /-- `t` lies in the closed interval `[a, b]` -/
 def inSeg (a b t : S.IPt) : Prop := (S.lt a t ∨ a = t) ∧ (S.lt t b ∨ t = b)
@@ -405,6 +418,9 @@ structure Axioms (S : Sig.{u}) : Prop where
     S.Isom (S.carrier (S.prodSeg X J)) (S.prod X)
   I3_iso : ∀ (X Y : S.Man) (f : S.Iso X Y) (t : S.IPt),
     S.mapSub (S.prodIso f) (S.level X t) = S.level Y t
+  I3_isoSub : ∀ (X Y : S.Man) (f : S.Iso X Y) (G : S.Sub X) (J : S.Sub S.I),  -- RC3
+    S.mapSub (S.prodIso f) (S.inter (S.prodSub G) (S.prodSeg X J)) =
+      S.inter (S.prodSub (S.mapSub f G)) (S.prodSeg Y J)
   I3_twist : ∀ (X : S.Man) (g : S.Iso S.I S.I) (t t' : S.IPt),         -- [A13] RC2
     S.mapSub g (S.ptSub t) = S.ptSub t' →
       S.mapSub (S.prodTwist X g) (S.level X t) = S.level X t'
@@ -546,13 +562,31 @@ structure Axioms (S : Sig.{u}) : Prop where
         S.mapSub f (S.res N α) = S.prodSub S.c0 ∧
         S.mapSub f (S.res N (S.bdry M)) =
           S.union (S.level S.D2 S.i0) (S.level S.D2 S.i1)
+  -- RC3: local models in dimensions one and two
+  III2_pt_curve : ∀ (M : S.Man) (p N : S.Sub M), S.dim M = 1 → S.IsPt p →
+    S.disjoint p (S.bdry M) → S.isRegNbhd p N →
+      ∃ f : S.Iso (S.carrier N) S.I, S.mapSub f (S.res N p) = S.ptSub S.mid
+  III2_pt_curve_bdry : ∀ (M : S.Man) (p N : S.Sub M), S.dim M = 1 → S.IsPt p →
+    S.le p (S.bdry M) → S.isRegNbhd p N →
+      S.isArc (S.carrier N) ∧ S.inter N (S.bdry M) = p
+  III2_pt_surface : ∀ (M : S.Man) (p N : S.Sub M), S.dim M = 2 → S.IsPt p →
+    S.disjoint p (S.bdry M) → S.isRegNbhd p N → S.isDisk (S.carrier N)
+  III2_pt_surface_bdry : ∀ (M : S.Man) (p N : S.Sub M), S.dim M = 2 → S.IsPt p →
+    S.le p (S.bdry M) → S.isRegNbhd p N →
+      S.isDisk (S.carrier N) ∧ S.isArc (S.carrier (S.inter N (S.bdry M)))
+  III2_arc_surface : ∀ (M : S.Man) (α N : S.Sub M), S.dim M = 2 →
+    S.isArc (S.carrier α) → S.proper α → S.isRegNbhd α N →
+      ∃ f : S.Iso (S.carrier N) (S.prod S.I),
+        S.mapSub f (S.res N α) = S.prodSub (S.ptSub S.mid) ∧
+        S.mapSub f (S.res N (S.bdry M)) =
+          S.union (S.level S.I S.i0) (S.level S.I S.i1)
   III2_curve : ∀ (F : S.Man) (c N : S.Sub F), S.isSurface F →
     S.isCircle (S.carrier c) → S.isRegNbhd c N →
       S.isAnnulus (S.carrier N) ∨ S.isMoebius (S.carrier N)
   III2_one_sided : ∀ (M : S.Man) (F N : S.Sub M), S.dim M = 3 →
     S.isSurface (S.carrier F) → S.proper F → S.isRegNbhd F N → ¬ S.twoSided F →
-      S.connected (S.carrier (S.bdryOf N)) ∧                           -- [A10]
-      S.chi (S.carrier (S.bdryOf N)) = 2 * S.chi (S.carrier F)
+      S.connected (S.carrier (S.clDiff (S.bdryOf N) (S.bdry M))) ∧       -- RC3: frontier
+      S.chi (S.carrier (S.clDiff (S.bdryOf N) (S.bdry M))) = 2 * S.chi (S.carrier F)
   III2_two_sided : ∀ (M : S.Man) (F N : S.Sub M), S.dim M = 3 →
     S.isSurface (S.carrier F) → S.proper F → S.isRegNbhd F N → S.twoSided F →
       S.Isom (S.carrier (S.outside N)) (S.cut M F)
@@ -581,12 +615,12 @@ structure Axioms (S : Sig.{u}) : Prop where
   IV1_move : ∀ (M : S.Man) (X Y N : S.Sub M),
     S.isRegNbhd (S.inter X Y) N →
       ∃ X' : S.Sub M, S.isotopicIn N X X' ∧ S.transverse X' Y
-  IV1_dim : ∀ (M : S.Man) (X Y : S.Sub M), S.transverse X Y →
-    S.dim (S.carrier X) + S.dim (S.carrier Y) ≥ 3 →
-      S.dim (S.carrier (S.inter X Y)) + 3 =
+  IV1_dim : ∀ (M : S.Man) (X Y : S.Sub M), S.transverse X Y →          -- RC3: n = dim M
+    S.dim (S.carrier X) + S.dim (S.carrier Y) ≥ S.dim M →
+      S.dim (S.carrier (S.inter X Y)) + S.dim M =
         S.dim (S.carrier X) + S.dim (S.carrier Y)
   IV1_empty : ∀ (M : S.Man) (X Y : S.Sub M), S.transverse X Y →
-    S.dim (S.carrier X) + S.dim (S.carrier Y) < 3 → S.disjoint X Y
+    S.dim (S.carrier X) + S.dim (S.carrier Y) < S.dim M → S.disjoint X Y
   -- local models (RC2)                                                   [A11]
   IV1_models : ∀ (M : S.Man) (X Y p : S.Sub M), S.dim M = 3 → S.transverse X Y →
     S.IsPt p → S.le p (S.inter X Y) → S.disjoint p (S.bdry M) →
@@ -647,6 +681,17 @@ structure Axioms (S : Sig.{u}) : Prop where
     S.connected F → S.connected G →
     (S.orientableSurface F ↔ S.orientableSurface G) →
     S.chi F = S.chi G → S.nBdry F = S.nBdry G → S.Isom F G            -- [A16]
+  -- RC3: the realized triples
+  V2_orientable : ∀ F : S.Man, S.isSurface F → S.connected F → S.orientableSurface F →
+    S.chi F ≤ 2 - (S.nBdry F : Int) ∧ ∃ k : Int, S.chi F = (S.nBdry F : Int) + 2 * k
+  V2_nonorientable : ∀ F : S.Man, S.isSurface F → S.connected F →
+    ¬ S.orientableSurface F → S.chi F ≤ 1 - (S.nBdry F : Int)
+  V2_exists_orientable : ∀ (b : Nat) (c k : Int), c ≤ 2 - (b : Int) → c = (b : Int) + 2 * k →
+    ∃ F : S.Man, S.isSurface F ∧ S.connected F ∧ S.orientableSurface F ∧
+      S.chi F = c ∧ S.nBdry F = b
+  V2_exists_nonorientable : ∀ (b : Nat) (c : Int), c ≤ 1 - (b : Int) →
+    ∃ F : S.Man, S.isSurface F ∧ S.connected F ∧ ¬ S.orientableSurface F ∧
+      S.chi F = c ∧ S.nBdry F = b
 
   -- ### VI. Balls
 
@@ -687,7 +732,13 @@ structure Axioms (S : Sig.{u}) : Prop where
   VI4 : ∀ (M : S.Man) (B B' : S.Sub M), S.connected M →
     S.isBall (S.carrier B) → S.isBall (S.carrier B') →
     S.disjoint B (S.bdry M) → S.disjoint B' (S.bdry M) → S.isotopic B B'
-  -- the relative version (balls meeting ∂M in a disk) is omitted      [A18]
+  VI4_rel : ∀ (M : S.Man) (B B' T : S.Sub M), S.connected M →             -- RC3 [A18]
+    S.isBall (S.carrier B) → S.isBall (S.carrier B') →
+    S.isDisk (S.carrier (S.inter B (S.bdry M))) →
+    S.isDisk (S.carrier (S.inter B' (S.bdry M))) →
+    S.le T (S.bdry M) → S.connected (S.carrier T) →
+    S.le (S.inter B (S.bdry M)) T → S.le (S.inter B' (S.bdry M)) T →
+      S.isotopic B B'
 
   -- VI5 (Cone extension), n = 2, 3
   VI5_two : ∀ f : S.Iso (S.carrier (S.bdry S.D2)) (S.carrier (S.bdry S.D2)),
@@ -723,12 +774,15 @@ structure Axioms (S : Sig.{u}) : Prop where
   -- the sweepouts of F × I and Bₜ are not transcribed                     [A20]
 
   -- VII2 (Morse-type general position), the case of S³
-  VII2_S3 : ∀ F : S.Sub S.S3, S.surfacesAndArcs F →
+  VII2_S3 : ∀ F : S.Sub S.S3, S.closedSurfacesAndCurves F →
     ∃ F' : S.Sub S.S3, S.isotopic F F' ∧ S.genPos F'
   -- the cases of Bₜ and of F₀ × I are not transcribed                 [A20]
 
   -- VII3 (Models of critical pieces): transcribed as the definitions
   -- `minimumPiece`, `isSaddlePiece`, `arcMinimumPiece`, `isCriticalPiece`.
+  -- [RC3-dev] For sphere levels the global form of the standard saddle is
+  -- used (T4.37); the local saddle of RC3, needed for F₀ × I, is not
+  -- transcribed.
 
   -- ### VIII. Finiteness
 
