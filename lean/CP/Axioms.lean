@@ -1,6 +1,6 @@
 /-
   CP: Cut-and-Paste Axioms for 3-Manifold Topology
-  Canonical Text, Version 1.0 — Release Candidate 5 (December 24, 2026)
+  Canonical Text, Version 1.0 — Release Candidate 6, draft (December 25, 2026)
 
   A Lean 4 transcription of the statements of the 23 axioms of CP₀
   (statements only; no proofs).
@@ -412,7 +412,7 @@ inductive RelBuilt (S : Sig.{u}) (F : S.Man) : (X : S.Man) → S.Sub X → Prop
 structure Axioms (S : Sig.{u}) : Prop where
 
   -- ### 0. Background (§1.2, §1.3): figures form a lattice of subsets
-  -- These facts are used silently in the canonical text; here they are stated.
+  -- (stated in the canonical text since RC6; distributivity is not transcribed)
   fig_antisymm : ∀ (M : S.Man) (X Y : S.Sub M), S.le X Y → S.le Y X → X = Y
   fig_refl : ∀ (M : S.Man) (X : S.Sub M), S.le X X
   fig_trans : ∀ (M : S.Man) (X Y Z : S.Sub M), S.le X Y → S.le Y Z → S.le X Z
@@ -432,7 +432,7 @@ structure Axioms (S : Sig.{u}) : Prop where
   comp_empty : ∀ M : S.Man, S.components (S.carrier (S.empty M)) = []
   comp_iso : ∀ M N : S.Man, S.Isom M N →
     (S.components M).length = (S.components N).length
-  -- the standard objects are connected (implicit in the canonical text)
+  -- the standard objects are connected (I1, RC6)
   std_connected : S.connected S.pt ∧ S.connected S.I ∧ S.connected S.S1 ∧
     S.connected S.D2 ∧ S.connected S.S2 ∧ S.connected S.B3 ∧ S.connected S.S3
 
