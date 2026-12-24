@@ -17,7 +17,7 @@
 
 ## English summary
 
-CP is an axiom system (23 axioms in 8 groups) for cut-and-paste arguments in the topology of manifolds of dimension at most three, independent of the PL, DIFF and TOP categories, which appear as models. The canonical English text, Version 1.0 Release Candidate 4, is [CP_canonical_v1.0-rc4.md](CP_canonical_v1.0-rc4.md); an audit of RC2 with the corrections made in RC4 is [CP_RC4_audit.md](CP_RC4_audit.md) (in Japanese); a Lean 4 transcription of the axioms (RC4), type-checked with Lean 4.15.0, is in [lean/](lean/); comments during the review period are welcome via Issues.
+CP is an axiom system (23 axioms in 8 groups) for cut-and-paste arguments in the topology of manifolds of dimension at most three, independent of the PL, DIFF and TOP categories, which appear as models. The canonical English text, Version 1.0 Release Candidate 4, is [CP_canonical_v1.0-rc4.md](CP_canonical_v1.0-rc4.md); an audit of RC2 with the corrections made in RC3 is [CP_RC3_audit.md](CP_RC3_audit.md) (in Japanese); a Lean 4 transcription of the axioms (RC4), type-checked with Lean 4.15.0, is in [lean/](lean/); comments during the review period are welcome via Issues.
 
 ## 構成
 
