@@ -24,6 +24,8 @@
       RC2 defines them by cutting (D3.0), which needs the components of a cut
       as subobjects;
     - D3.17 (orientations) and the theorems T4.33–T4.36 are not transcribed.
+  * RC4: II1 has the converse for subobjects of `M｜F` (`II1_converse`); "fixing
+    pointwise" is defined (`fixes`) and used in `IV1_move_rel`.
   * RC3 (audit `CP_RC3_audit.md`): VII2 for S³ now has closed surfaces and
     closed curves as admissible families (RC2's "surfaces and arcs" was false
     in the PL model); III2 for one-sided surfaces concerns the frontier
@@ -224,6 +226,11 @@ def inSeg (a b t : S.IPt) : Prop := (S.lt a t ∨ a = t) ∧ (S.lt t b ∨ t = b
 
 /-- `t` is an interior point of `I`, i.e. `t ∈ (0, 1)` -/
 def interiorPt (t : S.IPt) : Prop := S.lt S.i0 t ∧ S.lt t S.i1
+
+/-- II3 (RC4): the isotopy `X ≃_U Y` fixes `Z` pointwise -/
+def fixes {M : S.Man} (U X Y Z : S.Sub M) : Prop :=
+  ∃ h : S.Iso M M, S.mapSub h X = Y ∧
+    ∀ p : S.Sub M, S.IsPt p → (S.le p (S.outside U) ∨ S.le p Z) → S.mapSub h p = p
 
 /-- D3.9: isotopy of isomorphisms `φ, φ′ : X → Y` -/
 def isoIsotopic {X Y : S.Man} (φ φ' : S.Iso X Y) : Prop :=
@@ -453,6 +460,14 @@ structure Axioms (S : Sig.{u}) : Prop where
         S.mapSub g (S.cutPlus M F) = S.cutPlus M' F' ∧
         S.mapSub g (S.cutMinus M F) = S.cutMinus M' F'
         -- compatibility with q, q′ is not transcribed
+  II1_converse : ∀ (M : S.Man) (F : S.Sub M) (Y : S.Sub (S.cut M F)),        -- RC4
+    S.twoSided F → S.proper F → S.codim1 F → S.proper Y →
+    S.transverse (S.res (S.bdry (S.cut M F)) (S.bdryOf Y))
+      (S.res (S.bdry (S.cut M F))
+        (S.union (S.bdryOf (S.cutPlus M F)) (S.bdryOf (S.cutMinus M F)))) →
+    S.mapSub (S.cutId M F) (S.res (S.cutPlus M F) Y) = S.res (S.cutMinus M F) Y →
+      ∃ X : S.Sub M, S.transverse X F ∧ S.cutInduced M F X = Y ∧
+        ∀ X' : S.Sub M, S.transverse X' F → S.cutInduced M F X' = Y → X' = X
 
   -- II2 (Gluing)
   II2a : ∀ (M N : S.Man) (A : S.Sub M) (B : S.Sub N)
@@ -615,6 +630,11 @@ structure Axioms (S : Sig.{u}) : Prop where
   IV1_move : ∀ (M : S.Man) (X Y N : S.Sub M),
     S.isRegNbhd (S.inter X Y) N →
       ∃ X' : S.Sub M, S.isotopicIn N X X' ∧ S.transverse X' Y
+  -- RC4: "the isotopy can be taken to fix ∂M pointwise", with the meaning of II3
+  IV1_move_rel : ∀ (M : S.Man) (X Y N : S.Sub M),
+    S.isRegNbhd (S.inter X Y) N → S.proper X → S.proper Y →
+    S.transverse (S.res (S.bdry M) (S.bdryOf X)) (S.res (S.bdry M) (S.bdryOf Y)) →
+      ∃ X' : S.Sub M, S.isotopicIn N X X' ∧ S.transverse X' Y ∧ S.fixes N X X' (S.bdry M)
   IV1_dim : ∀ (M : S.Man) (X Y : S.Sub M), S.transverse X Y →          -- RC3: n = dim M
     S.dim (S.carrier X) + S.dim (S.carrier Y) ≥ S.dim M →
       S.dim (S.carrier (S.inter X Y)) + S.dim M =
@@ -642,7 +662,7 @@ structure Axioms (S : Sig.{u}) : Prop where
     S.transverse X Y → S.IsPt p → S.le p (S.inter X Y) →
       ∃ N : S.Sub F, S.isRegNbhd p N ∧
         S.modelAt N X Y (S.prod S.I) (S.level S.I S.mid) (S.prodSub (S.ptSub S.mid))
-  -- the relative version is not transcribed
+  -- the version relative to an arbitrary closed set is not transcribed
 
   -- IV2 (Rounding corners; product neighbourhoods of disks)
   IV2a : ∀ (M : S.Man) (P Q C N : S.Sub M),

@@ -2,10 +2,10 @@
 
 結び目・3次元多様体の切り貼り論法を、PL・位相・微分のいずれの圏にも依らず、8群23個の公理から演繹する体系 CP（Cut-and-Paste）の草案です。
 
-- **正典テキスト（英語）**：[CP_canonical_v1.0-rc3.md](CP_canonical_v1.0-rc3.md) — Version 1.0 Release Candidate 3（2026-12-15）。公理・定義・定理の主張のみを凍結予定の番号で記録したもの。RC2 からの変更点は Preface にあります。旧版 [RC2](CP_canonical_v1.0-rc2.md)、[RC1](CP_canonical_v1.0-rc1.md) も残しています。
+- **正典テキスト（英語）**：[CP_canonical_v1.0-rc4.md](CP_canonical_v1.0-rc4.md) — Version 1.0 Release Candidate 4（2026-12-24）。公理・定義・定理の主張のみを凍結予定の番号で記録したもの。RC2 からの変更点は Preface にあります。旧版 [RC2](CP_canonical_v1.0-rc2.md)、[RC1](CP_canonical_v1.0-rc1.md) も残しています。
 - **RC2 の点検報告**：[CP_RC3_audit.md](CP_RC3_audit.md) — RC2 で PL モデルにおいて偽だった公理（VII2・VII3 の F₀ × I 版など）、公理の不足、未定義語、草稿の証明の穴の一覧と、RC3 での対応。
-- **Lean 4 書き下し**：[lean/](lean/) — 23公理の主張の書き下し（RC3 に準拠、Lean 4.15.0 で型検査済み。未転写の部分は lean/README.md）と、RC1 の点検メモ・RC2 の文言案。
-- **作業草稿（日本語）**：[CP_axioms_draft_v0.2.md](CP_axioms_draft_v0.2.md) — 証明・議論・点検項目を含む研究ノート（2026-12-15 時点、RC3 に準拠）。§7 に未点検・未解決の項目を列挙しています。旧版 [v0.1](CP_axioms_draft_v0.1.md) も残しています。
+- **Lean 4 書き下し**：[lean/](lean/) — 23公理の主張の書き下し（RC4 に準拠、Lean 4.15.0 で型検査済み。未転写の部分は lean/README.md）と、RC1 の点検メモ・RC2 の文言案。
+- **作業草稿（日本語）**：[CP_axioms_draft_v0.2.md](CP_axioms_draft_v0.2.md) — 証明・議論・点検項目を含む研究ノート（2026-12-24 時点、RC4 に準拠）。§7 に未点検・未解決の項目を列挙しています。旧版 [v0.1](CP_axioms_draft_v0.1.md) も残しています。
 
 ## 版の方針
 
@@ -17,7 +17,7 @@
 
 ## English summary
 
-CP is an axiom system (23 axioms in 8 groups) for cut-and-paste arguments in the topology of manifolds of dimension at most three, independent of the PL, DIFF and TOP categories, which appear as models. The canonical English text, Version 1.0 Release Candidate 3, is [CP_canonical_v1.0-rc3.md](CP_canonical_v1.0-rc3.md); an audit of RC2 with the corrections made in RC3 is [CP_RC3_audit.md](CP_RC3_audit.md) (in Japanese); a Lean 4 transcription of the axioms (RC3), type-checked with Lean 4.15.0, is in [lean/](lean/); comments during the review period are welcome via Issues.
+CP is an axiom system (23 axioms in 8 groups) for cut-and-paste arguments in the topology of manifolds of dimension at most three, independent of the PL, DIFF and TOP categories, which appear as models. The canonical English text, Version 1.0 Release Candidate 4, is [CP_canonical_v1.0-rc4.md](CP_canonical_v1.0-rc4.md); an audit of RC2 with the corrections made in RC4 is [CP_RC4_audit.md](CP_RC4_audit.md) (in Japanese); a Lean 4 transcription of the axioms (RC4), type-checked with Lean 4.15.0, is in [lean/](lean/); comments during the review period are welcome via Issues.
 
 ## 構成
 
