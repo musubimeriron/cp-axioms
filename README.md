@@ -3,7 +3,7 @@
 結び目・3次元多様体の切り貼り論法を、PL・位相・微分のいずれの圏にも依らず、8群23個の公理から演繹する体系 CP（Cut-and-Paste）の草案です。
 
 - **正典テキスト（英語）**：[CP_canonical_v1.0-rc6.md](CP_canonical_v1.0-rc6.md) — Version 1.0 Release Candidate 6（案、2026-12-25）。公理・定義・定理の主張のみを凍結予定の番号で記録したもの。RC1 以降の変更点は Preface にあります。旧版 [RC5](CP_canonical_v1.0-rc5.md)、[RC4](CP_canonical_v1.0-rc4.md)、[RC3](CP_canonical_v1.0-rc3.md)、[RC2](CP_canonical_v1.0-rc2.md)、[RC1](CP_canonical_v1.0-rc1.md) も残しています。
-- **PL モデルとの照合**：[CP_PL_model_check.md](CP_PL_model_check.md) — 23公理を文献と突き合わせた表と、VII2 の PL での直接証明の案（点検待ち）。
+- **PL モデルとの照合**：[CP_PL_model_check.md](CP_PL_model_check.md) — 23公理を文献と突き合わせた表と、VII2 の PL での直接証明の案。各公理の証明の第1稿は [CP_PL_proofs.md](CP_PL_proofs.md)（いずれも点検待ち）。
 - **RC4 の無矛盾性の点検報告**：[CP_RC5_audit.md](CP_RC5_audit.md) — RC4 は文言どおりに読むと矛盾していました（IV1）。その導出、他の公理の訂正、完全性について。
 - **RC2 の点検報告**：[CP_RC3_audit.md](CP_RC3_audit.md) — RC2 で PL モデルにおいて偽だった公理（VII2・VII3 の F₀ × I 版など）、公理の不足、未定義語、草稿の証明の穴の一覧と、RC3 での対応。
 - **Lean 4 書き下し**：[lean/](lean/) — 23公理の主張の書き下し（RC6 案に準拠、Lean 4.15.0 で型検査済み。未転写の部分は lean/README.md）と、RC1 の点検メモ・RC2 の文言案。

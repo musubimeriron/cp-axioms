@@ -14,6 +14,8 @@
 - **BB II**：Rourke–Sanderson, *Block bundles II: Transversality*, Ann. of Math. 87 (1968)。同上。
 - **Moise**：*Geometric Topology in Dimensions 2 and 3*。章題だけを確認した。定理番号は未確認。
 
+**追記（同日）.** 判定 B の行と VII2 の点検項目の証明を `CP_PL_proofs.md` に書き下した（第1稿、点検待ち）。文献の番号が未確認で残るのは、V1・V2 と PL の Alexander の定理である。書き下しの途中で、VII2 の「臨界値をちょうど一つ含む区間」に a < m < b が必要なことがわかり、RC6 案に加えた。
+
 **判定.** A：文献の番号を確認し、主張がほぼそのまま当てはまる。B：文献の定理に短い議論を補う必要がある（概略を記す）。C：番号未確認の文献、または新しい証明に依存する。
 
 ## 1. 照合表
@@ -89,7 +91,7 @@ L = S² または F₀、W = L × [0, 1]、h : W → [0, 1] を射影とする�
 
 **結論.** 得られた F は有限個の臨界値をもち、臨界片のない区間では G × [a, b]、一つの臨界値を含む区間では (G × [a, b]) ∪ Q の形である。∎（案）
 
-**点検項目**
+**点検項目**（`CP_PL_proofs.md` §9 で扱った）
 
 - P4 の 1：曲面の中の曲線の同位が、円板を横切る有限個の移動に分かれること。Hudson, *Piecewise Linear Topology* の VI 章に「isotopy by moves」の節があるが、定理の番号と仮定は未確認である。
 - P2 の 6：PL の Alexander の定理（Moise）の番号。
