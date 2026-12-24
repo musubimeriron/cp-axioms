@@ -20,7 +20,7 @@ IV1 は「部分対象 X, Y ⊑ M に対し、X を同位で動かして Y と�
 
 Lean 4 での導出は `lean/RC4_inconsistency.lean` にある。RC4 の書き下しに X ∩ X = X だけを仮定として加え、`False` を導いている。
 
-RC5 では、動かす対象を余次元が正の**固有**部分対象に限った。∂B³ は B³ の中で固有ではないので、この導出は使えない（`lean/CP/Axioms.lean` の `bdry_not_properPos`）。
+RC5 では、動かす対象を余次元が正の**固有**部分対象に限った。∂B³ は B³ の中で固有ではないので、この導出は使えない（`lean/CP/Checks.lean` の `bdry_not_properPos`）。
 
 ## 3. 正典の訂正
 

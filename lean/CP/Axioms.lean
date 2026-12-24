@@ -411,6 +411,31 @@ inductive RelBuilt (S : Sig.{u}) (F : S.Man) : (X : S.Man) → S.Sub X → Prop
 
 structure Axioms (S : Sig.{u}) : Prop where
 
+  -- ### 0. Background (§1.2, §1.3): figures form a lattice of subsets
+  -- These facts are used silently in the canonical text; here they are stated.
+  fig_antisymm : ∀ (M : S.Man) (X Y : S.Sub M), S.le X Y → S.le Y X → X = Y
+  fig_refl : ∀ (M : S.Man) (X : S.Sub M), S.le X X
+  fig_trans : ∀ (M : S.Man) (X Y Z : S.Sub M), S.le X Y → S.le Y Z → S.le X Z
+  fig_inter : ∀ (M : S.Man) (X Y Z : S.Sub M),
+    S.le Z (S.inter X Y) ↔ S.le Z X ∧ S.le Z Y
+  fig_union : ∀ (M : S.Man) (X Y Z : S.Sub M),
+    S.le (S.union X Y) Z ↔ S.le X Z ∧ S.le Y Z
+  fig_empty : ∀ (M : S.Man) (X : S.Sub M), S.le (S.empty M) X
+  fig_whole : ∀ (M : S.Man) (X : S.Sub M), S.le X (S.whole M)
+  fig_clDiff : ∀ (M : S.Man) (X Y : S.Sub M), S.clDiff X Y = S.empty M ↔ S.le X Y
+  fig_push_empty : ∀ (M : S.Man) (A : S.Sub M), S.push A (S.empty _) = S.empty M
+  sub_empty : ∀ M : S.Man, S.isSub (S.empty M)
+  sub_whole : ∀ M : S.Man, S.isSub (S.whole M) ∧ S.Isom (S.carrier (S.whole M)) M
+  sub_bdry : ∀ M : S.Man, S.isSub (S.bdry M)
+  sub_map : ∀ (M N : S.Man) (f : S.Iso M N) (X : S.Sub M),
+    S.isSub X → S.isSub (S.mapSub f X)
+  comp_empty : ∀ M : S.Man, S.components (S.carrier (S.empty M)) = []
+  comp_iso : ∀ M N : S.Man, S.Isom M N →
+    (S.components M).length = (S.components N).length
+  -- the standard objects are connected (implicit in the canonical text)
+  std_connected : S.connected S.pt ∧ S.connected S.I ∧ S.connected S.S1 ∧
+    S.connected S.D2 ∧ S.connected S.S2 ∧ S.connected S.B3 ∧ S.connected S.S3
+
   -- ### I. Construction
 
   -- I1 (Dimension and finiteness)
@@ -878,21 +903,5 @@ structure Axioms (S : Sig.{u}) : Prop where
     S.isSurface (S.carrier F) → S.le F (S.bdry M) →
       ∃ (X : S.Man) (Fx : S.Sub X), RelBuilt S (S.carrier F) X Fx ∧
         ∃ e : S.Iso X M, S.mapSub e Fx = F
-
-/-! ## A check (RC5)
-
-The derivation of `False` from RC4 took `X = Y = ∂B³` in IV1.  It is blocked:
-`∂B³` is not a proper subobject of `B³`.  (This excludes that derivation only;
-it does not prove consistency.) -/
-
-theorem bdry_not_properPos {S : Sig.{u}} (A : Axioms S)
-    (idem : ∀ (M : S.Man) (X : S.Sub M), S.inter X X = X)
-    (push_empty : ∀ (M : S.Man) (X : S.Sub M), S.push X (S.empty _) = S.empty M)
-    (ne : S.bdry S.B3 ≠ S.empty _) : ¬ S.properPos (S.bdry S.B3) := by
-  intro h
-  have h' := h.2.1
-  unfold Sig.proper Sig.bdryOf at h'
-  rw [idem, A.I2_bdry_bdry, push_empty] at h'
-  exact ne h'
 
 end CP

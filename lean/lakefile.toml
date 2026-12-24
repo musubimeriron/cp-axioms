@@ -1,0 +1,6 @@
+name = "CP"
+defaultTargets = ["CP"]
+
+[[lean_lib]]
+name = "CP"
+roots = ["CP.Axioms", "CP.Checks"]
