@@ -15,6 +15,7 @@ December 25, 2026 · Makoto Ozawa
 **Changes in Release Candidate 6.** The number of axioms remains 23, and no number changes. A comparison of the axioms with the PL literature, axiom by axiom, is recorded in `CP_PL_model_check.md`.
 - VII3 (false in the model). The disk D₀ of the local saddle was required to lie in E₃, so that the two arcs ∂E₃ ∩ D₀ lay in ∂D₀; then no surface satisfies the condition outside D, and no saddle exists. D₀ is now a disk of S² containing β in its interior.
 - IV1: a version relative to a curve C ⊂ X is added; it covers surfaces X that are not proper (for example disks whose boundary is already in position) and stratified figures P in place of Y. It is stronger than the earlier text and was used tacitly in the proof of the sphere theorem in the working draft. Its proof in the PL model is the same as that of the other versions (`CP_PL_proofs.md`, §5).
+- III1: regular neighbourhoods can be taken inside any given neighbourhood. This was used in the working draft (“a thin neighbourhood”) but not stated.
 - VII2: in the statement on intervals with one critical value m, a < m < b is required; for m = a or m = b it was false. II3: the support U may be any figure (it was used for U ∪ V).
 - I1: the standard objects are stated to be connected. §1.3: the rules for figures (inclusion, ∩, ∪, closures of complements) are stated. Both were used silently; they were found in the Lean transcription.
 - Clarifications without change of meaning: I2 (n = 0), VI2 and VI3 (the surface F′ is described by a slightly larger ball C′), VII1 (range of a, b), VII3 (a saddle is connected), D3.1, D3.6, D3.12. Problem 7.2: the remark on 2χ was wrong and is corrected. Proposition 6.2 is stated as an expectation. Section 5 and Problem 7.1 refer to the proofs of the working draft that are under review.
@@ -126,7 +127,7 @@ CP₀ consists of 23 axioms in eight groups. Their labels are frozen.
 
 ### III. Regular neighbourhoods
 
-**III1 (Existence and uniqueness).** Being a regular neighbourhood is a relation between subobjects N and X of M; N(X) denotes any regular neighbourhood of X. For every subobject X ⊑ M there is a regular neighbourhood N(X) ⊑ M, of the dimension of M, with X ⊂ int N(X); here, also when X meets ∂M, this means X ∩ cl(M − N(X)) = ∅. Any two regular neighbourhoods N, N′ contain a third one in N ∩ N′, and N, N′ are isotopic by an isotopy fixing X.
+**III1 (Existence and uniqueness).** Being a regular neighbourhood is a relation between subobjects N and X of M; N(X) denotes any regular neighbourhood of X. For every subobject X ⊑ M there is a regular neighbourhood N(X) ⊑ M, of the dimension of M, with X ⊂ int N(X); here, also when X meets ∂M, this means X ∩ cl(M − N(X)) = ∅. Regular neighbourhoods can be taken arbitrarily small: every figure U of M with X ∩ cl(M − U) = ∅ contains a regular neighbourhood of X. Any two regular neighbourhoods N, N′ contain a third one in N ∩ N′, and N, N′ are isotopic by an isotopy fixing X.
 
 **III2 (Local models).** Regular neighbourhoods are isomorphic to the following models.
 

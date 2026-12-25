@@ -1,6 +1,6 @@
 /-
   CP: Cut-and-Paste Axioms for 3-Manifold Topology
-  Canonical Text, Version 1.0 — Release Candidate 6, draft (December 25, 2026)
+  Canonical Text, Version 1.0 — Release Candidate 6 (December 25, 2026)
 
   A Lean 4 transcription of the statements of the 23 axioms of CP₀
   (statements only; no proofs).
@@ -640,6 +640,8 @@ structure Axioms (S : Sig.{u}) : Prop where
     S.isSub N ∧ (X ≠ S.empty M → S.dim (S.carrier N) = S.dim M) ∧ S.le X N                           -- [A09]
   III1_interior : ∀ (M : S.Man) (X N : S.Sub M), S.isRegNbhd X N →
     S.disjoint X (S.outside N)                                          -- RC5
+  III1_small : ∀ (M : S.Man) (X U : S.Sub M), S.isSub X →              -- RC6
+    S.disjoint X (S.outside U) → ∃ N : S.Sub M, S.isRegNbhd X N ∧ S.le N U
   III1_unique : ∀ (M : S.Man) (X N N' : S.Sub M),
     S.isRegNbhd X N → S.isRegNbhd X N' →
       (∃ N'' : S.Sub M, S.isRegNbhd X N'' ∧ S.le N'' (S.inter N N')) ∧

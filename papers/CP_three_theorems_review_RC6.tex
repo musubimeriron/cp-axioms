@@ -98,7 +98,7 @@ Dehn の補題とループ定理では、2重被覆だけの塔を使う。Dehn 
 
 \begin{center}\small\begin{tabular}{p{.4\linewidth}p{.5\linewidth}}\toprule
 \textbf{場所} & \textbf{変更}\\\midrule
-§2.1 & IV1 を固有な部分対象に限り、{\bfseries\boldmath 曲線を固定する版}を加えた。III2, IV2(b) の仮定を明記した\\
+§2.1 & IV1 を固有な部分対象に限り、{\bfseries\boldmath 曲線を固定する版}を加えた。III1 に、正則近傍をいくらでも細くとれることを明記した。III2, IV2(b) の仮定を明記した\\
 \hyperlink{r5.4d}{定義\,5.4}、\hyperlink{r5.5l}{補題\,5.5} & 壁の特異線の近くの形を定義に含め、証明を書き直した\\
 \hyperlink{r5.5bl}{補題\,5.5b} & 円板を 2-, 3-ハンドルの外へ押し出す操作をやめ、語を双対の図形との交わりで読むことにした\\
 \hyperlink{r5.8l}{補題\,5.8} (K1) & 円板を横断線と横断的にする手順を書いた\\
@@ -110,7 +110,7 @@ Dehn の補題とループ定理では、2重被覆だけの塔を使う。Dehn 
 
 \subsection{\texorpdfstring{使う公理}{使う公理}}
 
-公理の正式な文言は、正典 [CP] の英語版（Version 1.0 Release Candidate 6、案）である。ここでは、本稿で使うものだけを、使う形で要約する。以下、多様体はすべてコンパクトで、次元は 3 以下である。$X \sqsubseteq  M$ は、$X$ が $M$ の部分対象、すなわち部分多様体であることを表す。$X$ が{\bfseries\boldmath 固有}とは、$\partial X = X \cap  \partial M$ であることをいう。部分対象の和・共通部分・差の閉包を有限回とって得られるものを{\bfseries\boldmath 図形}と呼ぶ。$I$ の両端を 0, 1、中点を $m$ と書く。
+公理の正式な文言は、正典 [CP] の英語版（Version 1.0 Release Candidate 6）である。ここでは、本稿で使うものだけを、使う形で要約する。以下、多様体はすべてコンパクトで、次元は 3 以下である。$X \sqsubseteq  M$ は、$X$ が $M$ の部分対象、すなわち部分多様体であることを表す。$X$ が{\bfseries\boldmath 固有}とは、$\partial X = X \cap  \partial M$ であることをいう。部分対象の和・共通部分・差の閉包を有限回とって得られるものを{\bfseries\boldmath 図形}と呼ぶ。$I$ の両端を 0, 1、中点を $m$ と書く。
 
 \begin{itemize}
 \item {\bfseries\boldmath I1.}\ 多様体の成分は有限個である。連結な1次元多様体は $I$ または $S^{1}$ に同型である。
@@ -119,7 +119,7 @@ Dehn の補題とループ定理では、2重被覆だけの塔を使う。Dehn 
 \item {\bfseries\boldmath II2（貼り合わせ）.}\ 境界の部分 $A, B$ と同型 $\varphi  : A \to  B$ により、$M$ と $N$ を貼った多様体がある。貼る写像を同位で変えても、同型類は変わらない。両側の同型が貼る写像と両立すれば、貼り合わせの同型に延長する。同じ多様体の、交わらない二つの境界部分を貼ることもできる。
 \item {\bfseries\boldmath II3（同位）.} $X$ が $Y$ に、$U$ に台をもつ同位で移るなら、$M$ の自己同型 $h$ で、$h(X) = Y$ であり、$U$ の外の各点を動かさないものがある。同位が $Z$ を動かさないとは、$h$ が $Z$ の各点も動かさないように選べることをいう。
 \item {\bfseries\boldmath II4（Euler 標数）.} $\chi $ は同型不変で、$\chi $(点) $= 1, \chi (X \times  I) = \chi (X)$、$A$ に沿う貼り合わせで $\chi (M) + \chi (N) - \chi (A)$ となる。
-\item {\bfseries\boldmath III1（正則近傍）.}\ 部分対象 $X$ は正則近傍 $N(X)$ をもち、それは $X$ を動かさない同位を除いて一意である。
+\item {\bfseries\boldmath III1（正則近傍）.}\ 部分対象 $X$ は正則近傍 $N(X)$ をもち、それは $X$ を動かさない同位を除いて一意である。$X$ のどんな近傍も、$X$ の正則近傍を含む（「細くとる」はこの意味である）。
 \item {\bfseries\boldmath III2（局所模型）.}\ 余次元1の固有部分対象 $F$ が{\bfseries\boldmath 2面的}とは、$N(F)$ が $F \times  I$ の形であることをいう。連結な $F$ がそうでないとき{\bfseries\boldmath 1面的}という。曲面の単純閉曲線の近傍は円環または Möbius 帯である。3次元多様体の固有円板は2面的である。1面的な固有曲面 $F$ の横断境界 $\operatorname{cl}(\partial N(F) - \partial M)$ は連結で、その Euler 標数は $2\chi (F)$ である。$\partial M$ の部分曲面 $G$ はカラー $G \times  I$ をもつ。
 \item {\bfseries\boldmath III3.} $\operatorname{int} M$ の単純閉曲線の近傍は、ソリッドトーラスまたはソリッドクラインボトルである。
 \item {\bfseries\boldmath IV1（横断化）.} $X, Y$ を余次元が正の固有部分対象とする。$X$ を、$X \cap  Y$ の与えられた近傍に台をもつ同位で動かして、$Y$ と横断的にできる。横断的な二曲面は、有限個の互いに交わらない円周と固有弧で交わる。境界がすでに横断的なら、$\partial M$ を動かさずにできる（{\bfseries\boldmath 境界固定版}）。すでに横断的な部分は動かさなくてよい。曲面の中の曲線、曲線の中の点についても同様である。
@@ -1314,7 +1314,7 @@ $\Theta $ は $\tilde{N}$ の断片の内部にある。$U$ の芯は $E_{0}$ �
 \addcontentsline{toc}{section}{文献}
 
 \begin{itemize}
-\item[][CP] M. Ozawa, \textsl{CP: Cut-and-Paste Axioms for 3-Manifold Topology, Canonical Text, Version 1.0, Release Candidate 6 (draft)} (2026). [CP-R] の \texttt{CP\_canonical\_v1.0-rc6.md}。
+\item[][CP] M. Ozawa, \textsl{CP: Cut-and-Paste Axioms for 3-Manifold Topology, Canonical Text, Version 1.0, Release Candidate 6} (2026). [CP-R] の \texttt{CP\_canonical\_v1.0-rc6.md}。
 \item[][CP-R] リポジトリ: \url{https://github.com/musubimeriron/cp-axioms}
 \item[][CP-W] 小沢誠, 切り貼り幾何学の公理系 CP（草案 v0.2）. [CP-R] の \texttt{CP\_axioms\_draft\_v0.2.md}。
 \item[][D] M. J. Dunwoody, An equivariant sphere theorem, Bull. London Math. Soc. 17 (1985), 437–448.
