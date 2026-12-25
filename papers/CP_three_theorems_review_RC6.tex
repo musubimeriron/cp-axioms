@@ -1,0 +1,1329 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,array}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[BoldFont={Noto Serif CJK JP Bold},ItalicFont={Noto Sans CJK JP},Scale=.93]
+\setmonofont{DejaVu Sans Mono}[Scale=.8]
+\XeTeXlinebreaklocale "ja" \XeTeXlinebreakskip=0pt plus .06em minus .01em
+\usepackage{xcolor,tikz,mdframed,caption}
+\usetikzlibrary{arrows.meta,patterns}
+\usepackage[unicode,hidelinks,pdftitle={CP における Dehn の補題・ループ定理・球面定理（点検用原稿）},pdfauthor={小沢 誠}]{hyperref}
+\newcommand{\jq}{\hskip .14em plus .05em minus .03em\relax}
+\newcommand{\qed}{\hfill$\square$}
+\newenvironment{stmt}{\par\medskip\begin{mdframed}[linewidth=1.4pt,leftline=true,rightline=false,topline=false,bottomline=false,innerleftmargin=9pt,innerrightmargin=0pt,innertopmargin=1pt,innerbottommargin=2pt,skipabove=4pt,skipbelow=5pt,linecolor=black!55]\begingroup\mdfsetup{linewidth=1.4pt}}{\endgroup\end{mdframed}\par\smallskip}
+\mdfsetup{linewidth=1.4pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=1.6em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}\linespread{1.32}\emergencystretch=3em
+\renewcommand{\contentsname}{目次}\renewcommand{\figurename}{図}\captionsetup{font=small,labelsep=quad}
+\hypersetup{bookmarksnumbered}
+\title{\bfseries 切り貼りの公理系 CP における\\Dehn の補題・ループ定理・球面定理\\[4pt]\large ― 点検用原稿・改訂版 ―}
+\author{小沢 誠\\\normalsize 駒澤大学}\date{2026年12月25日}
+\begin{document}\maketitle
+\begin{center}\begin{minipage}{.88\linewidth}\small\textbf{概要.}\quad 切り貼りの公理系 CP は、3次元以下の多様体の切断・貼り合わせ・正則近傍などを基本の言葉とし、写像・基本群・ホモロジー群・被覆空間を含まない。本稿では、Dehn の補題、ループ定理、球面定理を、この体系の命題として有限のデータで述べ、証明する。Dehn の補題とループ定理は、これまでの公理だけで証明する。球面定理では、横断化の公理に加えた「曲線を固定する版」も使う。Dehn の補題とループ定理には2重被覆だけを、球面定理には普遍被覆の有限な断片だけを使う。証明は第三者の点検をまだ受けておらず、本稿はその点検のために用意したものである。\end{minipage}\end{center}
+\tableofcontents\newpage
+\section{\texorpdfstring{はじめに}{はじめに}}
+
+\subsection{\texorpdfstring{主な結果}{主な結果}}
+
+CP（Cut-and-Paste）は、3次元以下の多様体の切り貼りの論法を、PL・微分・位相の各圏によらずに述べるための公理系で、8群23個の公理からなる [CP]。基本的な言葉は、多様体、部分対象、切断、貼り合わせ、正則近傍、同位、Euler 標数などであり、写像・基本群・ホモロジー群・被覆空間は含まない。この公理だけからなる体系を CP$_0$ と書く。
+
+本稿の目的は、Papakyriakopoulos の三つの定理が CP$_0$ の命題として述べられ、CP$_0$ の中で証明できることを示すことである。
+
+\begin{itemize}
+\item {\bfseries\boldmath Dehn の補題（\hyperlink{r3.8t}{定理\,3.8}）.}\ 境界の単純閉曲線 $c$ を張る特異円板があれば、$c$ を張る埋め込まれた固有円板がある。
+\item {\bfseries\boldmath ループ定理（\hyperlink{r4.8t}{定理\,4.8}、\hyperlink{r4.17c}{系\,4.17}）.} $\partial M$ の成分 $F$ について、$F$ が埋め込まれた円板で圧縮できることと、境界の語が $F$ で自明でない特異円板があることは同値である。
+\item {\bfseries\boldmath 球面定理（\hyperlink{r7.4t}{定理\,7.4}）.}\ 向き付け可能な $M$ に自明でない特異球面があれば、$M$ の中に自明でない埋め込まれた球面がある。
+\end{itemize}
+
+特に、結び目の外部の特異球面はすべて自明である（\hyperlink{r7.6c}{系\,7.6}）。
+
+\subsection{\texorpdfstring{方法}{方法}}
+
+写像を使わずに特異円板や特異球面を述べるため、次の有限のデータを使う。
+
+\begin{center}\small\begin{tabular}{p{.34\linewidth}p{.40\linewidth}p{.18\linewidth}}\toprule
+\textbf{通常の言葉} & \textbf{本稿での言葉} & \textbf{場所}\\\midrule
+特異円板 $D \to  M$ & 円板のハンドルから3次元のハンドルへの割り当て & \hyperlink{r3.1d}{定義\,3.1}\\
+2重被覆 & ハンドルを2枚ずつ用意して貼り直した多様体 & \hyperlink{r3.2d}{定義\,3.2}\\
+基本群の正規部分群 & 1-ハンドルをたどる閉じた語の、正規な類 & \hyperlink{r4.1d}{定義\,4.1}\\
+普遍被覆 & その有限な断片の全体（一つの対象とはみなさない） & \hyperlink{r5.1d}{定義\,5.1}\\
+$\pi _{2}(M) = H_{2}(\tilde{M})$ の元 & 断片の 2-ハンドルへの整数の割り当て（輪体） & \hyperlink{r5.7d}{定義\,5.7}, 5.11\\
+\bottomrule\end{tabular}\end{center}
+
+Dehn の補題とループ定理では、2重被覆だけの塔を使う。Dehn の補題をこの方法で示したのは Shapiro と Whitehead（1958）である。球面定理では、塔を上る段で普遍被覆の有限な断片を使い、降りる段で Dunwoody（1985）の、重みが最小の球面の方法を使う。
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize},b/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,fill=white},t/.style={b,very thick,fill=black!5},>=Latex]
+\node[b] (ax) at (0,0) {§2 公理と命題};
+\node[b] (cov) at (-4.6,-1.6) {補題 3.5\\2重被覆の存在};
+\node[b] (low) at (-4.6,-3.3) {補題 3.7\\円板を降ろす};
+\node[t] (dehn) at (-4.6,-5.0) {定理 3.8\\Dehn の補題};
+\node[b] (pl) at (0,-1.6) {補題 4.4\\平面的な曲面};
+\node[b] (arc) at (0,-3.3) {補題 4.6\\弧の交わりを消す};
+\node[t] (loop) at (0,-5.0) {定理 4.8\\ループ定理};
+\node[b] (ess) at (0,-6.7) {定理 4.16\\本質的な曲線の語};
+\node[b] (wall) at (4.8,-1.6) {補題 5.5\\重みつきの壁};
+\node[b] (par) at (4.8,-3.3) {補題 6.6, 6.7\\最小の球面の取り替え};
+\node[b] (desc) at (4.8,-5.0) {定理 6.9\\球面を降ろす};
+\node[b] (top) at (4.8,-6.7) {補題 5.10, 7.3\\塔と頂上での分解};
+\node[t] (sph) at (4.8,-8.4) {定理 7.4\\球面定理};
+\node[t] (eq) at (0,-8.4) {系 4.17\\ループ定理の同値な形};
+\draw[->] (ax)--(cov); \draw[->] (ax)--(pl); \draw[->] (ax)--(wall);
+\draw[->] (cov)--(low); \draw[->] (low)--(dehn);
+\draw[->] (pl)--(arc); \draw[->] (arc)--(loop); \draw[->] (loop)--(ess); \draw[->] (ess)--(eq);
+\draw[->] (low)--(arc); \draw[->] (wall)--(par); \draw[->] (par)--(desc); \draw[->] (desc)--(top); \draw[->] (top)--(sph);
+\draw[->] (cov) to[out=-15,in=165] (loop); \draw[->] (loop) to[out=-160,in=160] (eq);
+\end{tikzpicture}
+\caption{主な主張の依存関係（概略）。このほか、補題 3.5 と補題 4.4 は §5 と §7 でも使う。系 4.17 は定理 4.8 と定理 4.16 の両方を使う。}
+\end{figure}
+
+
+\subsection{\texorpdfstring{この原稿の位置づけ}{この原稿の位置づけ}}
+
+{\bfseries\boldmath この原稿は、点検していただくためのものである。}証明は 2026年12月24日に書かれ、翌日に改訂された（§1.4）。著者以外の点検も、機械による検証も、まだ受けていない。証明の作成には AI（Claude, Anthropic）の支援を受けた。各定理は、点検が済むまで、証明の草稿として読んでいただきたい。
+
+特に見ていただきたい箇所を付録\,A にまとめた。定理の番号と、作業草稿 [CP-W] の番号の対応は付録\,C にある。
+
+三つの定理そのものは古典的によく知られている。問われているのは、主張の真偽ではなく、次の二点である。
+
+\begin{itemize}
+\item 有限のデータによる述べ方が、古典的な定理を正しく表しているか。
+\item 証明の各段が、§2 の公理と命題だけで成り立っているか。
+\end{itemize}
+
+\subsection{\texorpdfstring{初版からの変更}{初版からの変更}}
+
+初版（2026年12月24日、\texttt{CP\_three\_theorems\_review.pdf}）は正典の Release Candidate 4 によっていた。その後、RC4 の公理 IV1 は、文言どおりに読むと他の公理と矛盾することがわかった（固有でない部分対象を除いていなかった）。本稿は、これを訂正した Release Candidate 6 による。節・定理の番号は初版と同じである。
+
+\begin{center}\small\begin{tabular}{p{.4\linewidth}p{.5\linewidth}}\toprule
+\textbf{場所} & \textbf{変更}\\\midrule
+§2.1 & IV1 を固有な部分対象に限り、{\bfseries\boldmath 曲線を固定する版}を加えた。III2, IV2(b) の仮定を明記した\\
+\hyperlink{r5.4d}{定義\,5.4}、\hyperlink{r5.5l}{補題\,5.5} & 壁の特異線の近くの形を定義に含め、証明を書き直した\\
+\hyperlink{r5.5bl}{補題\,5.5b} & 円板を 2-, 3-ハンドルの外へ押し出す操作をやめ、語を双対の図形との交わりで読むことにした\\
+\hyperlink{r5.8l}{補題\,5.8} (K1) & 円板を横断線と横断的にする手順を書いた\\
+\bottomrule\end{tabular}\end{center}
+
+§3 と §4（Dehn の補題とループ定理）の証明は変わっていない。そこで IV1 を使う対象は固有なものだけで、曲線を固定する版は使わない。曲線を固定する版を使うのは、\hyperlink{r5.5l}{補題\,5.5}と $5.5b$ だけであり、球面定理はこれに依存する。
+
+\section{\texorpdfstring{準備}{準備}}
+
+\subsection{\texorpdfstring{使う公理}{使う公理}}
+
+公理の正式な文言は、正典 [CP] の英語版（Version 1.0 Release Candidate 6、案）である。ここでは、本稿で使うものだけを、使う形で要約する。以下、多様体はすべてコンパクトで、次元は 3 以下である。$X \sqsubseteq  M$ は、$X$ が $M$ の部分対象、すなわち部分多様体であることを表す。$X$ が{\bfseries\boldmath 固有}とは、$\partial X = X \cap  \partial M$ であることをいう。部分対象の和・共通部分・差の閉包を有限回とって得られるものを{\bfseries\boldmath 図形}と呼ぶ。$I$ の両端を 0, 1、中点を $m$ と書く。
+
+\begin{itemize}
+\item {\bfseries\boldmath I1.}\ 多様体の成分は有限個である。連結な1次元多様体は $I$ または $S^{1}$ に同型である。
+\item {\bfseries\boldmath I3.}\ 曲面 $X$ に対し積 $X \times  I$ がある。$D^{2} \cong  I \times  I, B^{3} \cong  D^{2} \times  I$ である。曲面の同型 $h$ は積の同型 $h \times  \operatorname{id}$ を誘導する。
+\item {\bfseries\boldmath II1（切断）.} 2面的な余次元1の固有部分対象 $F$ に沿って $M$ を切った $M$｜$F$ がある。$F$ と横断的な部分対象は、$M$｜$F$ の部分対象を誘導する。逆に、$M$｜$F$ の固有部分対象で、境界が $\partial F_{+} \cup  \partial F_{-}$ と横断的であり、$F$ の二つのコピーの上で対応するものは、$M$ の部分対象からただ一通りに誘導される。
+\item {\bfseries\boldmath II2（貼り合わせ）.}\ 境界の部分 $A, B$ と同型 $\varphi  : A \to  B$ により、$M$ と $N$ を貼った多様体がある。貼る写像を同位で変えても、同型類は変わらない。両側の同型が貼る写像と両立すれば、貼り合わせの同型に延長する。同じ多様体の、交わらない二つの境界部分を貼ることもできる。
+\item {\bfseries\boldmath II3（同位）.} $X$ が $Y$ に、$U$ に台をもつ同位で移るなら、$M$ の自己同型 $h$ で、$h(X) = Y$ であり、$U$ の外の各点を動かさないものがある。同位が $Z$ を動かさないとは、$h$ が $Z$ の各点も動かさないように選べることをいう。
+\item {\bfseries\boldmath II4（Euler 標数）.} $\chi $ は同型不変で、$\chi $(点) $= 1, \chi (X \times  I) = \chi (X)$、$A$ に沿う貼り合わせで $\chi (M) + \chi (N) - \chi (A)$ となる。
+\item {\bfseries\boldmath III1（正則近傍）.}\ 部分対象 $X$ は正則近傍 $N(X)$ をもち、それは $X$ を動かさない同位を除いて一意である。
+\item {\bfseries\boldmath III2（局所模型）.}\ 余次元1の固有部分対象 $F$ が{\bfseries\boldmath 2面的}とは、$N(F)$ が $F \times  I$ の形であることをいう。連結な $F$ がそうでないとき{\bfseries\boldmath 1面的}という。曲面の単純閉曲線の近傍は円環または Möbius 帯である。3次元多様体の固有円板は2面的である。1面的な固有曲面 $F$ の横断境界 $\operatorname{cl}(\partial N(F) - \partial M)$ は連結で、その Euler 標数は $2\chi (F)$ である。$\partial M$ の部分曲面 $G$ はカラー $G \times  I$ をもつ。
+\item {\bfseries\boldmath III3.} $\operatorname{int} M$ の単純閉曲線の近傍は、ソリッドトーラスまたはソリッドクラインボトルである。
+\item {\bfseries\boldmath IV1（横断化）.} $X, Y$ を余次元が正の固有部分対象とする。$X$ を、$X \cap  Y$ の与えられた近傍に台をもつ同位で動かして、$Y$ と横断的にできる。横断的な二曲面は、有限個の互いに交わらない円周と固有弧で交わる。境界がすでに横断的なら、$\partial M$ を動かさずにできる（{\bfseries\boldmath 境界固定版}）。すでに横断的な部分は動かさなくてよい。曲面の中の曲線、曲線の中の点についても同様である。
+\item {\bfseries\boldmath IV1（曲線を固定する版）.} 3次元多様体 $M$ の図形 $P$ が{\bfseries\boldmath 層をもつ}とは、有限集合 $P_{0}$ と図形 $P_{0} \subset  P_{1} \subset  P$ があって、$\operatorname{int} M$ の中で、$P_{1} - P_{0}$ の各点の近くでは $P$ が（0 から出る有限本の弧の和）${}\times  I$ で $P_{1}$ が $\{0\} \times  I$ の形、$P - P_{1}$ の各点の近くでは $P$ が曲面であることをいう。$X \subset  \operatorname{int} M$ を曲面・曲線・有限集合のどれかとし、$C \sqsubseteq  X$ を、次元が $X$ より小さく $\partial X$ を含む部分対象で、$P_{1}$ と交わらず、$P - P_{1}$ と横断的である（$C$ が有限集合なら $P$ と交わらない）ものとする。$Z$ を次元 1 以下の図形で $Z \cap  X \subset  C$ とする。このとき、$C$ と $Z$ を各点で固定する同位で $X$ を動かして、$P_{0}$ を避け、$P_{1}$ とは有限個の点で（$X$ が曲線・有限集合なら交わらず）$D^{2} \times  \{m\}$ の形で横断的に交わり、$P - P_{1}$ とは横断的に交わる（$X$ が有限集合なら $P$ と交わらない）ようにできる。このとき $X$ を $P$ に関して{\bfseries\boldmath よい位置にある}という。また、曲面の内部の弧は、両端を固定する同位で、与えられた有限個の曲線と点の和と、有限個の点でだけ交わるようにできる（$n = 2$）。
+\item {\bfseries\boldmath IV2(b)（円板の積近傍）.}\ 円板 $D$ の内部が曲面 $F$ と $\partial M$ に交わらないとする（内部型では $\partial D \subset  \operatorname{int} F$、境界型では $F$ は固有で $D \cap  F$ は $F$ の固有弧とする）。$D \cap  F = \partial D$ のとき（{\bfseries\boldmath 内部型}）、または $\partial D$ が二つの弧 $D \cap  F, D \cap  \partial M$ の和のとき（{\bfseries\boldmath 境界型}）、任意に細い積近傍 $D \times  I$ で、$F$ との交わりが $(D \cap  F) \times  I$、$\partial M$ との交わりが $(D \cap  \partial M) \times  I$ であるものがある。
+\item {\bfseries\boldmath V1.} (a) $S^{2}$ の単純閉曲線は $S^{2}$ を二つの円板に分ける。(b) $D^{2}$ の固有弧は $D^{2}$ を二つの円板に分ける。(c) $\operatorname{int} D^{2}$ の単純閉曲線は $D^{2}$ を円板と円環に分ける。(d) 連結な曲面の境界の異なる2点は、固有弧で結べる。
+\item {\bfseries\boldmath V2（曲面の分類）.}\ コンパクトで連結な曲面は、向き付け可能性、$\chi $、境界成分の個数 $b$ で決まる。向き付け可能なら $\chi  \le  2 - b, \chi  \equiv  b \pmod{2}$、向き付け不可能なら $\chi  \le  1 - b$ である。
+\item {\bfseries\boldmath VI1.}\ 二つの球体を境界の円板に沿って貼ると球体になる。
+\item {\bfseries\boldmath VI5.} $n = 2, 3$ について、$\partial B^{n}$ の自己同型は $B^{n}$ の自己同型に延長する。
+\item {\bfseries\boldmath VII2（掃引に関する一般の位置）.} $S^{3}$、球体、および $F_{0} \times  I$（$F_{0}$ はコンパクトで連結な向き付け可能曲面）の中の閉曲線と曲面は、同位により、有限個の臨界準位を除いて準位と横断的で、臨界準位の間では垂直である位置に置ける。閉曲線の臨界片は、準位の弧 $J$ に対する $\partial (J \times  [m, b]) - J \times  \{b\}$ の形（極小）か、その上下反転（極大）である。
+\item {\bfseries\boldmath VIII1.} 3次元多様体は、有限個の球体から、1-, 2-, 3-ハンドルを貼って得られる。
+\end{itemize}
+
+\subsection{\texorpdfstring{定義}{定義}}
+
+\begin{stmt}\hypertarget{r2.1d}{\textbf{定義\,2.1}}\quad 
+
+\begin{itemize}
+\item (1) 多様体が{\bfseries\boldmath 連結}とは、空でなく、空でない二つの多様体の非交和に同型でないことをいう。
+\item (2) 曲面 $F$ の2面的な単純閉曲線 $c$ が{\bfseries\boldmath 本質的でない}とは、$F$｜$c$ のある成分が、$c$ のコピーを境界とする円板であることをいう。そうでないとき{\bfseries\boldmath 本質的}という。1面的な単純閉曲線は本質的とする。
+\item (3) $\partial M$ の、球面でない成分 $F$ が{\bfseries\boldmath 圧縮可能}とは、$M$ の固有円板 $D$ で、$\partial D$ が $F$ の中で本質的なものがあることをいう。このような $D$ を圧縮円板と呼ぶ。
+\item (4) 曲面が{\bfseries\boldmath 向き付け可能}とは、Möbius 帯を含まないことをいう。3次元多様体 $M$ が向き付け可能とは、$\operatorname{int} M$ のすべての単純閉曲線の近傍がソリッドトーラスであることをいう。
+\item (5) 曲面の{\bfseries\boldmath ハンドル分解}とは、0-ハンドル（円板）、1-ハンドル $I \times  J$（$\partial I \times  J$ に沿って貼る円板）、2-ハンドル（境界全体に沿って貼る円板）への分解をいう。
+\end{itemize}
+
+\end{stmt}
+3次元多様体のハンドルは球体 $D^{2} \times  I$ で、1-ハンドルは $D^{2} \times  \partial I$（{\bfseries\boldmath 足}）、2-ハンドルは $\partial D^{2} \times  I$（{\bfseries\boldmath 貼り付け円環}）、3-ハンドルは境界全体に沿って貼る。1-ハンドルの中央の円板 $D^{2} \times  \{m\}$ を{\bfseries\boldmath 余核}と呼ぶ。
+
+\subsection{\texorpdfstring{使う命題}{使う命題}}
+
+次の命題は、作業草稿 [CP-W] で CP$_0$ から証明されている。(a), (b) は Alexander の定理である。
+
+\begin{stmt}\hypertarget{r2.2p}{\textbf{命題\,2.2}}\quad (a) $S^{3}$ の球面は、$S^{3}$ を二つの球体に分ける。(b) 球体の中の球面は球体を囲む。(c) 球体の固有円板は、球体を二つの球体に分ける。球体の境界の、互いに交わらない閉曲線の族は、球体の中で互いに交わらない円板の族を張り、その張り方は、境界を保つ自己同型を除いて一通りである。
+
+\end{stmt}
+\begin{stmt}\hypertarget{r2.3l}{\textbf{補題\,2.3}}{\bfseries （階段の形）}\quad $D^{2} \times  I$ の内部の単純閉曲線 $u$ は、自己同型により次の形に移る：相異なる準位 $m_{1}, \dots , m_{N}$ の弧 $J_{i} \times  \{m_{i}\}$ と、それらを順に結ぶ垂直な線分 $\{x_{i}\} \times  [m_{i}, m_{i+1}]$（または $[m_{i+1}, m_{i}]$）の和。
+
+\end{stmt}
+{\itshape 証明.} VII2 により $u$ を掃引に関して一般の位置に置く。$u$ は、極小と極大の臨界片と、垂直な線分の和である。極小 $\partial (J \times  [m, b]) - J \times  \{b\}$ は、弧 $J \times  \{m\}$ と二本の垂直な線分の和である。極大も同様である。臨界準位の間で、垂直な線分は $\{$\jq 点\jq $\} \times  [a, b]$ の形である。同じ準位に二つ以上の弧があれば、少し上下に動かして準位を相異なるものにする。\qed 
+
+次の命題は、\hyperlink{r4.10c}{系\,4.10}と\hyperlink{r4.18c}{系\,4.18}だけで使う。[CP-W] に証明があるが、まだ点検中である。
+
+\begin{stmt}\hypertarget{r2.4p}{\textbf{命題\,2.4}}\quad $S^{3}$ の結び目 $K$ について、$K$ が円板を張ること、$\partial E(K)$ が圧縮可能であること、$E(K)$ がソリッドトーラスであることは同値である。ここで $E(K)$ は $K$ の外部である。
+
+
+\end{stmt}
+\section{\texorpdfstring{Dehn の補題}{Dehn の補題}}
+
+本節では、Shapiro–Whitehead（1958）の証明を CP$_0$ の対象だけで書き直す。要点は次の三つである。
+
+\begin{itemize}
+\item 特異円板は、円板のハンドルから3次元のハンドルへの割り当てとして書く（\hyperlink{r3.1d}{定義\,3.1}）。写像という新しい種も、2次元複体の正則近傍も使わない。
+\item 証明に要る被覆は2重被覆だけで、ハンドルを2枚ずつ用意して貼り直せば作れる（\hyperlink{r3.2d}{定義\,3.2}）。
+\item 2重被覆の存在は、Euler 標数の数え上げで出る（\hyperlink{r3.5l}{補題\,3.5}）。
+\end{itemize}
+
+\subsection{\texorpdfstring{特異円板}{特異円板}}
+
+\begin{stmt}\hypertarget{r3.1ad}{\textbf{定義\,3.1a}}{\bfseries （ハンドル体系）}\quad 3次元多様体 $V$ の{\bfseries\boldmath ハンドル体系} $\mathcal H$ とは、$V$ を 0-ハンドル、1-ハンドル、2-ハンドルの順に有限個貼って得る表示で（VIII1 の意味。3-ハンドルは使わない）、次を満たすものである。各 2-ハンドルの貼り付け円環は、各 1-ハンドル $D^{2} \times  I$ と (弧) ${}\times  I$ の形の長方形（{\bfseries\boldmath 通過}）でだけ交わり、少なくとも一つの通過をもつ。通過は円環を横切る。すなわち、その二つの長辺 (点) ${}\times  I$ は円環 $\partial D^{2} \times  I$ の境界 $\partial D^{2} \times  \partial I$ に含まれ、二つの短辺は円環の固有弧である。0-ハンドルの和と 1-ハンドルの和を合わせたものを $U$ と書く。貼り付け円環の芯を一周すると、通過する 1-ハンドルとその向きの巡回列が得られる。これを 2-ハンドルの{\bfseries\boldmath 語}と呼ぶ。円板 $D$ のハンドル分解（\hyperlink{r2.1d}{定義\,2.1}(5)）についても、2-ハンドルの語を同様に定め、$\partial D$ が通る 1-ハンドルの巡回列を $\partial D$ の語と呼ぶ。
+
+\end{stmt}
+\begin{stmt}\hypertarget{r3.1d}{\textbf{定義\,3.1}}{\bfseries （特異円板）}\quad $M$ を3次元多様体、$c \subset  \partial M$ を単純閉曲線とする。{\bfseries\boldmath $c$ を張る特異円板}とは、次の有限データ $(V, \mathcal H, D, f)$ である。
+
+\begin{itemize}
+\item $V \sqsubseteq  M$ は連結な3次元の部分対象で、$\mathcal H$ はそのハンドル体系である。$c \subset  \partial M \cap  \partial V$ であり、$c$ は 2-ハンドルと交わらず、各 1-ハンドルとは (点) ${}\times  I$ の形の弧でだけ交わる。$c$ は少なくとも一つの 1-ハンドルを通る。
+\item $D$ はハンドル分解された円板である。
+\item $f$ は $D$ の $i$-ハンドルに $\mathcal H$ の $i$-ハンドルを対応させる{\bfseries\boldmath 全射}で（$i = 0, 1, 2$）、1-ハンドルの両端の行き先と、2-ハンドルの語を（始点と向きの違いを除いて）保つ。さらに $\partial D$ の語を $c$ の語に写す。
+\end{itemize}
+
+\end{stmt}
+$f$ の{\bfseries\boldmath 複雑度} $\delta (f)$ を、$f$ で同じハンドルに写る相異なるハンドルの対の個数とする。
+
+{\bfseries\boldmath 注意 1（直感）.} $V$ は特異円板の像を厚くしたもの、$f$ は「$D$ のどの部分が像のどこに重なるか」の記録である。
+
+{\bfseries\boldmath 注意 2（通常の特異円板との関係）.} PL モデルでは、$\partial D$ を $c$ に同型に写す PL 写像 $D \to  M$ から\hyperlink{r3.1d}{定義\,3.1}のデータが得られる。カラーを使って $f(D) \cap  \partial M = c$ とし、一般の位置に動かして、三角形分割に関して単体的で、どの単体もつぶさない写像にする。像の2次導来近傍が $V$ で、頂点・辺・三角形がそれぞれ 0-, 1-, 2-ハンドルを与える。これはモデルについての主張であり、以下の証明では使わない。
+
+{\bfseries\boldmath 注意 3（III1 の適用範囲）.} III1 の $X$ は多様体である。グラフなど、有限個の部分対象の和の近傍が必要なときは、順に作ればよい。例えば結び目 $K$ とトンネル $\tau $ には $N(K) \cup  N(\tau  \cap  E(K))$ を使う。各段で III1 を適用する相手は多様体である。
+
+\subsection{\texorpdfstring{2重被覆}{2重被覆}}
+
+$V$ を連結とし、ハンドル体系 $\mathcal H$ を固定する。0-, 1-, 2-ハンドルの個数を $n_{0}, n_{1}, n_{2}$ とする。
+
+{\bfseries\boldmath コサイクル}とは、1-ハンドルへの $\mathbb F_{2}$ の元の割り当て $\varepsilon $ で、各 2-ハンドルの語に沿う和（重複を込めて数える）が 0 になるものである。0-ハンドルへの割り当て $\eta $ に対し、$\delta \eta (h) = \eta (h$ の始端) ${}+ \eta (h$ の終端) はコサイクルになる。これを{\bfseries\boldmath コバウンダリ}と呼ぶ。
+
+\begin{stmt}\hypertarget{r3.2d}{\textbf{定義\,3.2}}{\bfseries （2重被覆）}\quad $\varepsilon $ をコサイクルとする。各 0-ハンドル $B$ の二つのコピー $B^{0}, B^{1}$ を用意する。各 1-ハンドル $h$ の二つのコピー $h^{i}$ を、始端は番号 $i$ の、終端は番号 $i + \varepsilon (h)$ の 0-ハンドルのコピーに、もとと同じ貼り付け方で貼る。得られた多様体を $\hat{U}$ とする。各 2-ハンドルの貼り付け円環は、通過とその間の長方形に分かれる。番号 $i$ から始めて一周たどると、$\varepsilon $ の和が 0 なので番号 $i$ に戻り、$\hat{U}$ の境界に円環が二つ得られる。これらに 2-ハンドルのコピーを一つずつ貼る。結果を{\bfseries\boldmath $\hat{V} = \hat{V}(\varepsilon )$}と書く（II2）。番号の入れ替え{\bfseries\boldmath $\sigma $}は $\hat{V}$ の自己同型で、$\sigma ^{2} = \operatorname{id}$ であり、各ハンドルのコピーを、それと交わらないもう一方のコピーに写す。コピーごとの同一視を{\bfseries\boldmath 射影} $p : \hat{V} \to  V$ と呼ぶ。
+
+\end{stmt}
+\begin{stmt}\hypertarget{r3.3l}{\textbf{補題\,3.3}}\quad (a) $\hat{V}(\varepsilon )$ が連結でないことと、$\varepsilon $ がコバウンダリであることは同値である。(b) $c$ の語に沿う $\varepsilon $ の和が 0 なら、$c$ は $\partial \hat{V}$ の中に、互いに交わらない二つの持ち上げ $c_{1}, \sigma (c_{1})$ をもつ。
+
+\end{stmt}
+{\itshape 証明.} (a) $V$ は連結なので、$\hat{V}$ の成分は一つか二つである。二つなら、$\sigma $ はそれらを入れ替える。その一方は各 0-ハンドルのコピーをちょうど一つ含むので、その番号を $\eta $ とすれば $\varepsilon  = \delta \eta $ である。逆に $\varepsilon  = \delta \eta $ なら、番号 $\eta (B)$ のコピー全体とそれに付くハンドルが一つの成分をなす。(b) \hyperlink{r3.2d}{定義\,3.2}の貼り付け円環と同じ議論による。\qed 
+
+\begin{stmt}\hypertarget{r3.4l}{\textbf{補題\,3.4}}{\bfseries （持ち上げ）}\quad $(V, \mathcal H, D, f)$ を特異円板、$\varepsilon $ をコサイクルとする。$f$ は $\hat{V}(\varepsilon )$ への割り当て $f_{1}$ に持ち上がり、$\partial D$ の語は $c$ の一つの持ち上げ $c_{1}$ の語に写る。
+
+\end{stmt}
+{\itshape 証明.} $D$ のハンドルの個数を $d_{0}, d_{1}, d_{2}$ とする。$\chi (D) = d_{0} - d_{1} + d_{2} = 1$ である。$\varepsilon _{D} = \varepsilon  \circ  f$ は、$f$ が語を保つので $D$ のコサイクルである。これがコバウンダリであることを示す。
+
+2-ハンドルの集合 $z$ で、どの 1-ハンドルにも偶数回だけ接するものをとる。$D$ の各 1-ハンドルの二つの側辺は、それぞれ 2-ハンドルか $\partial D$ に接する。$\partial D$ は $z$ に属さないと数えると、両側の所属は一致する。0-ハンドルの境界の円周に沿って進むと、隣り合う自由弧の所属も一致する。$D$ は連結なので、所属はすべて同じである。$\partial D$ があるので $z = \varnothing $ である。したがって、2-ハンドルの条件式 $d_{2}$ 個は一次独立で、コサイクルの次元は $d_{1} - d_{2} = d_{0} - 1$ である。$D$ は連結なので、コバウンダリの次元も $d_{0} - 1$ である。よって両者は一致する。
+
+$\varepsilon _{D} = \delta \eta $ となる $\eta $ をとり、$D$ の 0-ハンドル $v$ を、$f(v)$ の番号 $\eta (v)$ のコピーに写す。1-ハンドルと 2-ハンドルの行き先はこれで決まる。$\partial D$ の語に沿う $\varepsilon _{D}$ の和は 0 なので、\hyperlink{r3.3l}{補題\,3.3}(b) により $c$ は持ち上がる。\qed 
+
+\subsection{\texorpdfstring{2重被覆の存在}{2重被覆の存在}}
+
+\begin{stmt}\hypertarget{r3.5l}{\textbf{補題\,3.5}}\quad $V$ のハンドル体系 $\mathcal H$ のコサイクルがすべてコバウンダリなら、$\partial V$ の成分はすべて球面である。
+
+\end{stmt}
+{\itshape 証明.}\ 各行の末尾に根拠を記す。
+
+{\bfseries\boldmath 0.\ \ 記号.} 2-ハンドル $d$ の語に 1-ハンドル $h$ が現れる回数を $a(d, h)$ とする。$\partial V$ を次の三種の{\bfseries\boldmath 片}に分ける。
+
+\begin{itemize}
+\item {\bfseries\boldmath 面}：2-ハンドル $D^{2} \times  I$ の $D^{2} \times  \{0\}$ と $D^{2} \times  \{1\}$。
+\item {\bfseries\boldmath 帯}：1-ハンドルの側面 $\partial D^{2} \times  I$ から通過の内部を除いた残りの成分。通過が $m \ge  1$ 個なら帯は $m$ 個で、(弧) ${}\times  I$ の形である。通過がなければ側面全体を一つの帯とみなす。
+\item {\bfseries\boldmath 領域}：0-ハンドルの境界の球面から、1-ハンドルの足と、貼り付け円環のうち通過以外の長方形（{\bfseries\boldmath 連結長方形}）の内部を除いた残りの成分。
+\end{itemize}
+
+$\partial V$ の成分を $F_{1}, \dots , F_{k}$ とする。片は連結なので、それぞれちょうど一つの $F_{i}$ に含まれる。
+
+{\bfseries\boldmath 1.\ \ $V$ が連結なら $U$ も連結である.} 2-ハンドルは $U$ に連結な円環で貼られているので、$U$ の成分の個数を変えない（\hyperlink{r2.1d}{定義\,2.1}(1)）。したがって、0-ハンドルを頂点、1-ハンドルを辺とするグラフは連結である。
+
+{\bfseries\boldmath 2.\ \ コバウンダリの次元は $n_{0} - 1$.} $\delta \eta  = 0$ は、各 1-ハンドルの両端で $\eta $ の値が等しいことを意味する。1 により $\eta $ は定数である。よって $\delta $ の核の次元は 1 である。
+
+{\bfseries\boldmath 3.\ \ コサイクルの次元は $n_{1} - r$.}\ ここで $r$ は行列 $(a(d, h) \operatorname{mod} 2)$ の階数である。コサイクルは、すべての $d$ で $\sum _{h} a(d, h) \varepsilon (h) = 0$ を満たす $\varepsilon $ だからである。
+
+{\bfseries\boldmath 4.\ \ $Z$ の定義と次元.} $Z = \{ z$ : すべての $h$ で $\sum _{d} a(d, h) z(d) = 0 \}$ とおく（$z$ は 2-ハンドルへの $\mathbb F_{2}$ の元の割り当て）。$\operatorname{dim} Z = n_{2} - r$ である。
+
+{\bfseries\boldmath 5.\ \ $\chi (V) = n_{0} - n_{1} + n_{2}$.} 0-ハンドルは $\chi  = 1$ の球体である。1-ハンドルは円板二枚に沿って貼るので $\chi $ を $1 - 2 = -1$ だけ変える。2-ハンドルは円環に沿って貼るので $1 - 0 = 1$ だけ変える（II4）。
+
+{\bfseries\boldmath 6.\ \ $\chi (\partial V) = 2\chi (V)$.} 0-ハンドルの境界は $\chi  = 2$ の球面である。1-ハンドルを貼ると、境界から円板二枚の内部が除かれ（${}-2$）、円環が加わる（0）。2-ハンドルを貼ると、境界から円環の内部が除かれ（0）、円板二枚が加わる（${}+2$）。よって $\chi (\partial V) = 2n_{0} - 2n_{1} + 2n_{2}$ である（II4）。
+
+{\bfseries\boldmath 7.\ \ 仮定により $\operatorname{dim} Z = \chi (V) - 1$.}\ 仮定から $n_{1} - r = n_{0} - 1$（2, 3）。よって $\operatorname{dim} Z = n_{2} - r = n_{2} - n_{1} + n_{0} - 1$ である（4, 5）。
+
+{\bfseries\boldmath 8.\ \ $z_{i}$ の定義.} 2-ハンドル $d$ の二つの面のうち $F_{i}$ に含まれるものの個数の偶奇を $z_{i}(d)$ とする。
+
+{\bfseries\boldmath 9.\ \ 通過の両側.} $d$ の通過 $q$ は長方形で、二つの長辺は $\partial D^{2} \times  \{0\}$ と $\partial D^{2} \times  \{1\}$ に含まれる（\hyperlink{r3.1ad}{定義\,3.1a}）。したがって $q$ の両側の帯は、一方が $d$ の面 $D^{2} \times  \{0\}$ と、他方が面 $D^{2} \times  \{1\}$ と、それぞれ辺を共有する。辺を共有する片は同じ $F_{i}$ に含まれる。
+
+{\bfseries\boldmath 10.\ \ $z_{i} \in  Z$.} $h$ を固定する。$h$ の通過がなければ条件は自明である。通過が $m \ge  1$ 個あるとき、9 により
+
+\begin{center}$\sum _{d} a(d, h) z_{i}(d) \equiv  \sum _{q} (q$ の両側の帯のうち $F_{i}$ に含まれるものの個数) $\pmod{2}$\end{center}
+
+である。$h$ の帯は、円周の順に、ちょうど二つの通過の側に現れる（$m = 1$ のときは、同じ通過の両側に現れる）。よって右辺は $F_{i}$ に含まれる帯の個数の 2 倍であり、偶数である。
+
+{\bfseries\boldmath 11.\ \ 関係式の仮定.} $S \subset  \{1, \dots , k\}$ に対して $\sum _{i \in  S} z_{i} = 0$ とする。$i \in  S$ である $F_{i}$ に含まれる片を{\bfseries\boldmath 黒}、そうでない片を{\bfseries\boldmath 白}とする。8 により、各 2-ハンドルの黒い面は 0 枚か 2 枚なので、二つの面は同色である。この色を $d$ の色と呼ぶ。
+
+{\bfseries\boldmath 12.\ \ 1-ハンドルの色.}\ 通過 $q$ をはさむ二つの帯の色は、9, 11 により、$q$ を通る $d$ の色に等しい。よって円周の順に隣り合う帯は同色であり、$h$ の帯はすべて同色である。この色を $h$ の色と呼ぶ。$h$ を通る 2-ハンドルの色は $h$ の色に等しい。
+
+{\bfseries\boldmath 13.\ \ 0-ハンドルの色.} 0-ハンドル $B$ の境界の球面は、領域・足・連結長方形に分かれる。足には 1-ハンドルの色を、連結長方形には 2-ハンドルの色をつける。このとき、辺を共有する二つは同色である。
+
+\begin{itemize}
+\item 領域と連結長方形：共有する辺は 2-ハンドルの面の境界の一部でもあるので、領域と面は同じ $F_{i}$ に含まれる。
+\item 領域と足：共有する辺は帯の端なので、領域と帯は同じ $F_{i}$ に含まれる。
+\item 連結長方形と足：共有する辺は通過の端なので、12 により同色である。
+\item 足どうし、連結長方形どうし、領域どうしは辺を共有しない。
+\end{itemize}
+
+よって、黒い部分の和と白い部分の和は、互いに交わらない部分対象で、$\partial B \cong  S^{2}$ を覆う。$S^{2}$ は連結なので、一方は空である（\hyperlink{r2.1d}{定義\,2.1}(1)）。この色を $B$ の色と呼ぶ。
+
+{\bfseries\boldmath 14.\ \ $S$ は空か全体である.} 1-ハンドルの色は、両端の足を通じて、両端の 0-ハンドルの色に等しい。1 により、すべての 0-ハンドルと 1-ハンドルは同色である。各 2-ハンドルは少なくとも一つの通過をもつので、12 により同じ色である。よってすべての片が同色で、$S = \varnothing $ または $S = \{1, \dots , k\}$ である。
+
+{\bfseries\boldmath 15.\ \ $\operatorname{dim} Z \ge  k - 1$.} $S \mapsto  \sum _{i \in  S} z_{i}$ は $\mathbb F_{2}^{k}$ から $Z$ への線形写像で（10）、核の次元は 1 以下である（14）。
+
+{\bfseries\boldmath 16.\ \ 結論.} 6, 7, 15 により $\sum _{i} \chi (F_{i}) = 2(\operatorname{dim} Z + 1) \ge  2k$ である。各 $F_{i}$ は連結な閉曲面なので $\chi (F_{i}) \le  2$ であり、等号は球面のときに限る（V2）。よってすべての $F_{i}$ は球面である。\qed 
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.95,font=\footnotesize]
+\draw[thick] (0,0) circle (1.6);
+\foreach \a in {90,210,330}{ \draw[line width=5pt,black!55] (\a-14:1.6) arc (\a-14:\a+14:1.6);
+  \draw (\a-14:1.62)--(\a-9:2.6); \draw (\a+14:1.62)--(\a+9:2.6);}
+\node at (90:2.95) {2-ハンドル $d$};
+\node[align=center] at (0,0) {1-ハンドル $h$\\の断面 $D^2$};
+\node at (30:2.05) {帯}; \node at (150:2.05) {帯}; \node at (270:2.0) {帯};
+\node at (74:1.2) {通過};
+\node[anchor=west] at (99:2.35) [xshift=-46pt] {面 $d_-$}; \node[anchor=west] at (81:2.35) [xshift=6pt] {面 $d_+$};
+\end{tikzpicture}
+\caption{1-ハンドルの断面。太い部分が 2-ハンドルの通過で、その両側の帯は、2-ハンドルの二つの面にそれぞれつながる（補題 3.5 の 9、補題 7.3 の 2）。}
+\end{figure}
+
+
+\begin{stmt}\hypertarget{r3.6c}{\textbf{系\,3.6}}\quad $\partial V$ に球面でない成分があれば、$V$ は連結な2重被覆 $\hat{V}(\varepsilon )$ をもつ。
+
+\end{stmt}
+{\itshape 証明.} \hyperlink{r3.5l}{補題\,3.5}により、コバウンダリでないコサイクル $\varepsilon $ がある。\hyperlink{r3.3l}{補題\,3.3}(a) により $\hat{V}(\varepsilon )$ は連結である。\qed 
+
+\subsection{\texorpdfstring{円板を降ろす}{円板を降ろす}}
+
+\begin{stmt}\hypertarget{r3.7al}{\textbf{補題\,3.7a}}{\bfseries （壁に沿う延長）}\quad $N$ を3次元多様体、$W \sqsubseteq  N$ を2面的な固有曲面、$\delta  \subset  W$ を円板とする。$h$ を $W$ の自己同型で、$\delta $ の外と $\partial \delta $ の上で恒等的なものとする。このとき $N$ の自己同型 $g$ で、$g$｜$W = h$ であり、$\delta $ の細い積近傍 $\delta  \times  I$ の外と、その境界の上で恒等的なものがある。
+
+\end{stmt}
+{\itshape 証明.} $W$ の積近傍 $W \times  I$（III2）の中で $\delta  \times  I$ をとる。$\delta  \times  [m, 1]$ は球体である（I3）。その境界の球面の自己同型を、$\delta  \times  \{m\}$ の上で $h$、残りの上で恒等写像と定める。両者は $\partial \delta  \times  \{m\}$ の上で一致する。VI5 により、これは $\delta  \times  [m, 1]$ の自己同型に延長する。$\delta  \times  [0, m]$ についても同様である。二つを $\delta  \times  \{m\}$ に沿って貼り合わせ、外では恒等写像とする（II2(c)）。\qed 
+
+\begin{stmt}\hypertarget{r3.7l}{\textbf{補題\,3.7}}\quad $\hat{V} = \hat{V}(\varepsilon )$ とし、$c \subset  \partial V$ を\hyperlink{r3.1d}{定義\,3.1}のように 2-ハンドルと交わらない単純閉曲線、$c_{1}$ をその持ち上げの一つで、$c_{1} \cap  \sigma (c_{1}) = \varnothing $ とする。$c_{1}$ が $\hat{V}$ の中の埋め込まれた固有円板を張るなら、$c$ は $V$ の中の埋め込まれた固有円板を張る。
+
+\end{stmt}
+{\itshape 証明.} $E$ を $c_{1}$ が張る固有円板とする。以下で $E$ を動かすときは、$\hat{V}$ の自己同型 $g$ で $c_{1}$ を動かさないものを施す。$g(E)$ も $c_{1}$ が張る固有円板である。
+
+{\bfseries\boldmath 壁.} 2-ハンドルの貼り付け円環の和を $A$ とする。$A$ は $V$ の2面的な固有曲面で、$V$｜$A = U \sqcup $ (2-ハンドル) である。1-ハンドルの足の和を $T$ とする。$T$ は $U$ の固有円板の族で、$U$｜$T$ は 0-ハンドルと 1-ハンドルの和である。$A \cap  \partial T$ は、各通過の両端の弧 $\alpha $ の和である。各貼り付け円環は少なくとも一つの通過をもつので、$A$ をすべての $\alpha $ で切ると円板（長方形）$R$ の和になる。$\hat{A} = p^{-1}(A), \hat{T} = p^{-1}(T)$ とおく。
+
+{\bfseries\boldmath 第1段（壁との横断性）.}
+
+1.1.\ \ $E$ を $\hat{A}$ と横断的にする（IV1）。$c_{1} \cap  \hat{A} = \varnothing $ なので、台を $c_{1}$ から離してとれる。
+
+1.2.\ \ $x = E \cap  \hat{A}$ を、$\hat{A}$ の弧 $\hat{\alpha}$ の族と横断的にする。$x \cap  \hat{\alpha}$ の成分は点か弧なので、その近傍は互いに交わらない円板の和にとれる。IV1（曲面内の二曲線の場合）と II3 により、これらの円板の外で恒等的な $\hat{A}$ の自己同型 $h$ で、$h(x)$ が $\hat{\alpha}$ と横断的なものがある。\hyperlink{r3.7al}{補題\,3.7a}により $h$ を $\hat{V}$ に延長して $E$ に施す。$\hat{A}$ は保たれるので、$E$ と $\hat{A}$ の横断性も保たれる。
+
+1.3.\ \ $E \cap  \hat{U}$ は $\hat{U}$ の固有曲面で、その境界は $c_{1} \cup  x$ である。$c_{1}$ は\hyperlink{r3.1d}{定義\,3.1}により、$x$ は 1.2 により、$\partial \hat{T}$ と横断的である。IV1 の境界固定版により、$\partial \hat{U}$ を動かさずに $E \cap  \hat{U}$ を $\hat{T}$ と横断的にできる。
+
+これで $E$ は $\hat{A}, \hat{T}$ の両方と横断的になり、各ハンドルのコピーと固有曲面で交わる。
+
+{\bfseries\boldmath 第2段（$E$ と $\sigma (E)$ の横断性）.} $V$ の壁、壁の交わりの弧、ハンドルのそれぞれについて、二つの持ち上げの一方 $w'$ を選ぶ。二つの持ち上げ $w', \sigma (w')$ は交わらない。$w'$ の細い近傍の中だけで $E$ を動かしても、$w'$ の上の $\sigma (E)$ は変わらない。$\sigma (E) \cap  w' = \sigma (E \cap  \sigma (w'))$ だからである。以下、$w'$ の上で $E$ を動かして $\sigma (E)$ と横断的にする。
+
+2.1（弧 $\alpha $）. $\alpha '$ の上の二つの有限集合 $E \cap  \alpha '$ と $\sigma (E) \cap  \alpha '$ は、$\alpha '$ の内部にある。1次元の IV1 により、$\alpha '$ の自己同型 $h$ で、両端の近くで恒等的で、$h(E \cap  \alpha ')$ が $\sigma (E) \cap  \alpha '$ と交わらないものがある。これを $\hat{V}$ に延長する。$\alpha '$ の近傍は、$\hat{A}$ と $\hat{T}$ により三つの球体に分かれる（2-ハンドルの側に一つ、$\hat{U}$ の側に二つ）。隣り合う球体の間の三つの壁は、$\alpha '$ を一辺とする長方形である。各長方形の境界の自己同型を、$\alpha '$ の上で $h$、残りの三辺で恒等写像と定め、VI5（$n = 2$）で延長する。次に、各球体の境界の自己同型を、これらの長方形の上では今の延長、残りでは恒等写像と定め、VI5（$n = 3$）で延長する。得られた自己同型は $\hat{A}$ と $\hat{T}$ を保つので、第1段の横断性は保たれる。
+
+2.2（長方形 $R$）. $R'$ の上で、$E \cap  R'$ と $\sigma (E) \cap  R'$ は固有な1次元多様体で、2.1 により境界の点を共有しない。$c_{1}$ と $\sigma (c_{1})$ は $\hat{A}$ と交わらないので、それらの境界の点はすべて弧 $\hat{\alpha}$ の上にある。IV1 の境界固定版により、$\partial R'$ の上で恒等的な $R'$ の自己同型 $h$ で、$h(E \cap  R')$ が $\sigma (E) \cap  R'$ と横断的なものがある。\hyperlink{r3.7al}{補題\,3.7a}で延長する。積近傍 $R' \times  I$ は、$\hat{T}$ と側面 $\partial R' \times  I$ でだけ交わるようにとる。延長は側面で恒等的なので、$\hat{T}$ の点を動かさない。
+
+2.3（足 $T$）. $T'$ の上で、$E \cap  T'$ と $\sigma (E) \cap  T'$ の境界の点は、弧 $\hat{\alpha}$ の上（2.1 により共有しない）か、$c_{1}, \sigma (c_{1})$ の上（仮定により共有しない）にある。2.2 と同様に、$\partial T'$ の上で恒等的な自己同型により、両者を横断的にする。
+
+2.4（ハンドル $H$）. $H'$ の中で、$E \cap  H'$ と $\sigma (E) \cap  H'$ は固有曲面である。その境界は、壁の上では 2.2, 2.3 により横断的で、壁の交わりの弧の上と $\partial \hat{V}$ の上では交わらない。よって $\partial H'$ の中で横断的である。IV1 の境界固定版により、$\partial H'$ を動かさずに両者を横断的にできる。
+
+各段は $w'$ の近傍だけを動かし、前の段で得た横断性を保つ。最後に、すべての $H$ について $H'$ の中で $E$ と $\sigma (E)$ は横断的であり、$\sigma $ を施せば $\sigma (H')$ の中でも横断的である。$\partial E = c_{1}$ と $\partial \sigma (E) = \sigma (c_{1})$ は交わらない。よって $E \cap  \sigma (E)$ は、有限個の互いに交わらない単純閉曲線からなり、$\sigma $ で保たれる。
+
+{\bfseries\boldmath 第3段（交わりを減らす）.} $E \cap  \sigma (E) \ne  \varnothing $ とする。
+
+3.1.\ \ $E \cap  \sigma (E)$ の成分 $\gamma $ のうち、$\gamma $ が $E$ で張る円板 $\Delta $（V1(c)）に含まれる成分の個数が最小のものをとる。このとき $\operatorname{int} \Delta  \cap  \sigma (E) = \varnothing $ である。
+
+3.2.\ \ $\sigma $ を施すと、$\sigma (\Delta ) \subset  \sigma (E), \partial \sigma (\Delta ) = \sigma (\gamma ), \operatorname{int} \sigma (\Delta ) \cap  E = \varnothing $ である。
+
+3.3.\ \ $\sigma (\gamma )$ は $E \cap  \sigma (E)$ の成分なので、$E$ の中で円板 $\Delta _{2}$ を張る。$E_{o} = E - \operatorname{int} \Delta _{2}$ とおく。$E_{o}$ は $c_{1}$ と $\sigma (\gamma )$ を境界とする円環である（V1(c)）。
+
+3.4.\ \ 円板 $\sigma (\Delta )$ は $E$ と $\sigma (\gamma )$ でだけ、横断的に交わる。IV2(b) により、細い積近傍 $N = \sigma (\Delta ) \times  I$ で、$\sigma (\Delta ) = \sigma (\Delta ) \times  \{m\}$ かつ $N \cap  E = \sigma (\gamma ) \times  I$ となるものがある。$N$ を十分細くとり、$N \cap  \sigma (E) = \sigma (\Delta )$ とする。$I$ の向きを、$\sigma (\gamma ) \times  [m, 1] \subset  E_{o}$ となるように選ぶ。
+
+3.5.\ \ $E_{o}^{\circ} = E_{o} - \sigma (\gamma ) \times  [m, 1$) とし、$E' = E_{o}^{\circ} \cup  (\sigma (\Delta ) \times  \{1\})$ とおく。$E_{o}^{\circ}$ は円環で、$\sigma (\Delta ) \times  \{1\}$ とは境界の円周 $\sigma (\gamma ) \times  \{1\}$ でだけ交わる。よって $E'$ は埋め込まれた円板で（II4, V2）、$\partial E' = c_{1}$ である。
+
+3.6.\ \ $\sigma (E') = \sigma (E_{o}^{\circ}) \cup  \sigma (\sigma (\Delta ) \times  \{1\})$ との交わりを、四つに分けて調べる。
+
+\begin{itemize}
+\item $E_{o}^{\circ} \cap  \sigma (E_{o}^{\circ})$：$E_{o}^{\circ}$ は $\sigma (\gamma )$ を含まず、$\sigma (E_{o}^{\circ})$ は $\gamma $ を含まない。よって $(E \cap  \sigma (E)) - (\gamma  \cup  \sigma (\gamma ))$ に含まれる。
+\item $(\sigma (\Delta ) \times  \{1\}) \cap  \sigma (E_{o}^{\circ})$：3.4 の $N \cap  \sigma (E) = \sigma (\Delta ) \times  \{m\}$ により空である。
+\item $E_{o}^{\circ} \cap  \sigma (\sigma (\Delta ) \times  \{1\})$：上の交わりに $\sigma $ を施したものなので、空である。
+\item $(\sigma (\Delta ) \times  \{1\}) \cap  \sigma (\sigma (\Delta ) \times  \{1\})$：$N \cap  \sigma (N)$ に含まれる。
+\begin{itemize}
+\item $\sigma (\gamma ) \ne  \gamma $ のとき：$\operatorname{int} \Delta  \cap  \sigma (E) = \varnothing , \operatorname{int} \sigma (\Delta ) \cap  E = \varnothing , \gamma  \cap  \sigma (\gamma ) = \varnothing $ により $\Delta  \cap  \sigma (\Delta ) = \varnothing $ である。$N$ を細くとれば $N \cap  \sigma (N) = \varnothing $ である。
+\item $\sigma (\gamma ) = \gamma $ のとき：$\Delta _{2} = \Delta $ であり、$\Delta  \cap  \sigma (\Delta ) = \gamma $ である。$N$ を細くとれば $N \cap  \sigma (N) \subset  N(\gamma )$ である。$N(\gamma )$ は $E \cup  \sigma (E)$ により四つの部分に分かれ、$\gamma $ のまわりには四枚の曲面が $E_{o}, \sigma (\Delta ), \Delta , \sigma (E_{o})$ の順に並ぶ。$E$ の二枚 $E_{o}, \Delta $ と、$\sigma (E)$ の二枚 $\sigma (\Delta ), \sigma (E_{o})$ は、それぞれ向かい合う。$\sigma (\Delta ) \times  \{1\}$ は、$E_{o}$ と $\sigma (\Delta )$ にはさまれた部分の内部にある（端は $E_{o}$ の上）。$\sigma $ で写すと、$\sigma (E_{o})$ と $\Delta $ にはさまれた部分に入る。二つの部分は異なり、端も $E_{o}$ と $\sigma (E_{o})$ の上にあって $\gamma $ を含まないので、交わりは空である。
+\end{itemize}
+\end{itemize}
+
+3.7.\ \ よって $E' \cap  \sigma (E')$ は $E \cap  \sigma (E)$ のいくつかの成分の和で、$\gamma $ と $\sigma (\gamma )$ を含まない。$E'$ は残った成分の近くで $E$ と一致するので、横断性も保たれる。
+
+3.8.\ \ $E$ を $E'$ に取り替えると、交わりの成分の個数は真に減る。有限回で $E \cap  \sigma (E) = \varnothing $ となる。
+
+{\bfseries\boldmath 第4段（$V$ に降ろす）.} 4.1.\ $E \cap  \sigma (E) = \varnothing $ とする。必要なら第1段をやり直す。1.1–1.3 の台は $E \cap  \hat{A}, E \cap  \hat{T}$ などの細い近傍なので、$\sigma (E)$ と交わらないようにとれ、$E \cap  \sigma (E) = \varnothing $ は保たれる。
+
+4.2.\ \ $V$ の各ハンドル $H$ について、$p(E \cap  H')$ と $p(E \cap  \sigma (H'))$ は $H$ の固有曲面で、$E \cap  \sigma (E) = \varnothing $ により交わらない。壁の上でも同様である。
+
+4.3.\ \ 断片は壁の両側で一致するので、II1 の逆向きを $T, A$ の順に使えば、その和は $V$ の部分対象 $p(E)$ である。$p(E)$ は、$E$ を壁で切った断片を、$E$ の中と同じ仕方で貼り直したものであり、$p(E) \cong  E$ は円板である。$p$ は $E$ の上で単射で、$\partial p(E) = p(c_{1}) = c$ である。$p(E)$ は $V$ の中に埋め込まれた固有円板である。\qed 
+
+\subsection{\texorpdfstring{Dehn の補題}{Dehn の補題}}
+
+\begin{stmt}\hypertarget{r3.8t}{\textbf{定理\,3.8}}{\bfseries （Dehn の補題）}\quad $M$ を3次元多様体、$c \subset  \partial M$ を単純閉曲線とする。$c$ を張る特異円板（\hyperlink{r3.1d}{定義\,3.1}）があれば、$c$ を張る埋め込まれた固有円板がある。
+
+\end{stmt}
+{\itshape 証明.}\ 特異円板 $(V, \mathcal H, D, f)$ をとり、$c$ が $V$ の中の埋め込まれた固有円板を張ることを、$\delta (f)$ に関する帰納法で示す。$V \sqsubseteq  M$ かつ $c \subset  \partial M$ なので、その円板の内部を $M$ の内部へ押し込めば定理が従う。
+
+{\itshape (1) コサイクルがすべてコバウンダリの場合.} \hyperlink{r3.5l}{補題\,3.5}により $\partial V$ の成分はすべて球面である。$c$ はその一つの上で円板を張る（V1(a)）。その内部を $V$ の内部へ押し込めばよい。
+
+{\itshape (2) コバウンダリでないコサイクル $\varepsilon $ がある場合.} $\hat{V} = \hat{V}(\varepsilon )$ は連結である（\hyperlink{r3.3l}{補題\,3.3}(a)）。\hyperlink{r3.4l}{補題\,3.4}により $f$ の持ち上げ $f_{1}$ と $c$ の持ち上げ $c_{1}$ をとり、$f_{1}$ の像のハンドル全体の和を $V_{1} \sqsubseteq  \hat{V}$ とする。$f_{1}$ は両端と語を保つので $V_{1}$ はハンドル体系をもち、$D$ が連結なので $V_{1}$ も連結である。よって $(V_{1}, D, f_{1})$ は、$\hat{V}$ の中で $c_{1}$ を張る特異円板である。$f_{1}$ で同じハンドルに写る対は $f$ でも同じハンドルに写るので、$\delta (f_{1}) \le  \delta (f)$ である。
+
+等号が成り立つとする。このとき、$f$ で同じハンドルに写るものは $f_{1}$ でも同じハンドルに写るので、$V_{1}$ は $V$ の各ハンドルのコピーをちょうど一つずつ含む（$f$ は全射）。0-ハンドルのコピーの番号を $\eta $ とすると、$V_{1}$ に含まれる 1-ハンドルのコピーの両端を見て、$\varepsilon  = \delta \eta $ となる。これは $\varepsilon $ の選び方に反する。よって $\delta (f_{1}) < \delta (f)$ である。
+
+帰納法の仮定により、$c_{1}$ は $V_{1}$ の中の、したがって $\hat{V}$ の中の埋め込まれた固有円板を張る。\hyperlink{r3.7l}{補題\,3.7}により、$c$ は $V$ の中の埋め込まれた固有円板を張る。\qed 
+
+\begin{stmt}\hypertarget{r3.9c}{\textbf{系\,3.9}}\quad 結び目 $K$ のロンジチュードが $E(K)$ の中の特異円板を張れば、$K$ は自明である。
+
+\end{stmt}
+{\itshape 証明.} \hyperlink{r3.8t}{定理\,3.8}により、ロンジチュードは $E(K)$ の中の埋め込まれた円板を張る。これに $N(K)$ の中の円環を付ければ、$K$ の張る円板になる。\qed 
+
+\section{\texorpdfstring{ループ定理}{ループ定理}}
+
+§3 の方法で、Stallings（1960）のループ定理を述べ、証明する。新しく要るのは次の二つである。
+
+\begin{itemize}
+\item 「境界の閉曲線が正規部分群に入らない」を、群を使わずに、1-ハンドルをたどる閉じた語の集合の条件として述べること（\hyperlink{r4.1d}{定義\,4.1}）。
+\item 円板を降ろすとき、境界上の交わりから生じる弧を消すこと。最外円板の取り替えで行う（\hyperlink{r4.6l}{補題\,4.6}）。
+\end{itemize}
+
+\subsection{\texorpdfstring{語と正規な類}{語と正規な類}}
+
+\begin{stmt}\hypertarget{r4.1d}{\textbf{定義\,4.1}}{\bfseries （語、正規な類）}\quad $P$ を曲面とし、0-ハンドル（円板）と 1-ハンドル（{\bfseries\boldmath 帯} $J \times  I$）による表示を固定する（2-ハンドルは使わない）。各帯 $e$ の向きを決め、始端の弧 $J \times  \{0\}$ を{\bfseries\boldmath 切断弧} $J_{e}$ と呼ぶ。始端と終端の弧を合わせて{\bfseries\boldmath 端の弧}と呼ぶ。$P$ を切断弧ですべて切ると、0-ハンドルごとに一つの円板になる。
+
+\end{stmt}
+$P$ の{\bfseries\boldmath 道}とは、向きをつけた帯の有限列 $e_{1}e_{2}\dots e_{s}$ で、各 $e_{i}$ の終端の 0-ハンドルが $e_{i+1}$ の始端の 0-ハンドルであるものをいう。逆向きの道を $x^{-1}$ と書く。始端と終端が一致する道を{\bfseries\boldmath 閉じた語}と呼ぶ。一つの 0-ハンドルに留まる空の語も含める。閉じた語の集合 $\mathcal N$ が{\bfseries\boldmath 正規}とは、次を満たすことである。
+
+\begin{itemize}
+\item (N1) 空の語は $\mathcal N$ に属する。$\mathcal N$ は、巡回的な並べ替え、逆向きにすること、$ee^{-1}$ と $e^{-1}e$ の挿入と削除で閉じている。
+\item (N2) 同じ 0-ハンドルから始まる閉じた語 $x, y$ が $\mathcal N$ に属するなら、$xy$ も属する。
+\end{itemize}
+
+$P$ の中の単純閉曲線または弧が{\bfseries\boldmath 標準の位置}にあるとは、すべての端の弧と横断的で、弧の両端は端の弧の上にないことをいう。このとき、切断弧を渡る順に $e$ または $e^{-1}$ を並べた道をその{\bfseries\boldmath 語}と呼ぶ。閉曲線の始点と向きの違いは、(N1) により $\mathcal N$ への所属に影響しない。
+
+{\bfseries\boldmath 置換則.} $u, v$ を両端が等しい道とし、$uv^{-1} \in  \mathcal N$ とする。$x$ を $ux$ が閉じた語になる道とすると、$ux \in  \mathcal N \Leftrightarrow  vx \in  \mathcal N$ である。
+
+{\itshape 証明.} $vx \in  \mathcal N$ なら、(N2) により $uv^{-1}vx \in  \mathcal N$、(N1) により $ux \in  \mathcal N$ である。逆は、$vu^{-1} = (uv^{-1})^{-1} \in  \mathcal N$ を使って同様に示す。\qed 
+
+\begin{stmt}\hypertarget{r4.2l}{\textbf{補題\,4.2}}{\bfseries （円板の中の道）}\quad $b$ を円板とし、互いに交わらない固有弧の族 $\mathcal J$ で切る。$b$ の中の、$\mathcal J$ と横断的で両端が $\mathcal J$ の上にない二つの弧が、両端を共有するとする。このとき、両者が $\mathcal J$ を渡る列は、往復 $ee^{-1}, e^{-1}e$ の挿入と削除で移り合う。
+
+\end{stmt}
+{\itshape 証明.}\ 固有弧は円板を二つの円板に分ける（V1(b)）。よって、$b$｜$\mathcal J$ の成分を頂点、$\mathcal J$ の弧を辺とするグラフは、連結で、頂点の数が辺の数より一つ多い。すなわち木である。木の上で両端が等しい二つの道は、往復の挿入と削除で移り合う。\qed 
+
+\begin{stmt}\hypertarget{r4.3d}{\textbf{定義\,4.3}}{\bfseries （曲面の自明な類）}\quad 曲面 $F$ のハンドル分解（\hyperlink{r2.1d}{定義\,2.1}(5)）を固定し、0-ハンドルと 1-ハンドルの和を $F^{\circ}$ とする。2-ハンドルの境界を $F^{\circ}$ の内部へ少し押し込んだ曲線の語を、その 2-ハンドルの語と呼ぶ。$F^{\circ}$ の閉じた語の集合で、すべての 2-ハンドルの語を含む最小の正規な類を{\bfseries\boldmath $\mathcal T(F)$}と書く。$\mathcal T(F)$ の元は、空の語と 2-ハンドルの語から、(N1), (N2) の操作を有限回行って得られる語である。
+
+\end{stmt}
+基本群の言葉では、正規な類は $\pi _{1}(P)$ の正規部分群に、$\mathcal T(F)$ は自明な部分群に当たる。以下の証明ではこの対応を使わない。
+
+\subsection{\texorpdfstring{平面的な曲面}{平面的な曲面}}
+
+曲面が{\bfseries\boldmath 平面的}とは、$S^{2}$ の部分対象に同型であることをいう。
+
+\begin{stmt}\hypertarget{r4.4l}{\textbf{補題\,4.4}}\quad $\mathcal N$ を $P$ の正規な類とし、$Q \subset  P$ を連結で平面的な部分曲面で、$\partial Q \ne  \varnothing $ とする。$Q$ と切断弧の交わりは $Q$ の固有弧の族であるとする。$\partial Q$ の各成分の語は、それを $\operatorname{int} Q$ へ少し押し込んだ曲線の語とする。
+
+(a) $\partial Q$ の成分のうち、一つを除くすべての語が $\mathcal N$ に属するなら、残る一つの語も $\mathcal N$ に属する。
+
+(b) $Q = P$ とする。$\partial P$ の成分の語がすべて $\mathcal N$ に属するなら、$P$ の閉じた語はすべて $\mathcal N$ に属する。
+
+\end{stmt}
+{\itshape 証明.}
+
+{\bfseries\boldmath 0.\ \ 準備.} $Q \subset  S^{2}$ とみなす。$J$ を $Q$ の固有弧とし、$N(J) = J \times  I$ とする。$Q$｜$J$ を $\operatorname{cl}(Q - N(J))$ とみなす。これも平面的である。$\partial Q$ には、$Q$ を左に見る向きを入れる。
+
+{\bfseries\boldmath 0.1.\ \ $J$ の両端が $\partial Q$ の同じ成分 $b$ にあれば、$J$ は $Q$ を二つに分ける.} $b$ は $S^{2}$ を二つの円板に分ける（V1(a)）。$Q$ は連結なので一方に含まれ、他方 $\Delta _{b}$ の内部は $Q$ と交わらない。$J$ と $\Delta _{b}$ の中の弧を合わせて単純閉曲線 $k$ を作る。$S^{2}$｜$k$ は二つの円板で、$J$ の両側は異なる円板にある。$Q - J$ は $k$ と交わらないので、$J$ の両側は $Q$｜$J$ の異なる成分に属する。$Q$｜$J$ の各成分は $J$ のどちらかの側に接するので、成分はちょうど二つである。
+
+{\bfseries\boldmath 0.2.\ \ $J$ の両端が異なる成分 $b_{1}, b_{2}$ にあれば、$Q$｜$J$ は連結である.} $Q$｜$J$ の境界では、$b_{1}, b_{2}$ を $J$ の端で切った二つの弧が、$J$ の両側の弧によってつながれ、一つの閉曲線になる。よって $J$ の両側は $Q$｜$J$ の同じ成分に属する。
+
+{\bfseries\boldmath 0.3.\ \ 向き.}\ 長方形 $N(J)$ の境界を一周する向きに関して、$J$ の両端にある二つの辺は逆向きに $J$ を渡る。$\partial Q$ の向きは、この二辺の上で $N(J)$ の境界の向きと一致する。よって $\partial Q$ は、$J$ の両端で $J$ を逆向きに渡る。
+
+{\bfseries\boldmath 1.\ \ (a) の証明.} $Q$ と切断弧の交わりに含まれる弧の本数 $n$ に関する帰納法で示す。除いた成分を $c$ とする。
+
+{\bfseries\boldmath 1.1.\ \ $n = 0$ のとき.} $\partial Q$ のすべての成分の語は空なので、$\mathcal N$ に属する。
+
+{\bfseries\boldmath 1.2.\ \ $n \ge  1$ のとき.}\ 交わりの弧 $J$ を一つとり、$J$ を含む切断弧の帯を $e$ とする。$Q$｜$J$ の成分と切断弧の交わりの弧は、$n - 1$ 本以下である。$J$ に平行な弧は切断弧を渡らない。
+
+{\bfseries\boldmath 1.3.\ \ $J$ の両端が異なる成分 $b_{1}, b_{2}$ にあるとき.} 0.3 により、必要なら番号を入れ替えて、$b_{1}$ の語を $ex$、$b_{2}$ の語を $e^{-1}y$ と書ける。0.2 により $Q$｜$J$ は連結で、$b_{1}, b_{2}$ の代わりに、語が $xy$ の成分 $b$ を一つもつ。ほかの境界成分は変わらない。次の三つのうち二つが $\mathcal N$ に属すれば、残りも属する。
+
+(i) $ex$，  (ii) $e^{-1}y$，  (iii) $xy$
+
+実際、(ii) は $ye^{-1}$ と並べ替えで移り合い、$(ex)(ye^{-1})$ は並べ替えと往復の削除で $xy$ に移る。よって (i), (ii) から (iii) が従う。(ii), (iii) から (i) は、$exye^{-1} \in  \mathcal N$ と $(ye^{-1})^{-1} = ey^{-1} \in  \mathcal N$ の積から往復を削除して得る。(i), (iii) から (ii) も同様である。
+
+\begin{itemize}
+\item $c \ne  b_{1}, b_{2}$ のとき：$xy \in  \mathcal N$ なので、$Q$｜$J$ では $c$ 以外の成分の語がすべて $\mathcal N$ に属する。帰納法により $c$ の語も属する。
+\item $c = b_{1}$ のとき（$c = b_{2}$ も同様）：$Q$｜$J$ では $b$ 以外の成分の語がすべて $\mathcal N$ に属する。帰納法により $xy \in  \mathcal N$ である。$b_{2}$ の語も属するので、$b_{1}$ の語も属する。
+\end{itemize}
+
+{\bfseries\boldmath 1.4.\ \ $J$ の両端が同じ成分 $b$ にあるとき.} 0.3 により $b$ の語を $exe^{-1}y$ と書ける。$x, y$ は閉じた語である。0.1 により $Q$｜$J$ は二つの成分 $Q', Q''$ からなり、$x$ を語とする境界成分は $Q'$ に、$y$ を語とする境界成分は $Q''$ にあるとしてよい。ほかの境界成分は、どちらか一方に属する。
+
+\begin{itemize}
+\item $c = b$ のとき：$Q'$ では $x$ 以外の成分の語がすべて $\mathcal N$ に属するので、帰納法により $x \in  \mathcal N$ である。同様に $y \in  \mathcal N$ である。$exe^{-1}$ は $x$ と並べ替えと往復の削除で移り合うので $\mathcal N$ に属し、(N2) により $exe^{-1}y \in  \mathcal N$ である。
+\item $c \ne  b$ のとき：$c \subset  \partial Q'$ とする（$c \subset  \partial Q''$ も同様）。$Q''$ では $y$ 以外の成分の語がすべて $\mathcal N$ に属するので、$y \in  \mathcal N$ である。$exe^{-1}y \in  \mathcal N$ と $y^{-1} \in  \mathcal N$ の積から $exe^{-1} \in  \mathcal N$、よって $x \in  \mathcal N$ を得る。$Q'$ に帰納法を使えば、$c$ の語も属する。
+\end{itemize}
+
+{\bfseries\boldmath 2.\ \ (b) の証明.} $P$ の帯の本数に関する帰納法で示す。0-ハンドルを頂点、帯を辺とするグラフを $\Gamma $ とする。$P$ は連結なので $\Gamma $ も連結である。
+
+{\bfseries\boldmath 2.1.\ \ どの切断弧も $P$ を分離するとき.}\ どの辺を除いても $\Gamma $ は連結でなくなるので、$\Gamma $ は木である。木の上の閉じた語は、往復の削除で空の語になる。よって $\mathcal N$ に属する。
+
+{\bfseries\boldmath 2.2.\ \ $P$ を分離しない切断弧 $J_{e}$ があるとき.} 0.1 により、$J_{e}$ の両端は $\partial P$ の異なる成分にある。1.3 と同様に、それらの語を $ex, e^{-1}y$ と書く。$J_{e}$ の端は二つしかないので、$x$ と $y$ に $e$ は現れない。
+
+{\bfseries\boldmath 2.3.} $P$ から帯 $e$ を除いた曲面 $P'$ は、$P$｜$J_{e}$ と境界の近くのカラーだけ異なり、連結で平面的である。その境界成分の語は、$xy$ と、$P$ のほかの境界成分の語である。1.3 によりすべて $\mathcal N$ に属する。$\mathcal N$ に属する $P'$ の閉じた語の全体は、$P'$ の正規な類である。帰納法により、$P'$ の閉じた語はすべて $\mathcal N$ に属する。
+
+{\bfseries\boldmath 2.4.} $P$ の閉じた語 $v$ に現れる $e$ をすべて $x^{-1}$ に、$e^{-1}$ をすべて $x$ に置き換えた語を $v'$ とする。$x$ は $e$ の終端から始端への道なので、$v'$ は $P'$ の閉じた語であり、$\mathcal N$ に属する。$ex \in  \mathcal N$ なので、置換則を一箇所ずつ使えば、$v \in  \mathcal N \Leftrightarrow  v' \in  \mathcal N$ である。よって $v \in  \mathcal N$ である。\qed 
+
+\begin{stmt}\hypertarget{r4.5l}{\textbf{補題\,4.5}}\quad $F$ を曲面とし、$c \subset  \operatorname{int} F^{\circ}$ を標準の位置にある単純閉曲線とする。$c$ が $F$ の中で円板を張るなら、$c$ の語は $\mathcal T(F)$ に属する。
+
+\end{stmt}
+{\itshape 証明.} $c$ が張る円板を $\Delta $ とする。$\Delta $ は $\partial F$ と交わらない。2-ハンドルは $c$ と交わらないので、$\Delta $ に含まれるか、$\Delta $ と交わらない。$Q = \Delta  \cap  F^{\circ}$ は、$\Delta $ から互いに交わらない有限個の円板の内部を除いたもので、連結で平面的である（V1(c)）。切断弧は $F^{\circ}$ の固有弧で、$c$ と横断的なので、$Q$ との交わりは $Q$ の固有弧の族である。$\partial Q$ は、$c$ と、$\Delta $ に含まれる 2-ハンドルの境界からなる。後者の語は $\mathcal T(F)$ に属するので、\hyperlink{r4.4l}{補題\,4.4}(a) により $c$ の語も属する。\qed 
+
+\subsection{\texorpdfstring{弧の交わりを消す}{弧の交わりを消す}}
+
+$\hat{V} = \hat{V}(\varepsilon )$ を\hyperlink{r3.2d}{定義\,3.2}の2重被覆とする。$P \subset  \partial V$ を、2-ハンドルと交わらない曲面で、次のように表示されたものとする。$P$ の 0-ハンドルは $V$ の 0-ハンドルの境界の中の円板であり、$P$ の帯は $V$ の 1-ハンドルの側面の (弧) ${}\times  I$ であって、その端の弧は 1-ハンドルの足の境界 $\partial T$ に含まれる。よって $P \cap  \partial T$ は端の弧の和である。$\hat{P} = p^{-1}(P)$ には表示が持ち上がる。$P$ の正規な類 $\mathcal N$ に対し、$p$ で $\mathcal N$ の語に写る $\hat{P}$ の閉じた語の集合を $\hat{\mathcal N}$ とする。$\hat{\mathcal N}$ は正規で、$\sigma $ で保たれる。
+
+\begin{stmt}\hypertarget{r4.6l}{\textbf{補題\,4.6}}\quad $\hat{V}$ の中に埋め込まれた固有円板 $E$ で、$\partial E \subset  \operatorname{int} \hat{P}$ が標準の位置にあり、$\partial E$ の語が $\hat{\mathcal N}$ に属さないものがあれば、$V$ の中に埋め込まれた固有円板 $E_{0}$ で、$\partial E_{0} \subset  \operatorname{int} P$ が標準の位置にあり、$\partial E_{0}$ の語が $\mathcal N$ に属さないものがある。
+
+\end{stmt}
+{\itshape 証明.} \hyperlink{r3.7l}{補題\,3.7}の証明の記号（$A, T$, 壁、持ち上げ $w'$）を使う。
+
+{\bfseries\boldmath 第1段（壁との横断性）.} $\partial E$ は $\hat{P}$ に含まれるので $\hat{A}$ と交わらず、標準の位置にあるので $\partial \hat{T}$ と横断的である。よって\hyperlink{r3.7l}{補題\,3.7}の第1段は、$c_{1}$ を $\partial E$ に読み替えてそのまま使える。$\partial E$ は動かない。
+
+{\bfseries\boldmath 第2段（$E$ と $\sigma (E)$ の横断性）.} \hyperlink{r3.7l}{補題\,3.7}の第2段の前に、$\partial E$ と $\sigma (\partial E)$ を $\hat{P}$ の中で横断的にする。$P$ の端の弧 $\tau $ と、$P$ の 0-ハンドルまたは帯 $q$ のそれぞれについて、持ち上げの一方 $\tau ', q'$ を選ぶ。
+
+$2.a$（端の弧 $\tau $）. $\tau '$ の内部の二つの有限集合 $\partial E \cap  \tau '$ と $\sigma (\partial E) \cap  \tau '$ を、$\tau '$ の自己同型 $h$ で交わらないようにする（1次元の IV1）。$\hat{V}$ における $\tau '$ の近傍は球体で、$\hat{T}$ により二つの球体に分かれる。$\tau '$ を一辺とする三つの長方形（$\hat{T}$ の側に一つ、$\hat{P}$ の側に二つ）に、VI5（$n = 2$）で $h$ を延長し、残りの三辺では恒等的にする。次に、二つの球体に VI5（$n = 3$）で延長し、近傍の境界のうち $\hat{V}$ の内部にある部分では恒等的にする。得られた自己同型は $\hat{T}$ と $\hat{P}$ を保つ。
+
+$2.b$（$P$ の 0-ハンドルと帯 $q$）. $\partial E \cap  q'$ と $\sigma (\partial E) \cap  q'$ は $q'$ の固有弧の族で（$\partial E \subset  \operatorname{int} \hat{P}$ により両端は端の弧の上にある）、$2.a$ により端を共有しない。$\partial E$ が $q'$ の内部に含まれる場合も含めて、IV1 の境界固定版により、$\partial q'$ の上で恒等的な $q'$ の自己同型で横断的にする。$q'$ のカラー $q' \times  [m, 1] \subset  \hat{V}$ に VI5（$n = 3$）で延長し、$q' \times  \{m\}$ 以外の境界では恒等的にする。
+
+2.c.\ $2.a$ の自己同型は端の弧をそれぞれ自身に写し、$2.b$ の自己同型は端の弧の点を動かさない。よって $\partial E$ が切断弧を渡る列は変わらず、$\partial E$ の語は変わらない。
+
+2.d.\ 続いて\hyperlink{r3.7l}{補題\,3.7}の 2.1–2.4 を行う。2.3 では、$\partial T'$ の上の端の点は $\hat{\alpha}$ の上か $\hat{P}$ の端の弧の上にあり、2.1 と $2.a$ により共有されない。2.4 では、$\partial H'$ の自由な部分の上で境界は $2.b$ により横断的である。これらの操作は $\partial E$ を動かさない。
+
+以上により、$E$ と $\sigma (E)$ は横断的で、$E \cap  \sigma (E)$ は、互いに交わらない有限個の閉曲線と固有弧からなり、$\sigma $ で保たれる。弧の端は、$2.a$ により端の弧の上にない。
+
+{\bfseries\boldmath 第3段（閉曲線を消す）.}\ 閉曲線の成分があるとする。
+
+3.1.\ \ 閉曲線の成分 $\gamma $ のうち、$\gamma $ が $E$ で張る円板 $\Delta $ に含まれる成分の個数が最小のものをとる。弧の両端は $\partial E$ にあるので、弧は $\Delta $ に含まれず、$\gamma $ とも交わらない。よって $\operatorname{int} \Delta  \cap  \sigma (E) = \varnothing $ である。
+
+3.2.\ \ \hyperlink{r3.7l}{補題\,3.7}の第3段の取り替えを行う。除かれる円板 $\Delta _{2}$ も弧と交わらない。よって $\partial E$ とすべての弧は変わらず、閉曲線の個数は真に減る。有限回で閉曲線はなくなる。
+
+{\bfseries\boldmath 第4段（弧は $\sigma $ で二つずつ組になる）.} $\gamma $ を $E \cap  \sigma (E)$ の弧とし、$\sigma (\gamma ) = \gamma $ と仮定する。第2段により、$\gamma $ は壁と有限個の点で横断的に交わる。その個数を $s$ とする。$\sigma $ は壁の点を固定しないので、$s$ は偶数である。$\gamma $ は壁により $s + 1$ 個の弧に分かれ、それぞれ一つのハンドルのコピーに含まれる。$\sigma $ はハンドルのコピーを、それと交わらないもう一方のコピーに写すので、どの弧も自身に写さない。よって $s + 1$ も偶数である。これは矛盾である。したがって $\sigma (\gamma ) \ne  \gamma $ であり、$\gamma  \cap  \sigma (\gamma ) = \varnothing $ である。
+
+{\bfseries\boldmath 第5段（最外円板の取り替え）.}\ 閉曲線はなく、弧があるとする。
+
+5.1.\ \ $E$ を弧で切ると、円板を頂点、弧を辺とする木が得られる（\hyperlink{r4.2l}{補題\,4.2}の証明）。その端点に当たる円板を $A$ とし、対応する弧を $\gamma $ とする。$\partial A = \gamma  \cup  a, a \subset  \partial E$ であり、$A \cap  \sigma (E) = \gamma $ である。
+
+5.2.\ \ $\sigma $ を施すと $\sigma (A) \cap  E = \sigma (\gamma )$ である。また $A \cap  (E \cap  \sigma (E)) = \gamma $ と第4段により、$\sigma (\gamma ) \cap  A = \varnothing $ である。
+
+5.3.\ \ $A \cap  \sigma (A)$ は、$A \cap  \sigma (E) = \gamma $ と $\sigma (A) \cap  E = \sigma (\gamma )$ の両方に含まれるので、空である。
+
+5.4.\ \ $\sigma (\gamma )$ は $E$ を二つの円板 $C_{0}, C_{1}$ に分ける（V1(b)）。
+
+5.5.\ \ 円板 $\sigma (A)$ は、$E$ と $\sigma (\gamma )$ で、$\partial \hat{V}$ と $\sigma (a)$ で交わる。これは IV2(b) の境界型である。よって細い積近傍 $N = \sigma (A) \times  I$ で、$\sigma (A) = \sigma (A) \times  \{m\}, N \cap  E = \sigma (\gamma ) \times  I, N \cap  \partial \hat{V} = \sigma (a) \times  I$ となるものがある。$N$ を十分細くとり、$N \cap  \sigma (E) = \sigma (A)$ かつ $N \cap  \sigma (N) = \varnothing $ とする（後者は 5.3 による）。さらに $N \cap  \partial \hat{V} \subset  \operatorname{int} \hat{P}$ とし、端の弧と $N$ の交わりは (点) ${}\times  I$ の形とする。$I$ の向きを、$\sigma (\gamma ) \times  [0, m] \subset  C_{0}, \sigma (\gamma ) \times  [m, 1] \subset  C_{1}$ となるように選ぶ。
+
+5.6.\ \ $C_{0}^{\circ} = C_{0} - \sigma (\gamma ) \times  (0, m], C_{1}^{\circ} = C_{1} - \sigma (\gamma ) \times  [m, 1)$ とし、
+
+\[E_{0}' = C_{0}^{\circ} \cup  (\sigma (A) \times  \{0\}),\qquad E_{1}' = C_{1}^{\circ} \cup  (\sigma (A) \times  \{1\})\]
+
+とおく。どちらも、二つの円板を境界の弧に沿って貼ったもので、内部どうしは交わらない。よって埋め込まれた固有円板である（II4, V2）。
+
+5.7（交わり）. $j = 0, 1$ について、$E_{j}' \cap  \sigma (E_{j}')$ を四つに分けて調べる。
+
+\begin{itemize}
+\item $C_{j}^{\circ} \cap  \sigma (C_{j}^{\circ})$：$C_{j}^{\circ}$ は $\sigma (\gamma )$ を含まず、$\sigma (C_{j}^{\circ})$ は $\gamma $ を含まない。よって $(E \cap  \sigma (E)) - (\gamma  \cup  \sigma (\gamma ))$ に含まれ、その成分のいくつかの和である。
+\item $(\sigma (A) \times  \{j\}) \cap  \sigma (C_{j}^{\circ})$：$N \cap  \sigma (E) = \sigma (A) \times  \{m\}$ により空である。
+\item $C_{j}^{\circ} \cap  \sigma (\sigma (A) \times  \{j\})$：上の交わりに $\sigma $ を施したものなので、空である。
+\item $(\sigma (A) \times  \{j\}) \cap  \sigma (\sigma (A) \times  \{j\})$：$N \cap  \sigma (N) = \varnothing $ により空である。
+\end{itemize}
+
+よって、どちらの円板でも、弧の個数は少なくとも二つ減り、閉曲線は生じず、横断性も保たれる。
+
+5.8（境界の語）. $\partial E$ を $\sigma (\gamma )$ の両端で切り、$C_{0}$ の側の弧の語を $x$、$C_{1}$ の側の弧の語を $y$ とする。$\partial E$ の語は $xy$ である。$\sigma (a)$ を $x$ と同じ始点から終点へたどった語を $z$ とする。端の点は端の弧の上にないので、これらの道は定まる。5.5 により $\sigma (a) \times  \{0\}, \sigma (a) \times  \{1\}$ の語も $z$ である。よって $\partial E_{0}'$ の語は $xz^{-1}$、$\partial E_{1}'$ の語は $zy$ である。どちらの境界も標準の位置にある。
+
+5.9.\ \ $xz^{-1} \in  \hat{\mathcal N}$ かつ $zy \in  \hat{\mathcal N}$ とすると、置換則により $xy \in  \hat{\mathcal N}$ となり、仮定に反する。よって $E_{0}', E_{1}'$ の少なくとも一方の境界の語は $\hat{\mathcal N}$ に属さない。$E$ をそれに取り替える。
+
+5.7 により、有限回で $E \cap  \sigma (E) = \varnothing $ となる。
+
+{\bfseries\boldmath 第6段（$V$ に降ろす）.} \hyperlink{r3.7l}{補題\,3.7}の第4段により、$E_{0} = p(E)$ は $V$ の中に埋め込まれた固有円板である。そこで第1段をやり直すときも $\partial E$ は動かない。$\partial E_{0} = p(\partial E)$ は $\operatorname{int} P$ の中で標準の位置にあり、その語は $\partial E$ の語を $p$ で写したものである。$\hat{\mathcal N}$ の定義により、それは $\mathcal N$ に属さない。\qed 
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.9,font=\footnotesize]
+\begin{scope}
+\draw[thick] (0,0) circle (1.9);
+\fill[black!12] (110:1.9) arc (110:200:1.9) to[bend right=25] cycle;
+\draw[thick] (200:1.9) to[bend right=25] (110:1.9); \draw[thick,dashed] (290:1.9) to[bend left=25] (20:1.9);
+\node at (155:1.45) {$A$}; \node at (335:1.42) {$C_0$}; \node at (0,0) {$C_1$};
+\node[anchor=south] at (-1.6,1.85) {$\gamma$}; \draw (-1.5,1.9)--(-.72,1.25);
+\node[anchor=west] at (1.75,-1.75) {$\sigma(\gamma)$}; \draw (1.8,-1.7)--(.74,-1.3);
+\node at (0,-2.3) {円板 $E$};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\draw[thick] (0,0) circle (1.9); \begin{scope}\clip (0,0) circle (1.9); \fill[pattern=north east lines] (290:1.9) to[bend left=25] (20:1.9) -- (335:3) -- cycle;\end{scope}
+\draw[thick,dashed] (290:1.9) to[bend left=25] (20:1.9); \node at (-.3,0) {$C_1$}; \node[fill=white,inner sep=1pt] at (335:1.42) {$\sigma(A)$};
+\node at (0,-2.3) {$E_1'=C_1\cup\sigma(A)$，境界の語 $zy$};
+\end{scope}
+\begin{scope}[xshift=11cm]
+\draw[thick,dashed] (0,-1.2)--(0,1.2); \draw[thick] (0,1.2) arc (90:-90:1.2); \draw[thick] (0,1.2) arc (90:270:1.2);
+\begin{scope}\clip (0,-1.2) rectangle (1.3,1.2); \fill[pattern=north east lines] (0,0) circle (1.2);\end{scope}
+\node at (-.55,0) {$C_0$}; \node[fill=white,inner sep=1pt] at (.58,0) {$\sigma(A)$};
+\node at (0,-2.3) {$E_0'=C_0\cup\sigma(A)$，$xz^{-1}$};
+\end{scope}
+\end{tikzpicture}
+\caption{最外円板の取り替え（補題 4.6 の第5段）。$\partial E$ の語は $xy$ である。$xz^{-1}$ と $zy$ がともに $\hat{\mathcal N}$ に属せば $xy$ も属するので、少なくとも一方の円板は条件を保つ。}
+\end{figure}
+
+
+\subsection{\texorpdfstring{ループ定理}{ループ定理}}
+
+\begin{stmt}\hypertarget{r4.7d}{\textbf{定義\,4.7}}{\bfseries （境界が $F$ にある特異円板）}\quad $M$ を3次元多様体、$F \subset  \partial M$ を曲面とする。{\bfseries\boldmath $(M, F)$ の特異円板}とは、次の有限データ $(V, \mathcal H, P, D, f)$ である。$V, \mathcal H, D, f$ は\hyperlink{r3.1d}{定義\,3.1}と同じもので、$c$ に関する条件を次で置き換える。$P \subset  F \cap  \partial V$ は §4.3 のように表示された曲面であり、$f$ は $\partial D$ に沿う $D$ の 0-, 1-ハンドルの部分を $P$ の 0-ハンドルと帯に写す全射を伴い、その両者は $V$ のハンドルへの包含と両立する。$\partial D$ の語の像を{\bfseries\boldmath 境界の語} $w$ と呼ぶ。$w$ は $P$ の閉じた語である。
+
+\end{stmt}
+\begin{stmt}\hypertarget{r4.8t}{\textbf{定理\,4.8}}{\bfseries （ループ定理）}\quad $(V, \mathcal H, P, D, f)$ を $(M, F)$ の特異円板とし、$\mathcal N$ を $P$ の正規な類とする。境界の語 $w$ が $\mathcal N$ に属さないなら、$V$ の中に埋め込まれた固有円板 $E$ で、$\partial E \subset  \operatorname{int} P$ が標準の位置にあり、$\partial E$ の語が $\mathcal N$ に属さないものがある。
+
+\end{stmt}
+{\itshape 証明.}
+
+{\bfseries\boldmath 0.\ \ 帰納法の述べ方.} $P$ と $\mathcal N$ を固定する。次の主張 ($*$) を $\delta (f')$ に関する帰納法で示す。
+
+($*$) $(V', \mathcal H', P', D, f')$ を特異円板（$M' = V', F' = P'$ とする）とし、$\pi $ を $P'$ の 0-ハンドルと帯から $P$ の 0-ハンドルと帯への、両端と向きを保つ割り当てとする。境界の語 $w'$ が $\pi (w') \notin  \mathcal N$ を満たすなら、$V'$ の中に埋め込まれた固有円板 $E$ で、$\partial E \subset  \operatorname{int} P'$ が標準の位置にあり、その語 $u$ が $\pi (u) \notin  \mathcal N$ を満たすものがある。
+
+($*$) で動くのは有限のデータだけで、語の集合についての量化は現れない。$\pi (u) \in  \mathcal N$ となる $P'$ の閉じた語 $u$ の全体を $\mathcal N'$ とすると、これは正規である。$V' = V, P' = P, \pi  = \operatorname{id}$ とすれば定理を得る。
+
+{\bfseries\boldmath 1.\ \ $P'$ は連結で $\partial P' \ne  \varnothing $ である.} $\partial D$ は連結で、$P'$ はその像なので連結である。帯の二つの長辺は $\partial P'$ に含まれる。帯がなければ $P'$ は円板である。
+
+{\bfseries\boldmath 2.\ \ $V'$ のコサイクルがすべてコバウンダリの場合.} \hyperlink{r3.5l}{補題\,3.5}により $\partial V'$ の成分はすべて球面なので、$P'$ はその一つ $S$ に含まれ、平面的である。$w' \notin  \mathcal N'$ なので、\hyperlink{r4.4l}{補題\,4.4}(b) により、$\partial P'$ のある成分 $b$ の語は $\mathcal N'$ に属さない。$b$ を $\operatorname{int} P'$ へ少し押し込んだ曲線 $b^{\ast}$ は標準の位置にあり、$S$ の中で円板を張る（V1(a)）。その内部を $V'$ の内部へ押し込めば（III2）、求める $E$ を得る。
+
+{\bfseries\boldmath 3.\ \ コバウンダリでないコサイクル $\varepsilon $ がある場合.} \hyperlink{r3.4l}{補題\,3.4}により $f'$ の持ち上げ $f_{1}$ をとる。$\partial D$ に沿う部分も、$\hat{V} = \hat{V}(\varepsilon )$ の中で $\hat{P} = p^{-1}(P')$ に持ち上がる。$f_{1}$ の像のハンドルの和を $V_{1} \sqsubseteq  \hat{V}$、$\partial D$ に沿う部分の像の和を $P_{1} \subset  \hat{P}$ とする。$(V_{1}, P_{1}, D, f_{1})$ は特異円板で、\hyperlink{r3.8t}{定理\,3.8}の証明 (2) と同じ理由により $\delta (f_{1}) < \delta (f')$ である。
+
+{\bfseries\boldmath 4.} $\pi _{1} = \pi  \circ  p$ とする。$f_{1}$ の境界の語 $w_{1}$ は $p(w_{1}) = w'$ を満たすので、$\pi _{1}(w_{1}) \notin  \mathcal N$ である。帰納法の仮定により、$V_{1}$ の中に固有円板 $E_{1}$ があり、$\partial E_{1} \subset  \operatorname{int} P_{1}$ の語 $u_{1}$ は $\pi _{1}(u_{1}) \notin  \mathcal N$ を満たす。$E_{1}$ は $\hat{V}$ の固有円板でもある。
+
+{\bfseries\boldmath 5.} $\pi _{1}(u_{1}) \notin  \mathcal N$ は、$p(u_{1}) \notin  \mathcal N'$、すなわち $u_{1} \notin  \hat{\mathcal N}'$ を意味する。\hyperlink{r4.6l}{補題\,4.6}を $V', P', \mathcal N'$ に使えば、$V'$ の中に求める円板がある。\qed 
+
+\begin{stmt}\hypertarget{r4.9c}{\textbf{系\,4.9}}\quad $F$ を $\partial M$ の成分とし、そのハンドル分解を固定する。$(V, \mathcal H, P, D, f)$ を $(M, F)$ の特異円板とし、$P \subset  \operatorname{int} F^{\circ}$ であって、$P$ の 0-ハンドルは $F^{\circ}$ の切断弧と交わらず、$P$ の帯 $J \times  I$ と $F^{\circ}$ の切断弧の交わりは $J \times  \{t\}$ の形の弧の和であるとする。$P$ の境界の語 $w$ を $F^{\circ}$ の語に読み替えたものが $\mathcal T(F)$ に属さないなら、$F$ は圧縮可能である（\hyperlink{r2.1d}{定義\,2.1}(3)）。
+
+\end{stmt}
+{\itshape 証明.}
+
+{\bfseries\boldmath 1.} $P$ の各 0-ハンドルに、それを含む $F^{\circ}$ の 0-ハンドルを対応させる（$F^{\circ}$ を切断弧で切った円板と $F^{\circ}$ の 0-ハンドルを同一視する）。$P$ の各帯 $e$ に、$e$ を始端から終端へ通り抜けるときに $F^{\circ}$ の切断弧を渡る列 $\varphi (e)$ を対応させる。$\varphi $ は $P$ の道を $F^{\circ}$ の道に写す。$\varphi (u) \in  \mathcal T(F)$ となる $P$ の閉じた語 $u$ の全体を $\mathcal N$ とすると、$\mathcal N$ は $P$ の正規な類で、$w \notin  \mathcal N$ である。
+
+{\bfseries\boldmath 2.} \hyperlink{r4.8t}{定理\,4.8}により、埋め込まれた固有円板 $E$ で、$\partial E \subset  \operatorname{int} P$ の語 $u$ が $\mathcal N$ に属さないものがある。\hyperlink{r4.6l}{補題\,4.6}の $2.b$ と同様に、$P$ の帯の中だけで、端の弧を動かさずに $\partial E$ を $F^{\circ}$ の切断弧と横断的にする。$u$ は変わらない。
+
+{\bfseries\boldmath 3.} $\partial E$ の $F^{\circ}$ での語 $u_{F}$ は、$\varphi (u)$ と往復の挿入と削除で移り合う。実際、$P$ の 0-ハンドルの中では $F^{\circ}$ の切断弧を渡らない。帯の中では、\hyperlink{r4.2l}{補題\,4.2}により、通り抜ける弧は $\varphi (e)$ または $\varphi (e)^{-1}$ を、同じ端に戻る弧は空の道を、往復を除いて与える。同じ端に戻る弧が $u$ に与えるのは、$ee^{-1}, e^{-1}e$ または空の列である。よって $u_{F} \notin  \mathcal T(F)$ である。
+
+{\bfseries\boldmath 4.} \hyperlink{r4.5l}{補題\,4.5}により、$\partial E$ は $F$ の中で円板を張らない。$\partial E$ は $F$ の中で両側をもつ（$E$ の積近傍による）ので、\hyperlink{r2.1d}{定義\,2.1}(2) により本質的である。$E$ の内部を $M$ の内部へ押し込めば、$E$ は $M$ の固有円板である。よって $F$ は圧縮可能である。\qed 
+
+\begin{stmt}\hypertarget{r4.10c}{\textbf{系\,4.10}}\quad $K$ を自明でない結び目とする。$(E(K), \partial E(K))$ の特異円板で\hyperlink{r4.9c}{系\,4.9}の条件の形のものの境界の語は、すべて $\mathcal T(\partial E(K))$ に属する。
+
+\end{stmt}
+{\itshape 証明.}\ 属さないものがあれば、\hyperlink{r4.9c}{系\,4.9}により $\partial E(K)$ は圧縮可能であり、\hyperlink{r2.4p}{命題\,2.4}により $K$ は自明である。\qed 
+
+基本群の言葉では、\hyperlink{r4.10c}{系\,4.10}は「$K$ が自明でなければ $\pi _{1}(\partial E(K)) \to  \pi _{1}(E(K))$ は単射である」に当たる。
+
+{\bfseries\boldmath 注意（Dehn の補題との関係）.} $P$ が $c$ の円環の近傍の場合に\hyperlink{r4.8t}{定理\,4.8}を使えば、$P$ の中で本質的な単純閉曲線は $c$ と平行なので、\hyperlink{r3.8t}{定理\,3.8}が再び得られる。\hyperlink{r3.8t}{定理\,3.8}の証明は弧の交わりを扱わずに済むので、別に残す。
+
+\begin{stmt}\hypertarget{r4.12q}{\textbf{問題\,4.12}}\quad $\mathcal T(F)$ への所属が、$F$ のハンドル分解の取り方によらないことを示せ。本節の証明では一つの分解を固定するので、これを使わない。
+
+\end{stmt}
+\subsection{\texorpdfstring{本質的な曲線の語}{本質的な曲線の語}}
+
+本節では $F$ を連結な曲面とし、ハンドル分解を固定する。$F^{\circ}$ を切断弧で切った円板を、0-ハンドル $v$ ごとに $D_{v}$ と書く。曲線はすべて $\operatorname{int} F^{\circ}$ の中で標準の位置にあるとする。方針は次のとおりである。非分離的な曲線には、1点で交わる相手がある。交点数の偶奇は $\mathcal T(F)$ の上で 0 なので、これで片づく。分離的な曲線は、2重被覆に持ち上げて非分離的にする。
+
+\begin{stmt}\hypertarget{r4.13l}{\textbf{補題\,4.13}}{\bfseries （交点数の偶奇）}\quad $d \subset  F$ を固有な1次元部分対象（閉曲線と固有弧の族）とする。単純閉曲線 $c$ が $d$ と横断的で、$c$ の語が $\mathcal T(F)$ に属するなら、$|c \cap  d|$ は偶数である。
+
+\end{stmt}
+{\itshape 証明.} {\bfseries\boldmath 1.}\ 必要なら小さく動かして、$d$ は切断弧および 2-ハンドルの境界と横断的で、$c$ と $d$ は切断弧の上で交わらないとする。$c$ に沿う動きは $c$ と $d$ の交点の近くを避けてとる。
+
+{\bfseries\boldmath 2（色）.}\ 円板 $b$ と、$b$ の中の互いに交わらない固有弧と閉曲線の族 $d \cap  b$ に対し、$b - d$ の点を、$d$ を横断するたびに色が変わるように $\mathbb F_{2}$ の二色で塗れる。どの弧も閉曲線も $b$ を分離するからである（V1(b), (c)）。よって、$b$ の中の弧が $d$ と交わる回数の偶奇は、両端の色の和に等しい。特に、$b$ の中の閉曲線は $d$ と偶数回交わる。
+
+{\bfseries\boldmath 3（コサイクル $\varepsilon _{d}$）.}\ 各 $D_{v}$ の塗り方 $\kappa _{v}$ を一つ選ぶ。帯 $e$ の切断弧 $J_{e}$ の上の点 $q \notin  d$ に対し、始端側の円板と終端側の円板での $q$ の色の和を $\varepsilon _{d}(e)$ とする。$J_{e}$ に沿って $d$ を一つ越えると両方の色が変わるので、$\varepsilon _{d}(e)$ は $q$ によらない。
+
+{\bfseries\boldmath 4.} $F^{\circ}$ の中の閉曲線 $c'$ が標準の位置にあり $d$ と横断的なら、$|c' \cap  d| \equiv  (c'$ の語に沿う $\varepsilon _{d}$ の和) $\pmod{2}$ である。$c'$ を切断弧で切り、各断片に 2 を使って足し合わせると、$J_{e}$ を渡る点ごとに $\varepsilon _{d}(e)$ が現れるからである。切断弧を渡らない $c'$ は一つの $D_{v}$ に含まれ、両辺とも 0 である。
+
+{\bfseries\boldmath 5.} 2-ハンドルの境界を $F^{\circ}$ へ押し込んだ曲線は、2-ハンドルを少し広げた円板の境界なので、2 により $d$ と偶数回交わる。4 により、2-ハンドルの語に沿う $\varepsilon _{d}$ の和は 0 である。
+
+{\bfseries\boldmath 6.} $\varepsilon _{d}$ の和が 0 である閉じた語の全体は、(N1), (N2) を満たす。5 により 2-ハンドルの語を含むので、$\mathcal T(F)$ を含む。4 を $c$ に使えば結論を得る。\qed 
+
+5 により $\varepsilon _{d}$ は $F$ のコサイクルである。$F$ の2重被覆 $\hat{F} = \hat{F}(\varepsilon )$ を、\hyperlink{r3.2d}{定義\,3.2}と同様に、0-ハンドルと帯のコピーを $\varepsilon $ に従って貼り、2-ハンドルのコピーを貼って作る。$\hat{F}$ のハンドル分解はコピーからなるものとする。
+
+\begin{stmt}\hypertarget{r4.14l}{\textbf{補題\,4.14}}{\bfseries （自明な語の持ち上げ）}\quad $\varepsilon $ を $F$ のコサイクルとする。$\mathcal T(F)$ に属する語は、どのコピーから始めても、$\hat{F}(\varepsilon )$ の閉じた語に持ち上がり、それは $\mathcal T(\hat{F})$ に属する。
+
+\end{stmt}
+{\itshape 証明.}\ この性質をもつ $F$ の閉じた語の全体を $\mathcal W$ とする。空の語は $\mathcal W$ に属する。並べ替え、逆向き、往復の挿入と削除は、持ち上げの上で同じ操作になる。同じ 0-ハンドルから始まる $x, y \in  \mathcal W$ の持ち上げは、同じコピーから始めればどちらも閉じるので、$xy$ の持ち上げは両者の積である。よって $\mathcal W$ は正規である。2-ハンドルの語の持ち上げは、2-ハンドルのコピーの語なので、$\mathcal W$ に属する。よって $\mathcal T(F) \subset  \mathcal W$ である。\qed 
+
+\begin{stmt}\hypertarget{r4.15l}{\textbf{補題\,4.15}}{\bfseries （奇数回交わる組）}\quad $G$ を連結な曲面とし、$\partial G$ は一つの円周で、$G$ は円板でないとする。$G$ はハンドル分解をもち、各 2-ハンドルの境界は少なくとも一つの帯に接するとする。このとき $\operatorname{int} G$ の中に、1次元の閉部分対象 $d$ と単純閉曲線 $\ell $ で、横断的に奇数回交わるものがある。
+
+\end{stmt}
+{\itshape 証明.} {\bfseries\boldmath 1.} V2 により $\chi (G) \le  0$ である。$b = 1$ のとき、向き付け可能なら $\chi (G)$ は 1 以下の奇数で、$\chi (G) = 1$ なら $G$ は円板である。向き付け不可能なら $\chi (G) \le  0$ である。
+
+{\bfseries\boldmath 2.}\ \ ハンドルの個数を $n_{0}, n_{1}, n_{2}$ とする。\hyperlink{r3.4l}{補題\,3.4}の証明の、2-ハンドルの条件式が一次独立であることの議論は、連結で境界が空でないことだけを使っている。よって $G$ のコサイクルの次元は $n_{1} - n_{2}$ である。コバウンダリの次元は $n_{0} - 1$ である。1 により $n_{1} - n_{2} = n_{0} - \chi (G) \ge  n_{0}$ なので、コバウンダリでないコサイクル $\varepsilon $ がある。
+
+{\bfseries\boldmath 3（$\ell $ の構成）.} 0-ハンドルを頂点、帯を辺とする連結なグラフの全域木をとり、木の辺の上で $\varepsilon  = \delta \eta $ となる $\eta $ を定める。$\varepsilon  \ne  \delta \eta $ なので、木に含まれない辺 $e$ で $\varepsilon (e) \ne  \delta \eta (e)$ となるものがある。$e$ と木の道からなる単純な閉路の上で、$\varepsilon $ の和は 1 である。閉路の各帯を中央の線 $\{$\jq 点\jq $\} \times  I$ で一度ずつ通り、各 0-ハンドルの中では弧でつないで、単純閉曲線 $\ell $ を作る。
+
+{\bfseries\boldmath 4（$d$ の構成）.} $\varepsilon (e) = 1$ である帯 $e$ ごとに、中央を横切る弧 $J \times  \{m\}$ をとる。その端は、2-ハンドルの境界か $\partial G$ の上にある。各 2-ハンドルの境界の上にある端の個数は、その語に沿う $\varepsilon $ の和と同じ偶奇なので、偶数である。隣り合う端を二つずつ、2-ハンドルの中の互いに交わらない弧で結ぶ。端の総数は偶数なので、$\partial G$ の上の端の個数も偶数である。これらも隣り合う二つずつを、$\partial G$ のカラーの中の互いに交わらない弧で結び、全体を $\operatorname{int} G$ に押し込む。得られた閉じた1次元の部分対象を $d$ とする。
+
+{\bfseries\boldmath 5.} $\ell $ は $d$ と、$\varepsilon (e) = 1$ である帯の中央でだけ、一度ずつ横断的に交わる。よって $|\ell  \cap  d|$ は 3 の閉路に沿う $\varepsilon $ の和に等しく、奇数である。\qed 
+
+\begin{stmt}\hypertarget{r4.16t}{\textbf{定理\,4.16}}\quad $c \subset  \operatorname{int} F^{\circ}$ を標準の位置にある単純閉曲線とする。$c$ が $F$ の中で本質的（\hyperlink{r2.1d}{定義\,2.1}(2)）であることと、$c$ の語が $\mathcal T(F)$ に属さないことは同値である。
+
+\end{stmt}
+{\itshape 証明.} $c$ が本質的でなければ、$c$ は $F$ の中で円板を張り、\hyperlink{r4.5l}{補題\,4.5}により $c$ の語は $\mathcal T(F)$ に属する。以下 $c$ は本質的とする。
+
+{\bfseries\boldmath 場合 1：$c$ と1点で横断的に交わる単純閉曲線または固有弧 $d$ がある.} \hyperlink{r4.13l}{補題\,4.13}により、$c$ の語は $\mathcal T(F)$ に属さない。次の三つはこの場合に当たる。
+
+\begin{itemize}
+\item {\itshape $c$ が1面的.} $N(c)$ は Möbius 帯で、$c$ と1点で交わる $N(c)$ の固有弧がある。$\partial N(c)$ は一つの円周なので、この弧の両端を $\partial N(c)$ に沿ってつなぎ、$d$ とする。
+\item {\itshape $c$ が2面的で $F$ を分離しない.} $c$ の点 $x$ の二つのコピーを、$F$｜$c$ の固有弧で結ぶ（V1(d)）。貼り戻すと（II1）、$c$ と1点で交わる単純閉曲線 $d$ を得る。
+\item {\itshape $c$ が $F$ を $F_{1}, F_{2}$ に分け、どちらも $c$ 以外の境界成分をもつ.}\ 点 $x \in  c$ を、$F_{1}$ と $F_{2}$ のそれぞれで、$c$ 以外の境界成分の点と固有弧で結ぶ（V1(d)）。二つを合わせた固有弧を $d$ とする。
+\end{itemize}
+
+{\bfseries\boldmath 場合 2：$c$ が $F$ を $F_{1}, F_{2}$ に分け、番号を入れ替えれば $\partial F_{1} = c$ となる.} $c$ は本質的なので、$F_{1}$ も $F_{2}$ も円板でない。
+
+{\bfseries\boldmath 2.1（$F_{1}$ のハンドル分解）.} $c$ がある $D_{v}$ に含まれるなら、$c$ は円板を張り（V1(c)）、本質的でない。よって $c$ と各 $D_{v}$ の交わりは固有弧の族であり、$D_{v}$｜$c$ の成分はすべて円板である。$F_{1}$ は、これらの円板のうち $F_{1}$ に含まれるものを、切断弧の断片に沿って貼り、$F_{1}$ に含まれる 2-ハンドルを貼ったものである。切断弧の断片の細い近傍を帯とみなせば、$F_{1}$ のハンドル分解を得る。帯に接しない 2-ハンドルがあれば、それと一つの円板だけで $F_{1}$ の成分が閉じ、$\partial F_{1} = c$ に反する。$\partial F_{2} = c$ のときは $F_{2}$ についても同様である。
+
+{\bfseries\boldmath 2.2（$d$ の選択）.} \hyperlink{r4.15l}{補題\,4.15}を $F_{1}$ に使い、$d_{1}, \ell _{1} \subset  \operatorname{int} F_{1}$ をとる。$\partial F_{2} = c$ のときは、$F_{2}$ にも使って $d_{2}, \ell _{2}$ をとる。$\partial F_{2} \ne  c$ のときは $d_{2} = \varnothing $ とする。$d = d_{1} \cup  d_{2}$ とし、$\hat{F} = \hat{F}(\varepsilon _{d})$ をとる。射影を $p$、コピーの入れ替えを $\sigma $ とする。
+
+{\bfseries\boldmath 2.3（$c$ の持ち上げ）.} $c \cap  d = \varnothing $ なので、\hyperlink{r4.13l}{補題\,4.13}の 4 により $c$ の語に沿う $\varepsilon _{d}$ の和は 0 である。よって $c$ は、互いに交わらない二つの閉曲線 $c_{1}, c_{2} = \sigma (c_{1})$ に持ち上がる。
+
+{\bfseries\boldmath 2.4（$p^{-1}(F_{1})$ は連結）.} $|\ell _{1} \cap  d|$ は奇数なので、$\ell _{1}$ の語に沿う $\varepsilon _{d}$ の和は 1 である。よって $\ell _{1}$ の上の点の二つの持ち上げは、$\ell _{1}$ の持ち上げの弧で結ばれる。$F_{1}$ は連結なので、$p^{-1}(F_{1})$ の任意の点は、$F_{1}$ の弧の持ち上げにより、$\ell _{1}$ の上の点の持ち上げと結ばれる。よって $p^{-1}(F_{1})$ は連結である。$\partial F_{2} = c$ のときは、同じ理由で $p^{-1}(F_{2})$ も連結である。
+
+{\bfseries\boldmath 2.5（1点で交わる相手）.} $x \in  c$ の持ち上げを $x_{1} \in  c_{1}, x_{2} = \sigma (x_{1}) \in  c_{2}$ とする。$\partial p^{-1}(F_{1}) = c_{1} \cup  c_{2}$ なので、V1(d) により $p^{-1}(F_{1})$ の固有弧 $a$ で $x_{1}$ と $x_{2}$ を結ぶものがある。
+
+\begin{itemize}
+\item $\partial F_{2} = c$ のとき：$p^{-1}(F_{2})$ の固有弧 $a'$ で $x_{1}$ と $x_{2}$ を結ぶものがある。$\hat{d} = a \cup  a'$ は単純閉曲線である。
+\item $\partial F_{2} \ne  c$ のとき：$F_{2}$ の固有弧 $s$ で $x$ と $c$ 以外の境界成分の点を結ぶものをとる。その持ち上げ $s_{1}, s_{2} = \sigma (s_{1})$ は、それぞれ $x_{1}, x_{2}$ から始まり、互いに交わらない。$\hat{d} = s_{1} \cup  a \cup  s_{2}$ は $\hat{F}$ の固有弧である。
+\end{itemize}
+
+どちらの場合も、$\hat{d}$ は $c_{1}$ と1点 $x_{1}$ で横断的に交わる。
+
+{\bfseries\boldmath 2.6（結論）.} $c$ の語が $\mathcal T(F)$ に属するなら、\hyperlink{r4.14l}{補題\,4.14}により $c_{1}$ の語は $\mathcal T(\hat{F})$ に属する。$\hat{F}$ とそのハンドル分解、$c_{1}, \hat{d}$ に\hyperlink{r4.13l}{補題\,4.13}を使うと、$|c_{1} \cap  \hat{d}|$ は偶数である。これは 2.5 に反する。よって $c$ の語は $\mathcal T(F)$ に属さない。\qed 
+
+\begin{stmt}\hypertarget{r4.17c}{\textbf{系\,4.17}}{\bfseries （ループ定理の同値な形）}\quad $F$ を $\partial M$ の成分とし、そのハンドル分解を固定する。次の二つは同値である。
+
+(1) $F$ は圧縮可能である（埋め込まれた円板。\hyperlink{r2.1d}{定義\,2.1}(3)）。
+
+(2) $(M, F)$ の特異円板で、\hyperlink{r4.9c}{系\,4.9}の条件の形をもち、境界の語が $\mathcal T(F)$ に属さないものがある。
+
+\end{stmt}
+{\itshape 証明.} (2) $\Rightarrow $ (1) は\hyperlink{r4.9c}{系\,4.9}である。(1) $\Rightarrow $ (2) を示す。$E$ を圧縮円板とする。
+
+{\bfseries\boldmath 1（$\partial E$ の位置）.} $\partial E$ を 2-ハンドルの境界と横断的にする。各 2-ハンドル $H$ の内部には、$\partial E$ と交わらない小さな円板 $H'$ がある。$H$ を少し広げた円板 $H^{+}$ の自己同型で、$\partial H^{+}$ の上で恒等的で、$H'$ を $H$ に写すものをとる（V1(c) により $H^{+}$ から $H', H$ の内部を除いたものはどちらも円環なので、外側の境界の上で恒等的な同型があり、VI5 で内側の円板に延長する）。これを $F$ のカラーに VI5 で延長した $M$ の自己同型で $E$ を動かせば、$\partial E$ は $H$ と交わらなくなる。さらに小さく動かして、$\partial E \subset  \operatorname{int} F^{\circ}$ を標準の位置に置く。$M$ の自己同型で動かしたので、$E$ は圧縮円板のままである。
+
+{\bfseries\boldmath 2（データの構成）.} $E$ を、$\partial E$ に沿う円環と内側の円板に分ける。円環を一つの 0-ハンドルと一つの 1-ハンドルに分け、内側の円板を 2-ハンドルとする。これを $D$ とする。$E$ の積近傍 $V = E \times  I$（III2）は、$D$ のハンドルと $I$ の積をハンドルとして、ハンドル体系をもつ。$f$ は $D$ のハンドルを、その積に写すものとする。$f$ は全射で、2-ハンドルの語は 1-ハンドルを一度通る。
+
+{\bfseries\boldmath 3（$P$）.} $P = \partial E \times  I \subset  F$ とする。0-ハンドルに当たる $\partial E$ の部分を、切断弧と交わらない短い弧にとり、$V$ を細くとれば、$P$ は\hyperlink{r4.9c}{系\,4.9}の条件を満たす。
+
+{\bfseries\boldmath 4.}\ \ 境界の語を $F^{\circ}$ の語に読み替えたものは $\partial E$ の語である。$\partial E$ は $F$ の中で本質的なので、\hyperlink{r4.16t}{定理\,4.16}により $\mathcal T(F)$ に属さない。\qed 
+
+\begin{stmt}\hypertarget{r4.18c}{\textbf{系\,4.18}}\quad 結び目 $K$ が自明であることと、$(E(K), \partial E(K))$ の特異円板で、\hyperlink{r4.9c}{系\,4.9}の条件の形をもち、境界の語が $\mathcal T(\partial E(K))$ に属さないものがあることは同値である。
+
+\end{stmt}
+{\itshape 証明.} \hyperlink{r2.4p}{命題\,2.4}と\hyperlink{r4.17c}{系\,4.17}による。\qed 
+
+基本群の言葉では、\hyperlink{r4.16t}{定理\,4.16}は「曲面の本質的な単純閉曲線は零ホモトープでない」に当たる。証明で使った被覆は、$F$ の2重被覆一つだけである。
+
+\section{\texorpdfstring{球面定理の準備：断片・壁・自明性・塔}{球面定理の準備：断片・壁・自明性・塔}}
+
+§5–§7 で球面定理を証明する。全体は次のとおりである。特異球面を普遍被覆の有限な断片へ繰り返し持ち上げ、1-連結な $V_{n}$ に達する（§5.5）。$V_{n}$ の境界は球面の和で、そのどれかは自明でない（\hyperlink{r7.3l}{補題\,7.3}）。それは埋め込まれた球面なので、Dunwoody（1985）の方法で一段ずつ降ろす（\hyperlink{r6.9t}{定理\,6.9}）。
+
+\subsection{\texorpdfstring{ハンドル体系と断片}{ハンドル体系と断片}}
+
+{\bfseries\boldmath 基準の多様体 $M$.} $M$ を向き付けられた連結な3次元多様体とし、0-, 1-, 2-, 3-ハンドルをこの順に貼る分解 $\mathcal H(M)$ を固定する。3-ハンドルを除いた部分は\hyperlink{r3.1ad}{定義\,3.1a}のハンドル体系であるとする。\hyperlink{r5.6l}{補題\,5.6}の三角形分割の、頂点・辺・三角形・四面体の近傍をとれば、このような分解を得る（どの 2-ハンドルの語も長さ 3 である）。
+
+\begin{stmt}\hypertarget{r5.1d}{\textbf{定義\,5.1}}{\bfseries （普遍被覆の断片）}\quad $N$ を連結とし、$\mathcal H$ を $N$ のハンドル体系とする（$N = M$ のときは 3-ハンドルも許す）。0-ハンドルを頂点、1-ハンドルを辺とするグラフの道、閉じた語、正規な類を\hyperlink{r4.1d}{定義\,4.1}と同様に定め、2-ハンドルの語を含む最小の正規な類を $\mathcal T(N)$ とする。$N$ が{\bfseries\boldmath 1-連結}とは、閉じた語がすべて $\mathcal T(N)$ に属することをいう。基点の 0-ハンドル $v_{0}$ を固定し、$v_{0}$ から始まる道 $x, y$ が終端を共有し $xy^{-1} \in  \mathcal T(N)$ であるとき $x \sim  y$ と書く。これは同値関係であり、類を $[x]$ と書く。ハンドルの{\bfseries\boldmath 持ち上げ}を次の記号とする。
+
+\begin{itemize}
+\item 0-ハンドルの持ち上げは $[x]$（$x$ の終端がそのハンドル）。
+\item 1-ハンドル $e$ の持ち上げは $(e, [x])$（$x$ の終端は $e$ の始端）。両端は $[x]$ と $[xe]$。
+\item 2-ハンドル $d$ の持ち上げは $(d, [x])$（$x$ の終端は $d$ の語の始点）。$d$ の語は $\mathcal T(N)$ に属するので、$[x]$ から始めてたどると $[x]$ に戻る。
+\item 3-ハンドルの持ち上げは $(\tau , [x])$（$x$ の終端は $\tau $ の貼り付け球面が接する一つの 0-ハンドル）。貼り付け球面から 2-ハンドルの部分を除いた曲面は平面的なので、\hyperlink{r4.4l}{補題\,4.4}(b) により、貼り付け球面の持ち上げは一通りに定まる。
+\end{itemize}
+
+\end{stmt}
+持ち上げの有限集合 $\mathcal K$ で、1-ハンドルの両端、2-ハンドルが通る 0-, 1-ハンドル、3-ハンドルが接するハンドルをすべて含むものを{\bfseries\boldmath 有限集合 $\mathcal K$}と略称する。
+
+\begin{stmt}\hypertarget{r5.2l}{\textbf{補題\,5.2}}{\bfseries （断片の存在）}\quad $\mathcal K$ の元ごとに $N$ のハンドルのコピーを一つとり、$N$ と同じ仕方で貼ってできる3次元多様体 $W(\mathcal K)$ と、コピーごとの同一視による射影 $p : W(\mathcal K) \to  N$ がある。$\mathcal K \subset  \mathcal K'$ なら $W(\mathcal K) \sqsubseteq  W(\mathcal K')$ とみなせる。
+
+\end{stmt}
+{\itshape 証明.} 1.\ $\mathcal K$ は有限なので、II2(a) を有限回使えばよい。貼り付け領域が互いに交わらないことを確かめる。
+
+2.\ \ 0-ハンドルのコピー $[x]$ に、$N$ の一つの足が現れるのは高々一度である。始端の足なら $(e, [x])$、終端の足なら $(e, [xe^{-1}])$ と決まるからである。
+
+3.\ \ 2-ハンドルのコピー $(d, [x])$ の貼り付け円環は、$d$ の語が閉じるので、$N$ と同じ仕方で定まる。0-ハンドルまたは 1-ハンドルのコピーの上で、$d$ の一つの通過または連結長方形が現れるのは、2 と同じ理由で高々一度である。よって貼り付け円環は互いに交わらない。3-ハンドルも同様である。
+
+4.\ \ $W(\mathcal K)$ に残りのハンドルを貼れば $W(\mathcal K')$ になる。\qed 
+
+$W(\mathcal K)$ の全体を{\bfseries\boldmath $\tilde{N}$}と略記する。「$\tilde{N}$ の中の曲面（曲線、領域）」とは、ある $W(\mathcal K)$ の中のものをいい、必要に応じて $\mathcal K$ を大きくとる。$\tilde{N}$ を一つの対象とはみなさない。$v_{0}$ から $v_{0}$ への閉じた語 $g$ に対し、$[x] \mapsto  [gx]$ は持ち上げの記号を入れ替え、断片を断片に写す。これを{\bfseries\boldmath 平行移動}と呼ぶ。
+
+\begin{stmt}\hypertarget{r5.3l}{\textbf{補題\,5.3}}\quad $W(\mathcal K)$ の閉じた語 $u$ は、$\mathcal K$ を含む十分大きな有限集合 $\mathcal K'$ について、$\mathcal T(W(\mathcal K'))$ に属する。
+
+\end{stmt}
+{\itshape 証明.} $u$ が $[x]$ から始まるとする。$u$ を $N$ に写した語を $\bar{u}$ とすると、$[x\bar{u}] = [x]$ なので $\bar{u} \in  \mathcal T(N)$ である。$\bar{u}$ は、空の語と 2-ハンドルの語から、(N1), (N2) の操作を有限回行って得られる。途中に現れる閉じた語は、どれも $\mathcal T(N)$ に属するので、任意の 0-ハンドルの持ち上げから始めて閉じた語に持ち上がる。2-ハンドルの語の持ち上げは、2-ハンドルの持ち上げの語である。よって、同じ有限回の操作を持ち上げの上で行える。現れるハンドルをすべて $\mathcal K$ に加えればよい。\qed 
+
+\subsection{\texorpdfstring{重みつきの壁}{重みつきの壁}}
+
+$A$ を $\mathbb Z$ または $\mathbb Z/s$（$s \ge  2$）とする。
+
+\begin{stmt}\hypertarget{r5.4d}{\textbf{定義\,5.4}}{\bfseries （重みつきの壁）}\quad 3次元多様体 $W$ の{\bfseries\boldmath 重みつきの壁} $\Theta $ とは、$\partial W$ と交わらない、層をもつ図形（IV1）$P_{0} \subset  P_{1} \subset  \Theta $ で、$\Theta  - P_{1}$ の各成分（{\bfseries\boldmath シート}）に横断方向と重み（$A$ の元）が与えられ、次を満たすものをいう。$P_{1} - P_{0}$ の点のまわりを一周する小さな閉曲線（模型 $D^{2} \times  I$ の $\partial D^{2} \times  \{m\}$）がシートを渡るときの、重みの符号付きの和は 0 である。$P_{1}$ を{\bfseries\boldmath 特異線}と呼ぶ。閉曲面は、$P_{1} = \varnothing $ の壁である。
+
+\end{stmt}
+曲線または道が $\Theta $ に関して{\bfseries\boldmath よい}とは、$P_{1}$ と交わらず、シートと横断的で、端が $\Theta $ の上にないことをいう。よい閉曲線または閉じた道 $u$ に対し、シートを渡るときの重みの符号付きの和を{\bfseries\boldmath $u\cdot \Theta $} $\in  A$ と書く。道についても同じ記号を使う。値は道をつなぐと加わり、逆向きにすると符号が変わる。
+
+\begin{stmt}\hypertarget{r5.5l}{\textbf{補題\,5.5}}{\bfseries （円板・球体・1-連結な断片）}\quad $\Theta $ を $W$ の重みつきの壁とする。
+
+(a) $E \subset  \operatorname{int} W$ を埋め込まれた円板とし、$\partial E$ がよいなら、$\partial E\cdot \Theta  = 0$ である。
+
+(b) $B \subset  \operatorname{int} W$ を球体、$u \subset  \operatorname{int} B$ をよい単純閉曲線とすると、$u\cdot \Theta  = 0$ である。
+
+(c) $W$ を $\tilde{N}$ の断片とし、$W$ の中のよい単純閉曲線 $u$ をとると、$u\cdot \Theta  = 0$ である。
+
+(b) の証明では、次の形で述べたものを示す。(b) の壁の代わりに語を読む場合にも使うためである（\hyperlink{r5.5bl}{補題\,5.5b}）。
+
+(b$'$) $P$ を $\operatorname{int} W$ の中で層をもつ図形、$u \subset  \operatorname{int} B$ を $P$ に関してよい単純閉曲線とする。このとき、$u$ を含む有限グラフ $K \subset  \operatorname{int} B$ で、次を満たすものがある。$K$ の頂点は $P$ の上になく、辺はすべてよい。閉じた道 $u$ は、$\operatorname{int} B$ に埋め込まれた円板 $\Delta $ で $\partial \Delta  \subset  K$ であるものの境界を一周する道から、$K$ の中で、積・共役・往復の挿入と削除を有限回行って得られる。
+
+\end{stmt}
+{\itshape 証明.} {\bfseries\boldmath (a)} 1.\ IV1 の曲線を固定する版（$X = E, C = \partial E, P = \Theta , Z = \varnothing $）により、$\partial E$ を固定して $E$ をよい位置に置く。$\partial E\cdot \Theta $ は変わらない。
+
+2.\ \ $E \cap  P_{1}$ の点を囲む小さい円板の内部を $E$ から除き、$E_{0}$ とする。$E_{0} \cap  \Theta $ は、$E_{0}$ の固有な弧と閉曲線の和で、それぞれに横断方向と重みがある。
+
+3.\ \ $\partial E_{0}$ に $E_{0}$ の向きから決まる方向を入れる。弧の両端で $\partial E_{0}$ は弧を逆向きに渡るので、$\partial E_{0}\cdot \Theta  = 0$ である。
+
+4.\ \ 除いた円板の境界は、$P_{1}$ のまわりの小さな閉曲線なので、寄与は 0 である。よって $\partial E\cdot \Theta  = 0$ である。
+
+{\bfseries\boldmath (b$'$)} 5.\ {\itshape 階段の形.} $B \cong  D^{2} \times  I$ とみる（I3）。\hyperlink{r2.3l}{補題\,2.3}により、$\operatorname{int} B$ に台をもつ自己同型 $g$ で、$g(u)$ が階段の形になるものがある。すなわち $g(u)$ は、相異なる準位 $m_{i}$ の弧 $J_{i} \times  \{m_{i}\}$（$J_{i} \subset  \operatorname{int} D^{2}$）と、$J_{i}$ の終点（$= J_{i+1}$ の始点）の上の垂直な線分 $w_{i}$ の和 $J_{1}w_{1}J_{2}w_{2}\dots J_{N}w_{N}$ である。$(P, u)$ を $(g(P), g(u))$ に取り替えて $K$ と円板を作り、最後に $g^{-1}$ で戻せばよい。以下 $g(P), g(u)$ を $P, u$ と書く。弧 $J_{i}$ どうしの位置については何も仮定しない。
+
+6.\ \ {\itshape 上の弧.} IV1 の曲線を固定する版（$n = 2$）を順に使い、$J_{i}$ と同じ端をもつ弧 $J_{i}' \subset  \operatorname{int} D^{2}$ を、$J_{1}, \dots , J_{N}, J_{1}', \dots , J_{i-1}'$ のどれとも有限個の点でだけ交わるようにとる。すべての $m_{i}$ より高い準位 $m^{\ast}_{1} < \dots  < m^{\ast}_{N} < m^{\ast}$ をとり、次の円板を考える。
+
+\begin{itemize}
+\item $E_{i} = J_{i} \times  [m_{i}, m^{\ast}_{i}]$、$E_{i}' = J_{i}' \times  [m^{\ast}_{i}, m^{\ast}]$
+\item $L_{i} = D^{2} \times  \{m^{\ast}_{i}\}$、$D^{\ast} = D^{2} \times  \{m^{\ast}\}$
+\end{itemize}
+
+7.\ \ {\itshape グラフ $K$.} $K$ を、$u$、$J_{i}$ の両端の上の準位 $m_{i}$ から $m^{\ast}$ までの垂直な線分、$(J_{i} \cup  J_{i}') \times  \{m^{\ast}_{i}\}$、$\bigcup  J_{i}' \times  \{m^{\ast}\}$ の和とする。垂直な線は各準位と1点で交わり、$u$ の弧は有限個の準位にあり、6 により残りの弧の交わりは有限個の点なので、$K$ は有限グラフである。$E_{i}, E_{i}'$ の境界、および $L_{i}, D^{\ast}$ の中の上の弧は、$K$ に含まれる。$u$ に含まれる頂点は、$u$ に沿ってずらす自己同型（$N(u)$ に台をもち、$u$ を保つ）で $P$ を動かして、$P$ の上にないようにする。これも最後に戻す。
+
+8.\ \ {\itshape 辺をよくする.} IV1 の曲線を固定する版を、まず $u$ の上にない頂点の集合（$X =$ 頂点、$C = \varnothing $、$Z = u$）に、次に $u$ に含まれない辺の一本ずつ（$X =$ 辺、$C =$ その両端、$Z = u$ と、よい辺にすでにしたものの和）に使う。各段で、得られた自己同型を $K$ と上の円板の全体に施す。$Z$ は固定されるので、前の段の結果は保たれる。有限回で、$K$ の辺はすべてよくなる。動かすのは $K$ と円板だけで、$P$ と $u$ は動かさない。円板は埋め込まれた円板のままである。同じ記号を使い続ける。
+
+9.\ \ {\itshape $u$ の書き換え.} $a_{i}$ を、$J_{i}$ の始点から準位 $m^{\ast}$ へ上がり、$J_{i}' \times  \{m^{\ast}\}$ を通り、$J_{i}$ の終点へ下りる道とする。道 $J_{i}a_{i}^{-1}$ は、$\partial E_{i}$ を一周する道、$L_{i}$ の中の閉じた道 $J_{i}J_{i}'^{-1}$、$\partial E_{i}'$ を一周する道の、それぞれの共役の積から、往復を除いて得られる。$u$ の中の $J_{i}$ を $J_{i} = (J_{i}a_{i}^{-1})a_{i}$ により $a_{i}$ に置き換える。
+
+10.\ \ 残る道 $a_{1}w_{1}a_{2}w_{2}\dots a_{N}w_{N}$ では、$a_{i}$ の終わり、$w_{i}$、$a_{i+1}$ の始めは同じ垂直な線の上にあるので、往復になり、消える。残るのは、$D^{\ast}$ の中の閉じた道 $J_{1}'J_{2}'\dots J_{N}'$ である。
+
+11.\ \ {\itshape 円板の中のグラフの閉じた道.} $L_{i}$ または $D^{\ast}$ の中の、$K$ の閉じた道 $b$ を考える。$b$ が単純閉曲線でも空の道でもなければ、同じ頂点を二度通る最短の部分をとる。それは往復であるか、単純閉曲線である。後者は、その円板の中で円板 $\Delta $ を囲む（V1(c)）。これを取り除くと、$\partial \Delta $ を一周する道の共役が一つ出て、$b$ の辺の数が減る。有限回で空の道になる。よって (b$'$) が示された。
+
+{\bfseries\boldmath (b)} 12.\ (b$'$) を $P = \Theta $ に使う。共役と往復は $u\cdot \Theta $ に寄与しない。円板の境界の道は、(a) により寄与 0 である。よって $u\cdot \Theta  = 0$ である。
+
+{\bfseries\boldmath (c)} 13.\ $\partial W$ の外側にカラーを付けて、$W$ の部分はすべて $W$ の内部にあるとしてよい。$W$ のハンドル体系の{\bfseries\boldmath 双対の図形} $P^{\mathcal H}$ を、次のシートの和とする。1-ハンドル $e$ のシート $s_{e}$ は、余核 $D_{e}$ に、各 2-ハンドル $D^{2} \times  I$ の中の、$D_{e}$ の通過に続く帯（通過の中央の弧と $\{0\} \times  I$ を結ぶ（半径）${}\times  I$）を付けたものである。$s_{e}$ は円板である。$P_{1}$ は、2-ハンドルの横断線 $\{0\} \times  I$ の全体、$P_{0} = \varnothing $ とする。$P^{\mathcal H}$ で $W$ を切ると、0-ハンドル $v$ ごとに一つの球体 $R_{v}$ になる。実際、$R_{v}$ は、0-ハンドルから始めて次の順に貼ったものである。
+
+\begin{itemize}
+\item 1-ハンドルの半分 $D^{2} \times  [0, 1/2]$ または $D^{2} \times  [1/2, 1]$ を、足の円板に沿って貼る。
+\item 2-ハンドル $D^{2} \times  I$ を、$P^{\mathcal H}$ の帯（半径）${}\times  I$ で切った扇形を貼る。扇形は（三角形）${}\times  I$ の形の球体で、語の隣り合う二つの文字の間に一つずつある。貼り付け円環のうち扇形に含まれる部分は、通過の半分、連結長方形、次の通過の半分が一列に並んだ長方形、すなわち円板である。貼り付け円環は互いに交わらないので、これらの円板も互いに交わらない。語の長さが 1 のときも、扇形は一つで、切った後は同じ形である。
+\end{itemize}
+
+どの段も円板に沿って球体を貼るので、VI1 により $R_{v}$ は球体である。
+
+14.\ \ {\itshape 双対の図形の置き方.} 2-ハンドル $d$ ごとに、横断線を囲む小さい閉曲線 $d^{\ast}$ をとる。$d^{\ast}$ は $P^{\mathcal H}$ に関してよく、小さい円板の境界で、$P^{\mathcal H}$ のシートを $d$ の語の順に渡る。まず、IV1 の曲線を固定する版を $X = u, P = P^{\mathcal H}$ として使い、$u$ を $P^{\mathcal H}$ に関してよい位置へ動かす自己同型 $k$ をとる。$u$ ではなく $P^{\mathcal H}$ と $d^{\ast}$ のほうを $k^{-1}$ で動かせば、$u$ と $\Theta $ は変わらず、$u$ は $P^{\mathcal H}$ に関してもよい。次に、$X = d^{\ast}, P = \Theta , Z = u \cup $（処理のすんだ $d^{\ast}$）として同じ版を使い、得られた自己同型で $P^{\mathcal H}$ と $d^{\ast}$ の全体を動かす。$Z$ は固定されるので、$u$ は $P^{\mathcal H}$ に関してよいままである。有限回で、$u$ とすべての $d^{\ast}$ が、$\Theta $ と $P^{\mathcal H}$ の両方に関してよくなる。$u$ が $P^{\mathcal H}$ のシートを渡る順に $e_{1}^{\pm 1}, \dots , e_{s}^{\pm 1}$ とし、これを $u$ の{\bfseries\boldmath 語}と呼ぶ。\hyperlink{r5.3l}{補題\,5.3}により、$W$ を大きくとって、この語は $\mathcal T(W)$ に属するとしてよい。
+
+15.\ \ $s_{e}$ から縁の近くを除いた円板の積近傍で、$u$ と $d^{\ast}$ たちが $s_{e}$ を渡る点をすべて内部に含む球体を $Q_{e}$ とする。各 $R_{v}$ の内部に点 $o_{v}$ を、$s_{e}$ の両側に、$Q_{e}$ の内部の点 $f_{e}^{-}, f_{e}^{+}$ をとる。$o_{v}$ から $f_{e}^{-}$ への弧を $R_{v}$ の内部に、$f_{e}^{-}$ から $f_{e}^{+}$ への弧を $Q_{e}$ の内部に、$f_{e}^{+}$ から $o_{w}$ への弧を $R_{w}$ の内部にとり、つないだ弧を $e^{\ast}$ とする。それぞれの球体の中で IV1 の曲線を固定する版（$C =$ 弧の両端）を使い、これらの弧は $\Theta $ に関してよく、端以外で互いに、また $u, d^{\ast}$ とも交わらないとしてよい（$u$ と $d^{\ast}$ はシートを有限個の点で横断的に渡るので、$\Theta  \cup  u \cup  \bigcup  d^{\ast}$ は、渡る点を $P_{0}$ に、残りの $u, d^{\ast}$ を $P_{1}$ に加えて、層をもつ図形になる。すでにとった弧も同様に加える）。$\varepsilon (e) = e^{\ast}\cdot \Theta $ とおく。
+
+16.\ \ {\bfseries\boldmath $c$ を $u$ または $d^{\ast}$ とし、その語を $e_{1}^{\pm 1}\dots e_{s}^{\pm 1}$ とすると、$c\cdot \Theta  = \Sigma  \pm \varepsilon (e_{i})$ である.} $c$ が $s_{e_{i}}$ を渡る点の少し前と後の点を、$Q_{e_{i}}$ の内部に $c_{i}^{-}, c_{i}^{+}$ ととる。$c_{i}^{\pm }$ と、同じ側の $f_{e_{i}}^{\pm }$ を結ぶ弧 $\eta _{i}^{\pm }$ を、$Q_{e_{i}}$ と $R_{v}$ の内部の共通部分にとる。15 と同様に、$\Theta $ に関してよく、他の弧と端以外で交わらないとしてよい。$e_{i}$ の指数が 1 の場合に述べる。次の二種の閉曲線ができる。
+
+\begin{itemize}
+\item $c_{i}^{-}$ から $c$ に沿って $c_{i}^{+}$ へ、$\eta _{i}^{+}$ で $f_{e_{i}}^{+}$ へ、$e_{i}^{\ast}$ を逆にたどって $f_{e_{i}}^{-}$ へ、$\eta _{i}^{-}$ で $c_{i}^{-}$ へ戻るもの。$Q_{e_{i}}$ の内部にある。
+\item $c_{i}^{+}$ から $c$ に沿って $c_{i+1}^{-}$ へ、$\eta _{i+1}^{-}$ で $f_{e_{i+1}}^{-}$ へ、$e_{i+1}^{\ast}$ を逆にたどって $o_{v}$ へ、$e_{i}^{\ast}$ を逆にたどって $f_{e_{i}}^{+}$ へ、$\eta _{i}^{+}$ で $c_{i}^{+}$ へ戻るもの。$R_{v}$ の内部にある。
+\end{itemize}
+
+どちらも球体の内部にある。使う弧は端以外で交わらないので、単純閉曲線である。例外は、二つ目で $e_{i+1} = e_{i}^{-1}$ の場合で、$f_{e_{i}}^{+}$ と $o_{v}$ の間を往復する。この往復を除けば、$f_{e_{i}}^{+}$ を通る単純閉曲線になる。語が空のときは、$c$ は一つの $R_{v}$ の内部にあり、(b) から直ちに $c\cdot \Theta  = 0$ である。(b) により $\Theta $ との交点数は 0 である。すべてを足すと、$\eta _{i}^{\pm }$ の寄与は打ち消し合い、$c\cdot \Theta  - \Sigma  \pm \varepsilon (e_{i}) = 0$ を得る。
+
+17.\ \ $d^{\ast}$ は小さい円板の境界なので、(a) により $d^{\ast}\cdot \Theta  = 0$ である。16 により、$d$ の語に沿う $\varepsilon $ の符号付きの和は 0 である。
+
+18.\ \ $\varepsilon $ の符号付きの和が 0 である閉じた語の全体は正規な類で、17 により $\mathcal T(W)$ を含む。14 と 16 により $u\cdot \Theta  = 0$ である。\qed 
+
+\begin{stmt}\hypertarget{r5.5ac}{\textbf{系\,5.5a}}\quad $\tilde{N}$ の中の閉曲面 $S$ は、$S$ を内部に含む各断片を、ちょうど二つの側に分ける。
+
+\end{stmt}
+{\itshape 証明.} $S$ は2面的である。そうでなければ、$S$ と1点で交わる単純閉曲線がある（1面的な曲面の横断境界は連結なので（III2）、$S$ を横切る短い弧の両端を横断境界の上で結べる）。$S$ に重み $1 \in  \mathbb Z/2$ をつけた壁について\hyperlink{r5.5l}{補題\,5.5}(c) に反する。$S$ が分離しないときも、$S$ と1点で交わる単純閉曲線があり、同じく矛盾する。\qed 
+
+\begin{stmt}\hypertarget{r5.5bl}{\textbf{補題\,5.5b}}{\bfseries （円板・球面・球体の持ち上げ）}\quad $N$ を塔の多様体（§5.4）または $M$ とする。$N$ の双対の図形 $P^{\mathcal H}$ を\hyperlink{r5.5l}{補題\,5.5}の 13 のように定める。$N = M$ で 3-ハンドルがあるときは、3-ハンドルの中へ中心を頂点とする錐で延ばし、3-ハンドルの中心を $P_{0}$ とする。$P^{\mathcal H}$ に関してよい閉じた道の{\bfseries\boldmath 語}を、シートを渡る順に読んで定める。0-, 1-ハンドルの和の中にあり、余核と横断的な曲線については、これまでの語と一致する。
+
+(a) $E \subset  \operatorname{int} N$ を埋め込まれた円板とし、$\partial E$ はよいとする。$\partial E$ の語は $\mathcal T(N)$ に属する。
+
+(b) $N$ の中の埋め込まれた球面、および $\operatorname{int} N$ の球体は、$\tilde{N}$ に持ち上がる。
+
+\end{stmt}
+{\itshape 証明.} (a) 1.\ IV1 の曲線を固定する版（$X = E, C = \partial E, P = P^{\mathcal H}$）により、$\partial E$ を固定して $E$ をよい位置に置く。$E$ は 3-ハンドルの中心を避け、横断線と有限個の点で交わる。それらの点を囲む小さい円板の内部を除いた曲面を $E_{0}$ とする。$E_{0}$ は連結で平面的である。
+
+2.\ \ $E_{0} \cap  P^{\mathcal H}$ の弧に、シートの名前と横断方向をつける。$\partial E_{0}$ の成分のうち $\partial E$ 以外の語は、2-ハンドルの語またはその逆なので、$\mathcal T(N)$ に属する。\hyperlink{r4.4l}{補題\,4.4}(a) の証明の 1 は、切断弧の代わりに、名前と横断方向をもつ固有弧の族があれば、そのまま成り立つ（$E_{0} \cap  P^{\mathcal H}$ の閉曲線は境界の語に影響しないので、無視してよい）。よって $\partial E$ の語は $\mathcal T(N)$ に属する。
+
+(b) 3.\ 球面の中のよい単純閉曲線は、球面の中で円板を張る。(a) により、その語は $\mathcal T(N)$ に属する。球面の中の閉じた道は、IV1 で動かして有限グラフの道とすれば、\hyperlink{r5.5l}{補題\,5.5}の 11 と同様に、単純閉曲線の共役と往復に分かれる。よって、球面の基点から各点への道の類は、道の選び方によらず、球面は持ち上がる。
+
+4.\ \ 球体 $b$ の中のよい単純閉曲線 $u$ に、\hyperlink{r5.5l}{補題\,5.5}(b$'$) を $P = P^{\mathcal H}$ として使う。$u$ の語は、埋め込まれた円板の境界の語から、(N1), (N2) により得られる。(a) により、それらは $\mathcal T(N)$ に属する。よって $u$ の語も $\mathcal T(N)$ に属し、$b$ は持ち上がる。\qed 
+
+\subsection{\texorpdfstring{三角形分割}{三角形分割}}
+
+\begin{stmt}\hypertarget{r5.6l}{\textbf{補題\,5.6}}{\bfseries （ハンドル体系に合う三角形分割）}\quad 3次元多様体 $N$ と、そのハンドルへの分解に対し、$N$ の三角形分割で、各ハンドルと各貼り付け領域が部分複体の和であるものがある。ここで{\bfseries\boldmath 三角形分割}とは、頂点・辺・三角形・四面体への分割で、四面体の4頂点は相異なり、二つの単体の交わりは空か共通の面であるものをいう。
+
+\end{stmt}
+{\itshape 証明.} {\bfseries\boldmath 1（胞体への分割）.}\ 貼り付け領域と、ハンドルの境界の残りの部分を、弧で切って円板に分ける。必要なら弧と頂点を加えて、各円板の境界は単純閉曲線で、三つ以上の辺からなるようにする。各ハンドルは球体で、その境界の球面は、これらの円板に分かれる。
+
+{\bfseries\boldmath 2（重心細分）.}\ 各辺の中に頂点を一つ加える。各円板の中に頂点を一つ加え、境界のすべての頂点と、互いに交わらない弧で結ぶ（V1(b), (d)）。こうして、各ハンドルの境界の球面は三角形に分かれ、二つの三角形の交わりは空、共通の頂点、または共通の辺である。
+
+{\bfseries\boldmath 3（三角形の並べ方）.}\ 円板 $D$ が二つ以上の三角形に分かれているとき、境界に辺をもつ三角形 $t$ で、除いた残りが円板になるものがある。実際、境界に辺をもつ三角形 $t$ の第三の頂点が内部にあるか、$t$ が境界に二辺をもてば、そうである。そうでなければ、$t$ の第三の頂点は境界にあり、残りは二つの円板 $D_{1}, D_{2}$ に分かれる。このような $t$ と $D_{1}$ のうち、$D_{1}$ の三角形の個数が最小のものをとる。$D_{1}$ は $D$ の境界の辺を含むので、それを辺にもつ三角形 $t' \subset  D_{1}$ がある。$t'$ を除いた残りが円板でなければ、$t'$ は $D$ を分け、その一方は $D_{1}$ に真に含まれる。これは最小性に反する。
+
+球面の三角形分割では、一つの三角形を除くと円板になる。よって三角形を $t_{1}, \dots , t_{N}$ と並べ、$i < N$ では $t_{1} \cup  \dots  \cup  t_{i}$ が円板で、$t_{i}$ はそれまでの和と、1辺または2辺の和の弧で交わるようにできる。
+
+{\bfseries\boldmath 4（球体の錐）.}\ ハンドル $H$ の境界の三角形を 3 のように並べる。四面体 $T_{1}, \dots , T_{N}$ を用意し、共通の頂点をもち、底面が $t_{1}, \dots , t_{N}$ となる形に、順に貼る。$i < N$ では、$T_{i}$ をそれまでの和と、側面の1枚または2枚の和の円板に沿って貼る。最後は、側面3枚の和の円板に沿って貼る。VI1 により、各段の結果は球体である。得られた球体 $C$ の境界は、$\partial H$ と同じ三角形の並びをもつ。頂点、辺、三角形の順に同型を延長して（I1, VI5）、同型 $\partial C \cong  \partial H$ を作り、VI5 により $C \cong  H$ に延長する。$C$ の四面体を $H$ に写す。隣り合うハンドルでは、共通の面の三角形が一致する。
+
+{\bfseries\boldmath 5.} 2 の細分により、四面体の4頂点は、辺の両端・円板の頂点・ハンドルの頂点など、異なる種類の点である。二つの単体の交わりは共通の面である。\qed 
+
+$N$ の三角形分割は、ハンドルごとに断片 $W(\mathcal K)$ へ持ち上がる。一つの単体の持ち上げに接する四面体の持ち上げは有限個である。
+
+\subsection{\texorpdfstring{自明な球面}{自明な球面}}
+
+{\bfseries\boldmath 塔の多様体.} 3-ハンドルを含まない、$\mathcal H(M)$ のハンドルの連結な和 $V_{0} \subset  M$ から始めて、$V_{i+1}$ を $\tilde{V}_{i}$ の断片とする。このようにして得られる多様体を{\bfseries\boldmath 塔の多様体}と呼ぶ。塔の多様体 $N$ の各ハンドルは、射影の合成により、$\mathcal H(M)$ の指数 2 以下の一つのハンドルに同一視される。$N$ は向き付け可能である（局所的に $M$ と同型なので、$M$ の向きを引き戻せる）。$N$ の道 $x$ を $M$ の道 $r(x)$ に写す。$r$ は 2-ハンドルの語を 2-ハンドルの語に写すので、$\mathcal T(N)$ を $\mathcal T(M)$ に写す。よって $q[x] = [r(x)]$ により、持ち上げの対応{\bfseries\boldmath $q : \tilde{N} \to  \tilde{M}$}が定まる。
+
+{\bfseries\boldmath 輪体.} $\mathcal H(M)$ の 2-ハンドル $D^{2} \times  I$ に向きをつけ、$\{0\} \times  I$ を{\bfseries\boldmath 横断線}と呼ぶ。$\tilde{M}$ の 2-ハンドルの持ち上げ $\sigma $ への整数の割り当て $z$ で、有限個を除いて 0 であり、各 1-ハンドルの持ち上げのまわりの通過に沿う符号付きの和が 0 であるものを{\bfseries\boldmath 輪体}という。3-ハンドルの持ち上げ $\tau $ への整数の割り当て $y$ で有限個を除いて 0 であるものに対し、
+
+\begin{center}($\partial y)(\sigma ) = y(\sigma $ の横断線の終点が接する 3-ハンドル) ${}- y$(始点が接する 3-ハンドル)\end{center}
+
+とおく。端が $\partial \tilde{M}$ にあるときは、その端での値を 0 とする。$\partial y$ は輪体である。$\partial y$ の形の輪体を{\bfseries\boldmath 自明}という。自明な輪体は、和と差で閉じる。
+
+\begin{stmt}\hypertarget{r5.7d}{\textbf{定義\,5.7}}{\bfseries （自明な球面）}\quad $N$ を塔の多様体とし、$S \subset  \tilde{N}$ を向き付けられた埋め込まれた球面で、横断線の持ち上げと横断的なものとする。
+
+\begin{center}$z_{S}(\sigma ) = \sum  (S$ と $c$ の符号付きの交点数)　　（$c$ は、$q$ で $\sigma $ に写る 2-ハンドルの持ち上げの横断線を動く）\end{center}
+
+\end{stmt}
+とおく。$z_{S}$ が自明なとき、$S$ は{\bfseries\boldmath 自明}であるという。
+
+$\tilde{M}$ の中の球面 $S$ については、横断線を 3-ハンドルの中へ延長し、各 3-ハンドルの中の一点（中心）で合わせたものを使って、同じように定める。$S$ は中心を通らないとする。
+
+\begin{stmt}\hypertarget{r5.8l}{\textbf{補題\,5.8}}\quad 
+
+(K0) $N$ を塔の多様体とし、$S \subset  \tilde{N}$ とする。$S$ を内部に含む断片 $W$ の、$S$ の二つの側の一方を $B$ とする（\hyperlink{r5.5ac}{系\,5.5a}）。$S$ に $B$ から出る向きをつけると、各横断線 $c$ について
+
+\begin{center}($S$ と $c$ の交点数) $= [c$ の始点 $\in  B] - [c$ の終点 $\in  B]$\end{center}
+
+である。$z_{S}$ は輪体で、$B$ と交わる $\partial W$ の成分だけで決まる。
+
+(K1) 円板 $\Delta $ が球面 $S$ と $S \cap  \Delta  = \partial \Delta $ で交わり、$\partial \Delta $ が $S$ を $C_{0}, C_{1}$ に分けるとする。$S, C_{0} \cup  \Delta , C_{1} \cup  \Delta $ のうち二つが自明なら、残りも自明である。
+
+(K2) $S \subset  \tilde{N}$ が $\partial \tilde{N}$ と交わらない有限な領域 $Q$ の境界なら、$z_{S} = 0$ であり、$S$ は自明である。特に、$\operatorname{int} \tilde{N}$ の球体に含まれる球面は自明である。$S \subset  \tilde{M}$ が $\partial \tilde{M}$ と交わらない有限な領域 $Q$ の境界のときも、$S$ は自明である。
+
+(K3) $S \subset  \tilde{N}$ を、$\operatorname{int} \tilde{N}$ の球体に台をもつ自己同型で動かしたもの、および $S$ と平行な球面は、$S$ と同時に自明である。
+
+(K4) 平行移動は、自明かどうかを変えない。
+
+\end{stmt}
+{\itshape 証明.} (K0) $N$ は 3-ハンドルをもたないので、横断線は $W$ の固有弧である。両端は $\partial W$ の上にあり、$S$ は $\partial W$ と交わらない。よって交点数の式が成り立つ。1-ハンドルのまわりでは、隣り合う通過の間の帯は $\partial W$ に含まれ、$S$ と交わらない。通過を渡るごとの $[$\jq 帯 $\in  B]$ の変化の和は、一周して 0 である。
+
+(K1) まず $\partial \Delta $ を有限集合 $S \cap $（横断線）から離す。$S \cap $（横断線）の各点のまわりに、互いに交わらない小さい円板を $S$ の中にとり、それらに台をもつ $S$ の自己同型で $\partial \Delta $ を動かす（曲面 $S$ の中の IV1）。これは円板の近傍の球体に VI5 で延ばせるので、$S$ を保つ自己同型である。次に $S$ で切る。$\Delta $ は切った多様体の固有円板、横断線は固有弧で、境界の点は交わらない。IV1 の境界固定版により、$S$ を動かさずに $\Delta $ を横断線と横断的にできる。向きを合わせると、$\Delta $ の寄与は打ち消し合い、$z_{S}$ は $C_{0} \cup  \Delta $ と $C_{1} \cup  \Delta $ の輪体の和である。
+
+(K2) $\tilde{N}$ の場合：$B = Q$ とすると、横断線の端は $Q$ に含まれないので、(K0) により $z_{S} = 0$ である。$\tilde{M}$ の場合：3-ハンドル $\tau $ の中心が $Q$ に含まれるとき $y(\tau ) = 1$、そうでないとき 0 とする。$Q$ は有限なので、$y$ も有限である。延長した横断線の端は中心か $\partial \tilde{M}$ の上にあるので、$z_{S} = \pm \partial y$ である。
+
+(K3) 球体は $\operatorname{int} \tilde{N}$ に含まれるので、$\partial W$ の成分がどちらの側にあるかは変わらない。平行な球面についても同じである。(K0) により $z_{S}$ は変わらない。
+
+(K4) $\tilde{N}$ の平行移動 $g$ は、$q$ により $\tilde{M}$ の平行移動 $r(g)$ に対応する。$\tilde{M}$ の平行移動は、輪体を輪体に、自明な輪体を自明な輪体に写す。\qed 
+
+{\bfseries\boldmath 注意.} (K0) により、塔の多様体の中の球面の自明性は、同位や横断化で変わらない。以下でこれを断りなく使う。通常の位相幾何の言葉では、$S$ が自明であることは、$S$ の $M$ への射影が零ホモトープであることに当たる（$\pi _{2}(M) = H_{2}(\tilde{M})$）。証明ではこれを使わない。
+
+\subsection{\texorpdfstring{特異球面と塔}{特異球面と塔}}
+
+\begin{stmt}\hypertarget{r5.9d}{\textbf{定義\,5.9}}{\bfseries （特異球面）}\quad $N$ を塔の多様体または $M$ とする。$N$ の{\bfseries\boldmath 特異球面}とは、向き付けられた球面 $\Sigma $ のハンドル分解（各 2-ハンドルは少なくとも一つの 1-ハンドルに接する）と、$\Sigma $ のハンドルから $N$ の指数 2 以下のハンドルへの割り当て $f$ で、指数、1-ハンドルの両端、2-ハンドルの語を（始点と向きの違いを除いて）保つものをいう。$f$ の複雑度 $\delta (f)$ は、同じハンドルに写る相異なるハンドルの対の個数である。
+
+\end{stmt}
+\begin{stmt}\hypertarget{r5.10l}{\textbf{補題\,5.10}}{\bfseries （塔）}\quad (a) $N$ の特異球面 $f$ は、$\tilde{N}$ への割り当て $f_{1}$ に持ち上がる。
+
+(b) $f$ が全射のとき、$f_{1}$ の像のハンドルの和を $N_{1} \sqsubseteq  \tilde{N}$ とすると、$N_{1}$ は連結な断片で、$\delta (f_{1}) \le  \delta (f)$ である。等号が成り立つなら、$N$ は 1-連結である。
+
+(c) $M$ の特異球面 $f$ の像を $V_{0}$ とする。$V_{0}, V_{1} = (V_{0})_{1}, V_{2} = (V_{1})_{1}, \dots $ は、有限回で 1-連結な $V_{n}$ に達する。
+
+\end{stmt}
+{\itshape 証明.} (a) 1.\ $\Sigma $ から 2-ハンドルを除いた曲面は、連結で平面的である。その境界成分の語は 2-ハンドルの語なので、\hyperlink{r4.4l}{補題\,4.4}(b) により、$\Sigma $ の閉じた語はすべて $\mathcal T(\Sigma )$ に属する。$f$ は $\mathcal T(\Sigma )$ を $\mathcal T(N)$ に写す。
+
+2.\ \ $\Sigma $ の基点から 0-ハンドル $v$ への道を $f$ で写し、$v_{0}$ から $f$(基点) への道を前につけた道の類は、1 により、道の選び方によらない。これを $f_{1}(v)$ とする。1-, 2-ハンドルの行き先は、始端または語の始点の行き先から決まる。
+
+(b) 3.\ $\Sigma $ は連結なので $N_{1}$ も連結である。$f_{1}$ で同じ持ち上げに写るハンドルは、$f$ でも同じハンドルに写る。よって $\delta (f_{1}) \le  \delta (f)$ である。
+
+4.\ \ 等号が成り立つとする。このとき、$f$ で同じハンドルに写るものは $f_{1}$ でも同じ持ち上げに写る。$f$ は全射なので、$N_{1}$ は $N$ の各ハンドルの持ち上げを、ちょうど一つずつ含む。
+
+5.\ \ 0-ハンドル $v$ の、$N_{1}$ に含まれる持ち上げを $[x_{v}]$ とする。1-ハンドル $e : v \to  w$ の持ち上げで $N_{1}$ に含まれるものの両端は $[x_{v}]$ と $[x_{w}]$ なので、$x_{v} e \sim  x_{w}$ である。
+
+6.\ \ $v$ から始まる閉じた語 $e_{1}\dots e_{s}$ に 5 を繰り返し使えば、$x_{v} e_{1}\dots e_{s} \sim  x_{v}$ である。よって $e_{1}\dots e_{s} \in  \mathcal T(N)$ であり、$N$ は 1-連結である。
+
+(c) 7.\ 定め方により、各段の持ち上げは $V_{i}$ への全射である。$V_{i}$ が 1-連結でない限り、$\delta $ は真に減る。\qed 
+
+\begin{stmt}\hypertarget{r5.11d}{\textbf{定義\,5.11}}{\bfseries （自明な特異球面）}\quad $M$ の特異球面 $f$ の、$\tilde{M}$ への持ち上げを $\tilde{f}$ とする。$\sigma $ に写る $\Sigma $ の 2-ハンドルの符号付きの個数を $z_{f}(\sigma )$ とする。$z_{f}$ は輪体である（$\Sigma $ の各 1-ハンドルの両側は、逆向きに数えられる）。$z_{f}$ が自明なとき、$f$ は{\bfseries\boldmath 自明}であるという。
+
+\end{stmt}
+\section{\texorpdfstring{球面の降下：Dunwoody の方法の CP$_0$ 版}{球面の降下：Dunwoody の方法の CP₀ 版}}
+
+$N$ を塔の多様体（§5.4）とし、\hyperlink{r5.6l}{補題\,5.6}の三角形分割を固定する。「自明」は\hyperlink{r5.7d}{定義\,5.7}の意味で使う。本節の目標は、$\tilde{N}$ の自明でない球面から、$N$ の中の球面で持ち上げが自明でないものを作ることである（\hyperlink{r6.9t}{定理\,6.9}）。
+
+方法は Dunwoody（1985）による。彼の定理\,2.9 は「最小の球面を有限個とり、辺との交点だけを残して標準曲面を作り直すと、同じ個数の互いに交わらない最小の球面になる」と述べる。すべての平行移動を同時に扱うので、一つの取り替えが別の交わりを増やす問題は起きない。原論文との違いは次のとおりである。
+
+\begin{itemize}
+\item 「球体を囲まない」を「自明でない」に置き換える。証明に要るのは、\hyperlink{r5.8l}{補題\,5.8}の (K1)–(K4) だけである。
+\item 被覆の群の作用で不変な曲面を選ぶ代わりに、$N$ の側で標準曲面を一つ作る。
+\item 定理\,2.9 の証明の中心部を、二つの球面だけの取り替え（\hyperlink{r6.7l}{補題\,6.7}）に改める。
+\item 原論文の命題\,2.7 の証明では、交点が巡回的にずれて対応する場合の説明を、本文から読み取れなかった。\hyperlink{r6.6l}{補題\,6.6}の 5–8 で、1-連結性を使ってこの場合を除く。
+\end{itemize}
+
+\subsection{\texorpdfstring{重みと標準曲面}{重みと標準曲面}}
+
+$\tilde{N}$ の中の、三角形分割と一般の位置にある曲面 $X$ に対し、$X$ と辺との交点の個数を{\bfseries\boldmath 重み} $w(X)$ という。$X$ の部分についても、そこに含まれる交点の個数を重みという。曲面は $\operatorname{int} \tilde{N}$ に含まれるとする。よって、交点は $\partial \tilde{N}$ に含まれない辺の上にある。
+
+自明でない球面のうち、重みが最小のものを{\bfseries\boldmath 最小の球面}と呼び、その重みを $k$ とする。
+
+曲面が{\bfseries\boldmath 標準}とは、各三角形との交わりが、異なる二辺を結ぶ互いに交わらない弧からなり、各四面体との交わりが、互いに交わらない円板からなり、その各円板が四面体の各辺と高々1点で交わることをいう。このとき、各円板は各面と高々1本の弧で交わる。2本なら4つの端が三辺の上にあり、ある辺と2点で交わるからである。
+
+\begin{stmt}\hypertarget{r6.5l}{\textbf{補題\,6.5}}\quad 
+
+(a) $w(X) = 0$ の球面 $X$ は自明である。$w(X) < k$ の球面は自明である。
+
+(b) 最小の球面 $X$ と三角形の交わりに閉曲線があれば、辺との交点を変えずに、最小のまま取り除ける。閉曲線がないとき、三角形との交わりの弧は、異なる二辺を結ぶ。
+
+(b$'$)（折り返しの除去）$X$ を球面とし、$\delta $ を一つの四面体に含まれる円板で、$\partial \delta $ が、$X$ の弧 $r$ と辺 $e$ の区間からなり、$\delta  \cap  X = r$ であるものとする。このとき、$X$ と同時に自明で、重みが $w(X) - 2$ の球面がある。
+
+(c) 最小の球面は、辺との交点を変えずに、標準な最小の球面にできる。
+
+(d) 辺の上の点の有限集合 $F$（単体の頂点は含まない）に対し、辺との交点が $F$ である標準曲面は、各単体を保つ動きを除いて高々一つである。これを $S_{F}$ と書く。$S_{F}$ の三角形の中の弧は、$F$ から一意に定まる。三角形の三辺の上の点の個数 $n_{1}, n_{2}, n_{3}$ について、異なる二辺を結ぶ互いに交わらない弧の族で、端が $F$ の点となるものがあるための条件は、$n_{1} + n_{2} + n_{3}$ が偶数で、どの $n_{i}$ も他の二つの和以下であることである。
+
+\end{stmt}
+{\itshape 証明.} (a) 1.\ $X$ と三角形の交わりは、閉曲線だけからなる。その個数に関する帰納法で示す。0 なら $X$ は一つの四面体の内部にあり、(K2) により自明である。
+
+2.\ \ 閉曲線があれば、三角形の中で最内のものが張る円板 $\Delta $ をとる。$X \cap  \Delta  = \partial \Delta $ である。$\partial \Delta $ が分ける二つの円板に $\Delta $ を合わせ、少し離した二つの球面は、重みが 0 で、閉曲線が少ない。帰納法により自明なので、(K1) により $X$ も自明である。後半は $k$ の定義による。
+
+(b) 3.\ 最内の閉曲線が張る円板 $\Delta $ で 2 と同じ操作をし、球面 $X_{1}, X_{2}$ を得る。$w(X_{1}) + w(X_{2}) = k$ である。(K1) により一方、例えば $X_{1}$ は自明でない。よって $w(X_{1}) = k, w(X_{2}) = 0$ である。$X$ を $X_{1}$ に取り替える。辺との交点は同じで、閉曲線は減る。
+
+4.\ \ 閉曲線はないとする。三角形 $\sigma $ の中に、辺 $e$ の2点を結ぶ弧があれば、最も内側のもの $r$ をとる。$r$ と $e$ の区間が囲む円板 $\delta $ は (b$'$) の条件を満たす。よって、重み $k - 2$ の自明でない球面があることになり、$k$ の最小性に反する。
+
+(b$'$) 5.\ $\delta $ の細い近傍の球体を $b$ とする。$X \cap  b$ は円板 $A_{3}$ で、重みは 2 である。$\partial b$ は $\partial A_{3}$ により、重み 0 の円板 $A_{1}$ と、重み 2 の円板に分かれる。$A_{3} \cup  A_{1}$ は、$b$ を少し広げた球体に含まれる球面なので自明である（(K2)）。$X$ で $A_{3}$ を $A_{1}$ に取り替えた球面 $X'$ は、(K1) により $X$ と同時に自明で、$w(X') = w(X) - 2$ である。
+
+(c) 6.\ (b) により、三角形との交わりは異なる二辺を結ぶ弧だけであるとする。四面体 $\tau $ と $X$ の交わりの成分 $c$ が円板でないとする。$c$ が閉曲面なら $X = c$ で、$w(X) = 0$ となり (a) に反する。よって $c$ は二つ以上の境界成分をもつ平面的な曲面で、境界成分の一つを内部へ少し押し込んだ閉曲線 $\zeta $ は、$X \cap  \tau $ の中で円板を張らない。$\zeta $ は、$\partial \tau $ の円板を $\tau $ の内部へ押し込んだ円板 $\Delta $ を張る。$\Delta $ と $X$ を横断的にする。$\operatorname{int} \Delta  \cap  X$ の最内の成分 $m$ が $X \cap  \tau $ の中で円板を張れば、その円板のうち $X$ の中で最内の成分を境界とするものを使って $\Delta $ を取り替え、交わりを減らす。張らなければ、$\zeta $ と $\Delta $ を、$m$ とその内側の円板に取り替える。有限回で、$X \cap  \Delta  = \partial \Delta $ で、$\partial \Delta $ は $X \cap  \tau $ の中で円板を張らないようになる。
+
+7.\ \ $\Delta $ で 2 と同じ操作をし、$X_{1}, X_{2}$ を得る。(K1) により一方 $X_{1}$ は自明でなく、$w(X_{1}) = k, w(X_{2}) = 0$ である。$X_{2}$ と三角形の交わりは、閉曲線がなく、弧は辺の上に端をもつので、空である。よって $X_{2} \subset  \tau $ であり、$\partial \Delta $ は $X \cap  \tau $ の中で円板を張る。これは 6 に反する。よって $X \cap  \tau $ の成分はすべて円板である。
+
+8.\ \ ある円板 $P \subset  X \cap  \tau $ が、$\tau $ の辺 $e$ と2点以上で交わるとする。$e$ の上の $X$ との交点のうち、同じ円板に属する2点 $a, b$ で、その間の交点の個数が最小の組をとる。間に別の円板 $Q$ の点があれば、$P$ は $\tau $ を二つに分け、$e$ は $a$ の近くと $b$ の近くで $P$ の同じ側から出入りするので、$a$ から $b$ の間で $Q$ と偶数回交わる。$Q$ の2点がより短い間隔で得られ、最小性に反する。よって $a$ と $b$ の間に $X$ の点はない。
+
+9.\ \ $e$ の区間 $[a, b]$ を含む、$\tau $ を $X$ で切った成分を $R$ とする。$R$ は球体である（\hyperlink{r2.2p}{命題\,2.2}）。$\partial R$ の上で、$[a, b]$ と $P$ の中の弧からなる閉曲線は円板を張る。それを $R$ の内部へ押し込んだ円板を $\delta $ とすると、$\delta  \cap  X$ は $P$ の弧である。(b$'$) により重み $k - 2$ の自明でない球面があることになり、$k$ の最小性に反する。よって $X$ は標準である。
+
+(d) 10.\ 辺 $i, j$ を結ぶ弧の本数は、$l$ を残りの辺として $(n_{i} + n_{j} - n_{l})/2$ と一通りに決まる。弧は互いに交わらないので、端の結び方も、各頂点に近いほうから順に決まる。逆に、条件が成り立てば、この本数は 0 以上の整数で、弧の族を作れる。
+
+11.\ \ 四面体の境界に、互いに交わらない閉曲線の族が定まる。それらは四面体の中で互いに交わらない円板を張り、その張り方は、境界を保つ動きを除いて一通りである（\hyperlink{r2.2p}{命題\,2.2}, VI5）。\qed 
+
+三角形の中の、それぞれ異なる二辺を結ぶ二本の弧が{\bfseries\boldmath からむ}とは、4つの端が三角形の周上で交互に並ぶことをいう。辺との交点が互いに異なる標準曲面 $X, Y$ に対し、すべての三角形にわたる、からむ対（$X$ の弧、$Y$ の弧）の個数を{\bfseries\boldmath $c(X, Y)$}と書く。
+
+有限個の標準曲面が互いに異なる交点をもつとき、弧の端を固定して弧を動かし、からむ対はちょうど1点で、からまない対は交わらないように、同時に置ける（三角形を平面の三角形に写し、弧を線分にする模型による）。さらに、四面体の内部だけに含まれる $X \cap  Y$ の閉曲線を、最内円板の取り替えで除ける。このとき $X, Y$ は{\bfseries\boldmath よい位置}にあるという。よい位置では、$X \cap  Y$ のどの成分も三角形と交わる。
+
+\subsection{\texorpdfstring{二つの交線は両方で平行にならない}{二つの交線は両方で平行にならない}}
+
+$X$ の中の、交わらない二つの閉曲線が{\bfseries\boldmath $X$ で平行}とは、それらが重み 0 の円環を囲むことをいう。
+
+\begin{stmt}\hypertarget{r6.6l}{\textbf{補題\,6.6}}\quad $X, Y$ をよい位置にある標準な最小の球面とする。
+
+(a) $X \cap  Y$ の成分が $X$ または $Y$ の中で囲む円板の重みは正である。
+
+(b) $X \cap  Y$ の異なる二つの成分が、$X$ と $Y$ の両方で平行になることはない。
+
+\end{stmt}
+{\itshape 証明.} {\bfseries\boldmath 1（戻る弧はない）.} $R \subset  X$ を、境界が $X \cap  Y$ の成分からなる重み 0 の円板または円環とする。$R$ と三角形の交わりの弧は、$R$ の重みが 0 なので、端が $\partial R$ の上にある。両端が $\partial R$ の同じ成分 $\ell $ にあり、$R$ から円板を切り取る弧があるとする。そのうち、切り取る円板が三角形とほかに交わらないもの $r$ をとる。その円板は一つの四面体 $\tau $ に含まれ、$r$ と $\ell $ の弧 $\ell _{0}$ で囲まれる。$\ell _{0}$ は、$Y \cap  \tau $ の一つの円板 $P'$ に含まれる。$r$ を含む三角形を $\sigma $ とすると、$P'$ は $\sigma $ と高々1本の弧で交わる。よって $\ell _{0}$ の両端は、$X$ の弧 $r$ と $Y$ の弧 $P' \cap  \sigma $ の両方の上にあり、二本の弧が2点で交わる。よい位置に反する。$X$ と $Y$ を入れ替えても同じである。
+
+{\bfseries\boldmath 2（(a)）.}\ 重み 0 の円板 $R$ があるとする。$\partial R$ は三角形と交わるので、$R$ と三角形の交わりの弧があり、両端は $\partial R$ にある。1 に反する。
+
+{\bfseries\boldmath 3（最小の組）.} $\ell , \ell '$ が両方で平行だとし、囲む円環を $R \subset  X, R' \subset  Y$ とする。このような組のうち、$\operatorname{int} R$ に含まれる $X \cap  Y$ の成分の個数と、$\operatorname{int} R'$ に含まれる個数の和が最小のものをとる。成分 $m$ が $\operatorname{int} R \cap  \operatorname{int} R'$ に含まれるとする。(a) により、$m$ は $R$ と $R'$ のどちらの中でも円板を囲まない。よって $\ell $ と $m$ は両方で平行で、最小性に反する。したがって $R \cap  R' = \ell  \cup  \ell '$ であり、$T = R \cup  R'$ は埋め込まれた閉曲面である。
+
+{\bfseries\boldmath 4（多角形）.} 1 により、$R$ と三角形の交わりの弧はすべて $\ell $ と $\ell '$ を結び、$R$ は一つの四面体に含まれる長方形（{\bfseries\boldmath 短冊}）に分かれる。短冊の両端の弧は、同じ四面体の異なる面にある。$R'$ も同様である。$T$ と三角形の交わりの成分は、$X$ の弧の部分と $Y$ の弧の部分が交互に並ぶ多角形である。一つの多角形に現れる $X$ の弧の部分の個数を $s$ とする。$T$ と四面体の交わりの成分は、$s$ 枚の $R$ の短冊と $s$ 枚の $R'$ の短冊が交互に並ぶ円環で、その両端は、異なる面の中の、同じ $s$ をもつ多角形である。$T$ は連結なので、$s$ は一定である。多角形を、$T$ に沿って並ぶ順に $p_{0}, \dots , p_{d-1}$ とし、$p_{i}$ と $p_{i+1}$ の間の円環を $T_{i}$ とする（添字は $d$ を法とする）。$s = 1$ なら、$X$ の弧と $Y$ の弧が2点で交わり、よい位置に反する。以下 $s \ge  2$ とする。
+
+{\bfseries\boldmath 5（多角形の張る円板）.} $p_{i}$ が三角形の中で張る円板を $E_{i}$ とする。$T \cap  \operatorname{int} E_{i} = \varnothing $ を示す。球面 $T_{i} \cup  E_{i} \cup  E_{i+1}$ は、四面体の中の球体 $B_{i}$ を囲む（\hyperlink{r2.2p}{命題\,2.2}）。$B_{i}$ と四面体の境界の交わりは $E_{i} \cup  E_{i+1}$ である。$p_{j} \subset  \operatorname{int} E_{i}$ とする。$p_{j}$ から $B_{i}$ を含む四面体へ入る $T$ の円環は、$T_{i}$ と交わらないので、$B_{i}$ に含まれる。もう一方の端は、$E_{i}$ と異なる面にあるので、$\operatorname{int} E_{i+1}$ に含まれる。これは $p_{j+1}$ または $p_{j-1}$ である。同じ向きに続けると、すべての $t$ で $p_{j+t} \subset  \operatorname{int} E_{i+t}$、またはすべての $t$ で $p_{j-t} \subset  \operatorname{int} E_{i+t}$ となる。
+
+\begin{itemize}
+\item 前者のとき、$h = j - i$ とすると、すべての $i$ で $p_{i+h} \subset  \operatorname{int} E_{i}$、よって $E_{i+h} \subsetneq  E_{i}$ である。$d$ 回繰り返すと $E_{i} \subsetneq  E_{i}$ となり、矛盾する。
+\item 後者のとき、$t = j - i$ とすると $p_{i} \subset  \operatorname{int} E_{j}$ である。$p_{j} \subset  \operatorname{int} E_{i}$ と合わせて $E_{i} \subsetneq  E_{j} \subsetneq  E_{i}$ となり、矛盾する。
+\end{itemize}
+
+{\bfseries\boldmath 6（ソリッドトーラス）.} 5 により、$B_{i}$ は互いに、$E_{i}$ に沿ってだけ交わる。$N$ は向き付け可能なので、$U = B_{0} \cup  \dots  \cup  B_{d-1}$ はソリッドトーラスである。$\partial U = T$ で、$\ell $ は $p_{0}$ を同じ向きに $s$ 回渡る。$T$ の上で $\ell $ に平行な閉曲線も同じである。
+
+{\bfseries\boldmath 7（外の円板）.} $X - \operatorname{int} R$ は二つの円板からなる。$\partial A_{\ell } = \ell $ である方を $A_{\ell }$ とする。$A_{\ell } \cap  T$ は、$\ell $ と、$\operatorname{int} R'$ に含まれる $X \cap  Y$ の成分からなる。(a) により、どれも $R'$ の中で $\ell $ に平行である。$A_{\ell }$ の中で最内の成分が囲む円板を $\Delta $ とする（$\ell $ のほかに成分がなければ $\Delta  = A_{\ell }$）。$\operatorname{int} \Delta  \cap  T = \varnothing $ であり、$\partial \Delta $ は $p_{0}$ を同じ向きに $s$ 回渡る。$\Delta  \subset  U$ と仮定し、$\Delta $ と $E_{0}$ を横断的にする。$\Delta  \cap  E_{0}$ の弧の両端では、$\partial \Delta $ が $p_{0}$ を渡る向きは逆である。よって符号付きの交点数は 0 となり、$s \ne  0$ に反する。したがって $\Delta $ は $U$ の外にある。
+
+{\bfseries\boldmath 8（矛盾）.} $L = U \cup  (\Delta  \times  I)$ とおく。$\partial L$ は球面である。係数 $\mathbb Z/s$ の重みつきの壁 $\Theta $ を次のように作る。
+
+\begin{itemize}
+\item $E_{0}$ に重み 1 をつける。$\partial \Delta $ を $T$ の中で動かして、$p_{0}$ とちょうど $s$ 点 $x_{1}, \dots , x_{s}$ で交わるようにする。$p_{0} \cap  (\partial \Delta  \times  I)$ は $s$ 本の弧 $x_{j} \times  I$ である。
+\item $\Delta $ の中心を $o$ とし、$o$ と $x_{j}$ を結ぶ、$o$ 以外で交わらない弧 $\rho _{j}$ をとる。シート $\rho _{j} \times  I$ を加え、重み 1 をつける。$\{o\} \times  I$ は特異線で、まわりの重みの和は $s = 0$ である（$\partial \Delta $ が $p_{0}$ を同じ向きに渡るので、$s$ 枚の横断方向はそろう）。
+\item これまでのシートの和の境界は、球面 $\partial L$ の上の、2点 $o \times  \{0\}$ と $o \times  \{1\}$ を結ぶ $s$ 本の互いに交わらない弧である。これらは $\partial L$ を $s$ 個の円板 $G_{1}, \dots , G_{s}$ に、この順に分ける。$G_{j}$ に重み $j$ をつけ、横断方向を外向きとする。境界の弧のまわりの重みの和は、$\pm 1 + j - (j + 1)$ の形に向きを選べて 0 である（$G_{s}$ と $G_{1}$ の間では、$s = 0$ を使う）。
+\end{itemize}
+
+$\Theta $ は $\tilde{N}$ の断片の内部にある。$U$ の芯は $E_{0}$ と1点で交わり、ほかのシートと交わらない。よって交点数は $1 \ne  0 \in  \mathbb Z/s$ である。\hyperlink{r5.5l}{補題\,5.5}(c) に反する。\qed 
+
+\subsection{\texorpdfstring{二つの最小の球面の取り替え}{二つの最小の球面の取り替え}}
+
+\begin{stmt}\hypertarget{r6.7l}{\textbf{補題\,6.7}}\quad $X, Y$ を、辺との交点が互いに異なる標準な最小の球面とし、$c(X, Y) > 0$ とする。このとき、標準な最小の球面 $X_{1}, Y_{1}$ で、辺との交点の和が $X \cup  Y$ と同じであり、次を満たすものがある。
+
+\begin{itemize}
+\item $c(X_{1}, Y_{1}) < c(X, Y)$。
+\item 辺との交点が $X, Y$ と異なる任意の標準曲面 $Z$ に対し、$c(X_{1}, Z) + c(Y_{1}, Z) \le  c(X, Z) + c(Y, Z)$。
+\end{itemize}
+
+\end{stmt}
+{\itshape 証明.} $X, Y$（と $Z$）をよい位置に置く。$c(X, Y) > 0$ なので $X \cap  Y \ne  \varnothing $ である。$X \cap  Y$ の成分が $X$ または $Y$ の中で囲む円板の重みの最小値を $a$ とする。\hyperlink{r6.6l}{補題\,6.6}(a) により $a > 0$ である。一つの成分が囲む二つの円板の重みの和は $k$ なので、$a \le  k/2$ である。
+
+{\bfseries\boldmath 1.}\ \ 次を示す。($*$) $D \subset  Y$ が $X \cap  Y$ の成分 $\ell '$ の囲む重み $a$ の円板なら、$\ell '$ は $X$ の中でも重み $a$ の円板を囲む。（$X$ と $Y$ を入れ替えても同じである。）
+
+1.1.\ \ $D$ に含まれる $X \cap  Y$ の成分は、$D$ の中で重み $a$ 以上の円板を囲む。$D$ の重みは $a$ なので、その重みはちょうど $a$ である。$a > 0$ なので、これらの円板は入れ子になっている。内側から $D_{1} \subset  \dots  \subset  D_{q} = D, \partial D_{j} = \ell _{j}$ とする。
+
+1.2.\ \ 次を $j$ に関する帰納法で示す。$X_{(j)}$ は重み $k$ の自明でない球面で、$\operatorname{int} D_{j+1}$ と交わらず、$X$ から、$X$ の中の互いに交わらない円板 $C$ をいくつか、$Y$ のある $D_{i}$ に平行な円板で置き換えて得られる。置き換えた円板どうしの重みはどれも $a$ である。$X_{(0)} = X$ とする。$\operatorname{int} D_{1} \cap  X = \varnothing $ なので、$j = 0$ で成り立つ。
+
+1.3.\ \ $X_{(j-1)}$ が得られたとする。$\ell _{j} \subset  X_{(j-1)}$ なら、$\operatorname{int} D_{j} \cap  X_{(j-1)} = \varnothing $ なので、(K1) により、$\ell _{j}$ が $X_{(j-1)}$ を分ける円板の一方 $C^{\ast}$ について、$C^{\ast} \cup  D_{j}$ は自明でない。よって $w(C^{\ast}) + a \ge  k$ であり、もう一方の円板 $C$ は $w(C) \le  a$ である。$C$ の中の置き換えた円板を元に戻すと、$X$ の中の、$\ell _{j}$ が囲む、同じ重みの円板になる。$a$ の最小性により $w(C) = a$ である。$C$ を $D_{j}$ に平行な円板で置き換えたものを $X_{(j)}$ とする。$\ell _{j} \not\subset  X_{(j-1)}$ なら、$\ell _{j}$ は置き換えで除かれた、重み $a$ の円板の中にある。その中で $\ell _{j}$ が囲む円板の重みは、$a$ の最小性により $a$ である。$X_{(j)} = X_{(j-1)}$ とする。
+
+1.4.\ \ どちらの場合も、$\ell _{j}$ は $X$ の中で重み $a$ の円板を囲む。$j = q$ とすれば ($*$) を得る。
+
+{\bfseries\boldmath 2（$a < k/2$ の場合）.}\ 重み $a$ の円板 $A \subset  X, A' \subset  Y$ で、$\partial A = \partial A' = \ell , \operatorname{int} A \cap  Y = \varnothing $ であるものの組を考える。このような組はある。($*$) により $X$ の中に重み $a$ の円板があり、その中で最も内側のものをとればよい。$|\operatorname{int} A' \cap  X|$（成分の個数）が最小の組をとる。
+
+{\bfseries\boldmath 2.1.} $\Sigma  = A \cup  A'$ は埋め込まれた球面で、断片を二つの側に分ける（\hyperlink{r5.5ac}{系\,5.5a}）。$E = X - \operatorname{int} A, E' = Y - \operatorname{int} A'$ とおく。$\ell $ のまわりには、四枚の曲面が $A, A', E, E'$ の順に並ぶ。$A$ と $A'$ にはさまれる側を $B$ とすると、$E$ と $E'$ は、$\ell $ の近くで $B$ の外にある。$\operatorname{int} E'$ は連結で、$\Sigma $ と交わらない（$\operatorname{int} A \cap  Y = \varnothing $ による）。よって $Y \cap  \operatorname{int} B = \varnothing $ である。
+
+{\bfseries\boldmath 2.2.} $\operatorname{int} A' \cap  X \ne  \varnothing $ と仮定して矛盾を導く。$\operatorname{int} A' \cap  X$ の成分は、1.1 と同様に、$A'$ の中で重み $a$ の円板を囲む。よって、これらと $\ell $ は、どの二つも $Y$ で平行である。$X$ はこれらの成分で $A'$ と横断的に交わるので、$X \cap  B$ の成分 $C$ で、$\partial C \subset  \operatorname{int} A'$ であるものがある。$\partial C$ の成分を $\ell _{1}, \dots , \ell _{r}$ とし、$X - \operatorname{int} C$ の成分で $\ell _{j}$ が囲む円板を $E_{j}$ とする。$A$ は $C$ と交わらないので、$A \subset  E_{1}$ となるように番号をつける。($*$) により、$\ell _{1}$ は $X$ の中で重み $a$ の円板を囲む。それは $E_{1}$ か、残りの円板 $X - \operatorname{int} E_{1}$ である。
+
+\begin{itemize}
+\item {\bfseries\boldmath $E_{1}$ の重みが $a$ のとき.} $A \subset  E_{1}$ で、$A$ の重みも $a$ なので、$E_{1} - \operatorname{int} A$ は重み 0 の円環である。$\ell $ と $\ell _{1}$ は $X$ でも平行で、\hyperlink{r6.6l}{補題\,6.6}(b) に反する。
+\item {\bfseries\boldmath $X - \operatorname{int} E_{1}$ の重みが $a$ で、$r = 1$ のとき.} $C = X - \operatorname{int} E_{1}$ は重み $a$ の円板である。$\operatorname{int} C \subset  \operatorname{int} B$ なので、2.1 により $\operatorname{int} C \cap  Y = \varnothing $ である。$\ell _{1}$ が $A'$ の中で囲む円板を $A''$ とすると、組 $(C, A'')$ は条件を満たし、$|\operatorname{int} A'' \cap  X| < |\operatorname{int} A' \cap  X|$ である。組の選び方に反する。
+\item {\bfseries\boldmath $X - \operatorname{int} E_{1}$ の重みが $a$ で、$r \ge  2$ のとき.} $E_{2}, \dots , E_{r}$ は $X - \operatorname{int} E_{1}$ に含まれる互いに交わらない円板で、重みは $a$ 以上である。よって $r = 2, w(E_{2}) = a, w(C) = 0$ である。$C$ は重み 0 の円環で、$\ell _{1}$ と $\ell _{2}$ は $X$ でも平行である。\hyperlink{r6.6l}{補題\,6.6}(b) に反する。
+\end{itemize}
+
+よって $\operatorname{int} A' \cap  X = \varnothing $ である。
+
+{\bfseries\boldmath 2.3（取り替え）.} $w(\Sigma ) = 2a < k$ なので、$\Sigma $ は自明である。$X = A \cup  E$ と円板 $A'$ に (K1) を使えば、$X_{1} = E \cup  A'$ は自明でない。$Y = A' \cup  E'$ と円板 $A$ に (K1) を使えば、$Y_{1} = E' \cup  A$ は自明でない。重みはどちらも $k$ で、どちらも埋め込まれている。
+
+{\bfseries\boldmath 3（$a = k/2$ の場合）.} $X \cap  Y$ の成分が囲む円板の重みは、すべて $k/2$ である。よって、どの二つの成分も両方で平行であり、\hyperlink{r6.6l}{補題\,6.6}(b) により成分は一つである。これを $\ell $ とし、$X = A \cup  E, Y = A' \cup  E'$ とする。
+
+3.1.\ \ $\ell $ は三角形と交わる。その点 $x$ を通る $X$ の弧と $Y$ の弧は、同じ三角形 $\sigma $ の中で、それぞれ異なる二辺を結ぶ。4つの端は三辺の上にあるので、$X$ の弧の一端と $Y$ の弧の一端が、同じ辺 $e$ の上にある。$x$ から見てその端の側にある円板を、それぞれ $E, A'$ と名づける。
+
+3.2.\ \ 球面 $\Sigma ' = E \cup  A'$ は、$\sigma $ の中に、$e$ の2点を結ぶ弧 $r$ をもつ。重みは $k$ である。$\Sigma '$ が自明でないと仮定すると、$\Sigma '$ は最小の球面なので、\hyperlink{r6.5l}{補題\,6.5}(b) により、辺との交点を変えずに三角形の中の閉曲線を除ける。弧 $r$ は変わらず、同じ辺の2点を結ぶ。これは\hyperlink{r6.5l}{補題\,6.5}(b) に反する。よって $\Sigma '$ は自明である。
+
+3.3.\ \ $X = A \cup  E$ と円板 $A'$ に (K1) を使えば、$X_{1} = A \cup  A'$ は自明でない。$Y = A' \cup  E'$ と円板 $E$ に (K1) を使えば、$Y_{1} = E \cup  E'$ は自明でない。重みはどちらも $k$ で、どちらも埋め込まれている。
+
+{\bfseries\boldmath 4（からみの減少）.} 2 と 3 のどちらでも、$X_{1} \cup  Y_{1}$ は、$X \cup  Y$ を $\ell $ に沿って切り、つなぎ直して少し離したものである。三角形の中では、$X_{1}$ と $Y_{1}$ の弧の交点は、$X$ と $Y$ の弧の交点から $\ell $ の上のものを除いたものである。$\ell $ は三角形と交わるので、交点の総数は $c(X, Y)$ より小さい。\hyperlink{r6.5l}{補題\,6.5}により、辺との交点を変えずに $X_{1}, Y_{1}$ を標準にする。その際、三角形の中では、閉曲線が除かれるだけで、弧は変わらない（$X_{1}, Y_{1}$ は最小なので、弧は異なる二辺を結ぶ）。からむ対は少なくとも1点で交わるので、$c(X_{1}, Y_{1})$ は交点の総数以下である。$Z$ については、$X_{1} \cup  Y_{1}$ の弧と $Z$ の弧の交点の総数は、$X \cup  Y$ のものと同じ $c(X, Z) + c(Y, Z)$ である。からむ対の個数はそれ以下である。\qed 
+
+\begin{stmt}\hypertarget{r6.8t}{\textbf{定理\,6.8}}{\bfseries （Dunwoody の定理\,2.9 の CP$_0$ 版）}\quad $\Phi  = \{X_{1}, \dots , X_{n}\}$ を $\tilde{N}$ の標準な最小の球面の有限族で、辺との交点が互いに異なるものとし、その交点の全体を $F$ とする。標準曲面 $S_{F}$ は存在し、互いに交わらない $n$ 個の最小の球面の和である。
+
+\end{stmt}
+{\itshape 証明.} 1.\ $c(\Phi ) = \sum _{i<j} c(X_{i}, X_{j})$ に関する帰納法で示す。$c(X_{i}, X_{j}) > 0$ である対があれば、\hyperlink{r6.7l}{補題\,6.7}で取り替える。$F$ は変わらず、$c(\Phi )$ は真に減る。
+
+2.\ \ $c(\Phi ) = 0$ とする。三角形の中の弧は、互いに交わらないように置ける。四面体の境界の閉曲線も互いに交わらないので、それらが張る円板も互いに交わらないように置ける。よって $X_{i}$ は互いに交わらない。和 $\bigcup  X_{i}$ は、辺との交点が $F$ の標準曲面なので、\hyperlink{r6.5l}{補題\,6.5}(d) により $S_{F}$ である。\qed 
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0,font=\footnotesize]
+\begin{scope}
+\draw[thick] (0,0)--(4,0)--(2,3.2)--cycle;
+\draw[blue!70!black,thick] (1.3,0)--(2.75,2.0); \draw[red!75!black,thick] (2.6,0)--(1.2,1.92);
+\node[below] at (1.3,0) {$X$}; \node[below] at (2.6,0) {$Y$}; \node at (2,-.75) {からむ二本の弧};
+\end{scope}
+\draw[-{Latex},thick] (4.5,1.4)--(5.5,1.4);
+\begin{scope}[xshift=6cm]
+\draw[thick] (0,0)--(4,0)--(2,3.2)--cycle;
+\draw[blue!70!black,thick] (1.3,0)to[out=55,in=-54](1.2,1.92); \draw[red!75!black,thick] (2.6,0)to[out=126,in=-126](2.75,2.0);
+\node at (2,-.75) {取り替え後};
+\end{scope}
+\begin{scope}[xshift=11.2cm]
+\draw[thick] (0,0)--(4,0)--(2,3.2)--cycle;
+\draw[thick,black!60] (1.3,0) to[out=55,in=126,looseness=2.2] (2.6,0); \draw[thick,black!60] (2.75,2.0) to[out=-126,in=-54,looseness=1.6] (1.2,1.92);
+\node at (2,-.75) {起こらないつなぎ方};
+\end{scope}
+\end{tikzpicture}
+\caption{三角形の中での取り替え（補題 6.7）。右のつなぎ方では、同じ辺の2点を結ぶ弧ができる。そのような球面は重みを減らせるので、最小にならない（補題 6.5(b)）。}
+\end{figure}
+
+
+\subsection{\texorpdfstring{$N$ への降下}{N への降下}}
+
+\begin{stmt}\hypertarget{r6.9t}{\textbf{定理\,6.9}}\quad $N$ を塔の多様体とする。$\tilde{N}$ の中に自明でない球面があれば、$N$ の中に埋め込まれた球面 $S_{0}$ で、$\tilde{N}$ への持ち上げが自明でないものがある。
+
+\end{stmt}
+{\itshape 証明.} {\bfseries\boldmath 1（球面 $S$）.} $S$ を $\tilde{N}$ の標準な最小の球面とする（\hyperlink{r6.5l}{補題\,6.5}(c)）。$S$ の辺との交点を辺の上で少し動かし、それに合わせて $S$ を動かして、交点が $p$ で $N$ の異なる点に写るようにする。$S$ は標準で最小のままである。
+
+{\bfseries\boldmath 2（平行移動）.} $g$ を平行移動とする。(K4) により $gS$ も標準な最小の球面である。1 により、異なる $g$ に対する $gS$ の辺との交点は互いに異なる。$N$ の辺の上の点の集合 $p(S \cap $ 辺) を $J$ とすると、$J$ は有限である。$J$ の点の $\tilde{N}$ への持ち上げの全体は、すべての $gS$ の辺との交点の全体である。
+
+{\bfseries\boldmath 3（$N$ の標準曲面 $T$）.} $N$ の三角形 $\sigma $ の各辺の上の $J$ の点の個数は、$\sigma $ の持ち上げの三辺の上の、$gS$ の弧の端の個数の、すべての $g$ にわたる和である。$\sigma $ の一つの持ち上げと交わる $gS$ は有限個である。各 $gS$ の弧は異なる二辺を結ぶので、個数の和は\hyperlink{r6.5l}{補題\,6.5}(d) の条件を満たす。よって三角形ごとに弧の族が定まり、四面体の境界に閉曲線の族が、四面体の中に円板の族が定まる。これらの和を $T$ とする。$T$ は $N$ の中の閉曲面で、辺との交点は $J$ である。
+
+{\bfseries\boldmath 4（有限な族）.} $T$ の成分 $T_{0}$ をとり、$T_{0}$ と交わる四面体の持ち上げ $\tau _{0}$ を一つ固定する。最小の球面は連結で、重みは $k$ である。標準な最小の球面と四面体の交わりの円板は、それぞれ辺との交点を3個以上もつ。一つの辺に接する四面体の個数の最大値を $m$ とすると、円板の個数は $km$ 以下である。よって、$\tau _{0}$ と交わる標準な最小の球面は、$\tau _{0}$ から四面体を高々 $km$ 回隣へたどって届く範囲に含まれる。その範囲の四面体と、それらに接するハンドルの持ち上げを含む断片 $W_{0}$ をとる。$W_{0}$ は有限なので、$W_{0}$ と交わる $gS$ は有限個である。その全体を $\Phi $ とし、$\Phi $ の交点の全体を $F$ とする。
+
+{\bfseries\boldmath 5（$T$ の持ち上げとの一致）.} $W_{0}$ の中の辺の上では、$F$ は $J$ の持ち上げの全体と一致する。よって\hyperlink{r6.5l}{補題\,6.5}(d) により、$W_{0}$ の各三角形と各四面体の中で、$S_{F}$ と $T$ の持ち上げ $p^{-1}(T)$ は一致する（四面体を保つ動きを除く）。\hyperlink{r6.8t}{定理\,6.8}により、$S_{F}$ は最小の球面の和である。$\tau _{0}$ と $T_{0}$ の持ち上げの共通部分を含む $S_{F}$ の成分を $\tilde{T}_{0}$ とする。4 により $\tilde{T}_{0} \subset  W_{0}$ なので、$\tilde{T}_{0}$ は $p^{-1}(T)$ の成分であり、$T_{0}$ の持ち上げの成分である。
+
+{\bfseries\boldmath 6（$T_{0}$ の形）.} $\tilde{T}_{0}$ は球面で、$T_{0}$ の有限重の被覆である。重複度を $m_{0}$ とする。円板・弧・点の個数を数えると、$m_{0} \chi (T_{0}) = \chi (\tilde{T}_{0}) = 2$ である。よって $\chi (T_{0})$ は 2 または 1 である。
+
+\begin{itemize}
+\item $\chi (T_{0}) = 2$ のとき：$T_{0}$ は球面で $m_{0} = 1$ である。$S_{0} = T_{0}$ とする。持ち上げ $\tilde{T}_{0}$ は自明でない。
+\item $\chi (T_{0}) = 1$ のとき：$T_{0}$ は向き付け不可能で、Möbius 帯を含む。$T_{0}$ が2面的なら、Möbius 帯の積近傍により $N$ は $V(\rho )$ を含み、$N$ の向き付け可能性に反する（III3, \hyperlink{r2.1d}{定義\,2.1}(4)）。よって $T_{0}$ は1面的で、$S_{0} = \partial N(T_{0})$ は連結で $\chi (S_{0}) = 2\chi (T_{0}) = 2$ である（III2）。すなわち $S_{0}$ は球面である。$p^{-1}(N(T_{0}))$ の、$\tilde{T}_{0}$ を含む成分は $\tilde{T}_{0}$ の積近傍なので、$S_{0}$ の持ち上げは $\tilde{T}_{0}$ と平行である。(K3) により自明でない。\qed 
+\end{itemize}
+
+\section{\texorpdfstring{球面定理}{球面定理}}
+
+\subsection{\texorpdfstring{塔の頂上での分解}{塔の頂上での分解}}
+
+\begin{stmt}\hypertarget{r7.3l}{\textbf{補題\,7.3}}\quad $N$ を 1-連結な塔の多様体とする。$\partial N$ の成分 $S_{1}, \dots , S_{k}$ は球面である。$N$ の 2-ハンドル $d$ の二つの面を、横断線の始点と終点の側に従って $d_{-}, d_{+}$ とし、
+
+\[z_{j}(d) = [d_{-} \subset  S_{j}] - [d_{+} \subset  S_{j}]\]
+
+とおく（$[ ]$ は、成り立てば 1、そうでなければ 0）。$x$ を $N$ の 2-ハンドルへの整数の割り当てで、各 1-ハンドルの通過に沿う符号付きの和が 0 であるものとする。このとき、整数 $a_{1}, \dots , a_{k}$ により $x = \sum  a_{j} z_{j}$ と書ける。
+
+\end{stmt}
+{\itshape 証明.} {\bfseries\boldmath 0.} $N$ のコサイクル（係数は $\mathbb F_{2}$ または $\mathbb Z$）はコバウンダリである。実際、コサイクル $\varepsilon $ の和が 0 である閉じた語の全体は正規な類で、2-ハンドルの語を含むので、$\mathcal T(N)$、すなわちすべての閉じた語を含む。基点から各 0-ハンドルへの道に沿う $\varepsilon $ の和は、道の選び方によらず、これを $\eta $ とすれば $\varepsilon (h) = \eta $(終端) ${}- \eta $(始端) である。よって\hyperlink{r3.5l}{補題\,3.5}により、$\partial N$ の成分は球面である。
+
+{\bfseries\boldmath 1（目標）.} $\partial N$ の片（\hyperlink{r3.5l}{補題\,3.5}の証明の 0 の、面・帯・領域）に整数 $a$ を割り当て、辺を共有する片では値が等しく、すべての $d$ で $x(d) = a(d_{-}) - a(d_{+})$ となるようにする。これができれば、$a$ は $\partial N$ の各成分の上で一定なので、その値を $a_{j}$ とすればよい。
+
+{\bfseries\boldmath 2（帯）.} 1-ハンドル $h$ の側面を一周する。通過を渡るごとに、値が、渡る向きに応じて $\pm x(d)$ だけ変わるように、帯の値を定める。一周の変化の和は 0 なので、そのような値が、定数の差を除いて一通りに定まる。$h$ に通過がなければ、一つの帯に任意の値を与える。
+
+{\bfseries\boldmath 3（領域）.} 0-ハンドル $B$ の境界から、1-ハンドルの足の内部を除いた曲面を $G$ とする。$G$ は連結で、$S^{2}$ の部分である。連結長方形の芯は、$G$ の互いに交わらない固有弧で、これに重み $\pm x(d)$ をつける。$G$ の中の単純閉曲線 $v$ が、これらの弧を渡るときの重みの符号付きの和は 0 である。実際、$v$ は $S^{2}$ を二つの円板に分ける。その一方 $b$ に含まれる足の境界について、2 の一周の和 0 を足し合わせる。両端が $b$ の足にある弧の寄与は打ち消し合い、残りは $v$ を渡る弧の寄与である。
+
+領域を頂点、連結長方形を辺とするグラフの単純な閉路は、$G$ の中の単純閉曲線で実現できる。よって、連結長方形を渡るごとに $\pm x(d)$ だけ変わる値が、領域の上に、定数の差を除いて一通りに定まる。足のまわりでは、その変わり方は 2 と一致する。この値を $a_{B}$ とする。
+
+{\bfseries\boldmath 4（貼り合わせ）.} 1-ハンドル $h$ の一つの帯について、終端の足で接する領域の値から、始端の足で接する領域の値を引いた差を $\lambda (h)$ とする。2, 3 により、どちらの値も同じ変わり方をするので、$\lambda (h)$ は帯の選び方によらない。
+
+2-ハンドル $d$ の面 $d_{+}$ の縁に沿って一周する。通る片は領域と帯で、値は 1-ハンドルを通るときだけ $\pm \lambda (h)$ 変わり、一周して元に戻る。よって $d$ の語に沿う $\lambda $ の符号付きの和は 0 である。すなわち $\lambda $ は係数 $\mathbb Z$ のコサイクルである。
+
+0 により、$\lambda (h) = \eta $(終端) ${}- \eta $(始端) となる $\eta $ がある。$a_{B}$ を $a_{B} - \eta (B)$ に取り替えると、すべての $\lambda (h)$ は 0 になる。
+
+{\bfseries\boldmath 5.}\ \ よって、帯の値を、両端で接する領域の値に等しくとれる。面 $d_{+}$ に接する帯と領域の値は、縁に沿って一定なので、それを $a(d_{+})$ とする。$a(d_{-})$ も同様である。2 により $x(d) = a(d_{-}) - a(d_{+})$ である。\qed 
+
+\subsection{\texorpdfstring{球面定理}{球面定理}}
+
+\begin{stmt}\hypertarget{r7.4t}{\textbf{定理\,7.4}}{\bfseries （球面定理）}\quad $M$ を向き付け可能で連結な3次元多様体とし、§5.1 の分解 $\mathcal H(M)$ を固定する。$M$ に自明でない特異球面があれば、$M$ の中に埋め込まれた球面 $S_{0}$ で、$\tilde{M}$ への持ち上げが自明でないものがある。
+
+\end{stmt}
+{\itshape 証明.} $f$ を自明でない特異球面とする。
+
+{\bfseries\boldmath 1（塔）.} \hyperlink{r5.10l}{補題\,5.10}(c) により、塔の多様体 $V_{0} \subset  M, V_{1}, \dots , V_{n}$ と、$f$ の持ち上げ $f_{i}$（像が $V_{i}$ のハンドルの全体であるもの。$f_{0} = f$）で、$V_{n}$ が 1-連結であるものをとる。
+
+{\bfseries\boldmath 2（頂上）.} $V_{n}$ の 2-ハンドル $d$ に対し、$f_{n}$ で $d$ に写る $\Sigma $ の 2-ハンドルの符号付きの個数を $x(d)$ とする。$\Sigma $ の各 1-ハンドルの両側は逆向きに数えられるので、$x$ は\hyperlink{r7.3l}{補題\,7.3}の条件を満たす。よって $x = \sum  a_{j} z_{j}$ である。
+
+{\bfseries\boldmath 3.} $r_{n} : V_{n} \to  \tilde{M}$ を、$\tilde{f} = r_{n} \circ  f_{n}$ となるハンドルの対応とする（\hyperlink{r7.5p}{命題\,7.5}(a)）。$r_{n}$ で $\tilde{M}$ に送ると、$z_{f}(\sigma )$ は、$\sigma $ に写る $d$ にわたる $x(d)$ の和である。$S_{j}$ を $V_{n}$ の内部へ少し押し込んだ球面を $S_{j}'$ とする。$S_{j}'$ の一方の側は、$S_{j}$ のカラーである。(K0) により、$S_{j}'$ と $d$ の横断線の交点数は $z_{j}(d)$ である。よって $z_{f} = \sum  a_{j} z_{S_{j}'}$ である。$z_{f}$ は自明でなく、自明な輪体は和と差で閉じるので、ある $S_{j}'$ は自明でない。
+
+{\bfseries\boldmath 4（降下）.}\ 次を $i = n, n - 1, \dots , 0$ の順に示す：$V_{i}$ の中に、$r_{i}$ で測って自明でない埋め込まれた球面がある。$i = n$ は 3 である。$i \ge  1$ で成り立つとする。$V_{i} \sqsubseteq  \tilde{V}_{i-1}$ なので、その球面は $\tilde{V}_{i-1}$ の球面で、\hyperlink{r7.5p}{命題\,7.5}(b) により、$\tilde{V}_{i-1}$ の中で自明でない。\hyperlink{r6.9t}{定理\,6.9}を $N = V_{i-1}$ に使うと、$V_{i-1}$ の中に埋め込まれた球面 $S_{0}$ で、$\tilde{V}_{i-1}$ への持ち上げが自明でないものがある。\hyperlink{r7.5p}{命題\,7.5}(c) により、$S_{0}$ は $r_{i-1}$ で測っても自明でない（$i = 1$ のときは、$S_{0} \subset  V_{0} \subset  M$ の $\tilde{M}$ への持ち上げが自明でない）。
+
+{\bfseries\boldmath 5.} $i = 0$ とすれば、定理を得る。\qed 
+
+\begin{stmt}\hypertarget{r7.5p}{\textbf{命題\,7.5}}{\bfseries （射影の比較）}\quad \hyperlink{r7.4t}{定理\,7.4}の証明の 1 の塔について次が成り立つ。
+
+(a) $i \ge  1$ に対し、合成 $V_{i} \sqsubseteq  \tilde{V}_{i-1} \to  \tilde{M}$（後者は §5.4 の $q$）を $r_{i}$ とする。基点を適切に選べば、$\tilde{f} = r_{i} \circ  f_{i}$ である。
+
+(b) $V_{i}$ の中の球面を $r_{i}$ で測った自明性と、$\tilde{V}_{i-1}$ の中の球面としての自明性（\hyperlink{r5.7d}{定義\,5.7}）は一致する。
+
+(c) $S_{0} \subset  V_{i-1}$ を球面とし、$\tilde{V}_{i-1}$ への持ち上げを $\tilde{S}_{0}$ とする。$\tilde{S}_{0}$ が自明でないことと、$i \ge  2$ なら $S_{0}$ が $r_{i-1}$ で測って自明でないこと、$i = 1$ なら $S_{0}$ の $\tilde{M}$ への持ち上げが自明でないことは同値である。
+
+\end{stmt}
+{\itshape 証明.} (a) $f_{i}$ は $f_{i-1}$ の $\tilde{V}_{i-1}$ への持ち上げである。$q$ は道 $x$ を $M$ の道に写すので、$q \circ  f_{i}$ は $f$ の $\tilde{M}$ への持ち上げである。持ち上げは、基点の行き先で決まる（\hyperlink{r5.10l}{補題\,5.10}(a) の 2）。
+
+(b) $r_{i}$ は $q$ の $V_{i}$ への制限なので、定義により一致する。
+
+(c) $i \ge  2$ とする。$V_{i-1} \sqsubseteq  \tilde{V}_{i-2}$ の基点を $v_{0}$、$\tilde{M}$ でのその行き先を $r_{i-1}(v_{0})$ とする。$V_{i-1}$ の道 $x$ に沿って $r_{i-1}$ をたどると、$x$ の終端の行き先は $r_{i-1}(v_{0})$ に $r(x)$ をつないだ類である。一方、$q$ は $[x]$ を $[r(x)]$ に写す。よって $r_{i-1} \circ  p$ と $q$ は、$\tilde{M}$ の平行移動を除いて一致する。$S_{0}$ と $\tilde{S}_{0}$ は $p$ で同型に対応し、2-ハンドルの横断線も対応するので、$z_{S_{0}}$ と $z_{\tilde{S}_{0}}$ は、$\tilde{M}$ の平行移動で移り合う。(K4) と同じ理由で、一方が自明であることと他方が自明であることは同値である。$i = 1$ のときは、$r_{0}$ の代わりに包含 $V_{0} \subset  M$ を使い、$S_{0}$ の持ち上げを一つ選べば、同じ議論による。$S_{0}$ は 3-ハンドルと交わらないので、$\tilde{M}$ の中での延長した横断線との交点数は、延長する前と同じである。\qed 
+
+\begin{stmt}\hypertarget{r7.6c}{\textbf{系\,7.6}}{\bfseries （結び目の外部）}\quad $K$ を $S^{3}$ の結び目とする。$E(K)$ の特異球面はすべて自明である。
+
+\end{stmt}
+{\itshape 証明.}\ 自明でないものがあれば、\hyperlink{r7.4t}{定理\,7.4}により、$E(K)$ の中に埋め込まれた球面 $S_{0}$ で、持ち上げが自明でないものがある。$S_{0}$ を $E(K)$ の内部にとる。$S_{0}$ は $S^{3}$ を二つの球体に分け（\hyperlink{r2.2p}{命題\,2.2}）、$K$ はその一方に含まれる。他方の球体 $Q$ は $E(K)$ の内部に含まれる。$M = E(K)$ として、$Q$ は $\tilde{M}$ に持ち上がり（\hyperlink{r5.5bl}{補題\,5.5b}(b)）、その境界は $S_{0}$ の持ち上げで、$\partial \tilde{M}$ と交わらない。(K2) により、$S_{0}$ の持ち上げは自明である。これは矛盾である。\qed 
+
+基本群の言葉では、\hyperlink{r7.6c}{系\,7.6}は $\pi _{2}(E(K)) = 0$ に当たり、結び目の外部の非球面性の中心部分である。
+
+\subsection{\texorpdfstring{残る問題}{残る問題}}
+
+\begin{stmt}\hypertarget{r7.7q}{\textbf{問題\,7.7}}\quad 層 $\Sigma , \Pi $ のうち、定義の追加では済まない部分があるか。候補は、ハンドル分解の取り方によらない不変量（[CP] の問題\,7.5）である。
+
+\end{stmt}
+\begin{stmt}\hypertarget{r7.8q}{\textbf{問題\,7.8}}\quad $M$ が向き付け不可能な場合の球面定理（射影平面定理）を、CP$_0$ で述べ、証明せよ。
+
+\end{stmt}
+\begin{stmt}\hypertarget{r7.9q}{\textbf{問題\,7.9}}\quad \hyperlink{r5.11d}{定義\,5.11}の「自明」が、分解 $\mathcal H(M)$ の取り方によらないことを示せ。本節では一つの分解を固定するので、これを使わない。
+
+
+\end{stmt}
+\section*{\texorpdfstring{付録\,A. 点検していただきたい箇所}{付録A. 点検していただきたい箇所}}
+\addcontentsline{toc}{section}{付録\,A. 点検していただきたい箇所}
+
+重要と思われる順に並べた。
+
+{\bfseries\boldmath 定式化について}
+
+\begin{itemize}
+\item {\bfseries\boldmath \hyperlink{r3.1d}{定義\,3.1}と 4.7（特異円板）.} PL の特異円板から、このデータが得られるか。カラーを使って境界の外で $\partial M$ と交わらないようにし、単体的でどの単体もつぶさない写像にして、像の2次導来近傍をとる、という概略だけを注意 2 に書いた。証明には使わないが、\hyperlink{r3.8t}{定理\,3.8}を「Dehn の補題」と呼ぶ根拠である。
+\item {\bfseries\boldmath \hyperlink{r5.11d}{定義\,5.11}（特異球面の自明性）.}\ 零ホモトープであることと同値か（$\pi _{2}(M) = H_{2}(\tilde{M})$ による）。
+\end{itemize}
+
+{\bfseries\boldmath 証明について}
+
+\begin{itemize}
+\item {\bfseries\boldmath \hyperlink{r6.6l}{補題\,6.6}の 5–8.} Dunwoody（1985）の命題\,2.7 は「二つの交線が両方の球面で平行になることはない」と述べる。その証明で、二本の交線の交点が巡回的にずれて対応する場合の説明を、本文から読み取れなかった。本稿では 1-連結性を使ってこの場合を除いた。原論文の議論で足りるのか、本稿の議論が正しいのかを、ともに確かめていただきたい。
+\item {\bfseries\boldmath \hyperlink{r5.5l}{補題\,5.5}.} \hyperlink{r6.6l}{補題\,6.6}の 8 を支える。球体の中の閉曲線と「重みつきの壁」の交点数が 0 であること。改訂版で書き直した。特に (b$'$) の 6–11 と (c) の 13–16。
+\item {\bfseries\boldmath IV1 の曲線を固定する版（§2.1）.}\ この文言が妥当か。PL モデルでの証明は [CP-R] の \texttt{CP\_PL\_proofs.md} §5 にある。
+\item {\bfseries\boldmath \hyperlink{r3.7l}{補題\,3.7}の第2段.}\ 円板 $E$ とそのコピー $\sigma (E)$ を、$\sigma $ と両立させながら横断的にすること。壁の交わりの弧、壁、ハンドルの順に行う。
+\item {\bfseries\boldmath \hyperlink{r4.6l}{補題\,4.6}の第2段と第5段.}\ 境界での横断化と、最外円板の取り替え。
+\item {\bfseries\boldmath \hyperlink{r6.7l}{補題\,6.7}の 1 と 2.2.}\ 置き換えの帰納法と、場合分け。
+\item {\bfseries\boldmath \hyperlink{r6.9t}{定理\,6.9}の 5.}\ 有限な族から作った標準曲面と、$T$ の持ち上げの一致。
+\item {\bfseries\boldmath \hyperlink{r3.5l}{補題\,3.5}の 13.} 0-ハンドルの境界の球面の上での色の一致。
+\item {\bfseries\boldmath \hyperlink{r5.5bl}{補題\,5.5b}の 2.} \hyperlink{r4.4l}{補題\,4.4}(a) を、切断弧の代わりに名前つきの弧の族に使うこと。
+\item {\bfseries\boldmath よい位置（§6.1）.}\ 三つ以上の標準曲面の弧を、同時に最小の交わりで置けること。
+\item {\bfseries\boldmath \hyperlink{r4.16t}{定理\,4.16}の 2.1.}\ 曲線で切った側のハンドル分解。
+\end{itemize}
+
+{\bfseries\boldmath 背景論理について}
+
+\begin{itemize}
+\item \hyperlink{r4.8t}{定理\,4.8}は、正規な類 $\mathcal N$ ごとの命題の図式である。帰納法は有限のデータだけについて行う（証明の 0）。CP の背景論理（多ソートの1階論理と、有限集合論・整数の算術）で足りるか。
+\end{itemize}
+
+\section*{\texorpdfstring{付録\,B. 計算機による検算}{付録B. 計算機による検算}}
+\addcontentsline{toc}{section}{付録\,B. 計算機による検算}
+
+次の主張は、無作為に作った例で計算機により確かめた。{\bfseries\boldmath 証明の代わりではない。}スクリプトは [CP-R] の \texttt{checks/}にある。
+
+\begin{center}\small\begin{tabular}{p{.36\linewidth}p{.12\linewidth}p{.44\linewidth}}\toprule
+\textbf{主張} & \textbf{例の数} & \textbf{備考}\\\midrule
+\hyperlink{r3.5l}{補題\,3.5}の 6, 10, 15 と結論 & 20,000 & 向き付け不可能な例を含む\\
+\hyperlink{r4.4l}{補題\,4.4}の証明の手順 & 20,000 & 切断は約14万回\\
+\hyperlink{r4.16t}{定理\,4.16} & 20,000 & 向き付け可能な曲面。本質的な 9,015 例のうち 1,573 例は、2重被覆で初めて検出される\\
+\hyperlink{r7.3l}{補題\,7.3} & 20,000 & $H_{1}$ にねじれがある 3,797 例を含む\\
+\bottomrule\end{tabular}\end{center}
+
+§6 の議論（\hyperlink{r6.5l}{補題\,6.5}–\hyperlink{r6.9t}{定理\,6.9}）は、計算機では確かめていない。
+
+\section*{\texorpdfstring{付録\,C. 作業草稿との対応}{付録C. 作業草稿との対応}}
+\addcontentsline{toc}{section}{付録\,C. 作業草稿との対応}
+
+本稿の §3–§7 は、作業草稿 [CP-W] の §16–§20 に当たる。番号は、節の番号に 13 を加えたものである。例えば、本稿の\hyperlink{r3.5l}{補題\,3.5}は作業草稿の補題\,16.5、\hyperlink{r7.4t}{定理\,7.4}は定理\,20.4 である。§2 の番号は本稿だけのもので、次のように対応する。
+
+\begin{center}\small\begin{tabular}{p{.24\linewidth}p{.36\linewidth}p{.32\linewidth}}\toprule
+\textbf{本稿} & \textbf{作業草稿} & \textbf{正典 RC6}\\\midrule
+\hyperlink{r2.1d}{定義\,2.1} (1)–(5) & §1、\hyperlink{r3.1d}{定義\,3.1}, 3.4, 3.8, 12.1 & D3.18, D3.1, D3.4, D3.8, D3.23\\
+\hyperlink{r2.2p}{命題\,2.2} & 定理\,4.5、系\,4.6 & T4.4, T4.5\\
+\hyperlink{r2.3l}{補題\,2.3} & 補題\,9.6a の証明の 1 & ―\\
+\hyperlink{r2.4p}{命題\,2.4} & 定理\,9.9 & ―\\
+\bottomrule\end{tabular}\end{center}
+
+\section*{\texorpdfstring{文献}{文献}}
+\addcontentsline{toc}{section}{文献}
+
+\begin{itemize}
+\item[][CP] M. Ozawa, \textsl{CP: Cut-and-Paste Axioms for 3-Manifold Topology, Canonical Text, Version 1.0, Release Candidate 6 (draft)} (2026). [CP-R] の \texttt{CP\_canonical\_v1.0-rc6.md}。
+\item[][CP-R] リポジトリ: \url{https://github.com/musubimeriron/cp-axioms}
+\item[][CP-W] 小沢誠, 切り貼り幾何学の公理系 CP（草案 v0.2）. [CP-R] の \texttt{CP\_axioms\_draft\_v0.2.md}。
+\item[][D] M. J. Dunwoody, An equivariant sphere theorem, Bull. London Math. Soc. 17 (1985), 437–448.
+\item[][P] C. D. Papakyriakopoulos, On Dehn's lemma and the asphericity of knots, Ann. of Math. 66 (1957), 1–26.
+\item[][SW] A. Shapiro, J. H. C. Whitehead, A proof and extension of Dehn's lemma, Bull. Amer. Math. Soc. 64 (1958), 174–178.
+\item[][S] J. Stallings, On the loop theorem, Ann. of Math. 72 (1960), 12–19.
+\item[][W] J. H. C. Whitehead, On 2-spheres in 3-manifolds, Bull. Amer. Math. Soc. 64 (1958), 161–166.
+\end{itemize}
+
+[P], [S], [SW], [W] の原証明と本稿の証明との細かい比較は、まだ行っていない。
+
+\end{document}

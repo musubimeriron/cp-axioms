@@ -8,7 +8,8 @@
 - **RC2 の点検報告**：[CP_RC3_audit.md](CP_RC3_audit.md) — RC2 で PL モデルにおいて偽だった公理（VII2・VII3 の F₀ × I 版など）、公理の不足、未定義語、草稿の証明の穴の一覧と、RC3 での対応。
 - **Lean 4 書き下し**：[lean/](lean/) — 23公理の主張の書き下し（RC6 案に準拠、Lean 4.15.0 で型検査済み。未転写の部分は lean/README.md）と、RC1 の点検メモ・RC2 の文言案。
 - **作業草稿（日本語）**：[CP_axioms_draft_v0.2.md](CP_axioms_draft_v0.2.md) — 証明・議論・点検項目を含む研究ノート（2026-12-25 時点、RC6 案に準拠）。§7 に未点検・未解決の項目を列挙しています。旧版 [v0.1](CP_axioms_draft_v0.1.md) も残しています。
-- **点検用原稿（日本語）**：[papers/CP_three_theorems_review.pdf](papers/CP_three_theorems_review.pdf) — Dehn の補題・ループ定理・球面定理の CP₀ での証明（作業草稿 §16–§20 を独立させたもの。第三者の点検待ち。公理の引用は RC4 によるので、[CP_RC5_audit.md](CP_RC5_audit.md) §6 も参照してください）。
+- **点検用原稿・改訂版（日本語）**：[papers/CP_three_theorems_review_RC6.pdf](papers/CP_three_theorems_review_RC6.pdf) — RC6 案に合わせた改訂版（2026-12-25、47ページ）。初版からの変更は §1.4 にあります。
+- **点検用原稿・初版（日本語）**：[papers/CP_three_theorems_review.pdf](papers/CP_three_theorems_review.pdf) — Dehn の補題・ループ定理・球面定理の CP₀ での証明（作業草稿 §16–§20 を独立させたもの。第三者の点検待ち。公理の引用は RC4 によるので、[CP_RC5_audit.md](CP_RC5_audit.md) §6 も参照してください）。
 
 ## 版の方針
 
